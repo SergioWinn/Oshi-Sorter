@@ -1547,11 +1547,16 @@ function revealScene(v,board,parts,format){
    cues.push({i,weight,faces:group.map(p=>p.id),items:group})
   }
  }
- const unit=(time-opening)/cues.reduce((sum,cue)=>sum+cue.weight,0)
+ // Leave room for the medal entrance even with a full roster.
+ const podium=cue=>!tier&&cue.i<3
+ const budget=time-opening,totalWeight=cues.reduce((n,cue)=>n+cue.weight,0)
+ const bonus=cues.reduce((n,cue)=>n+(podium(cue)?cue.weight:0),0)
+ const base=bonus&&budget/totalWeight<.86?Math.min(.5,budget*.35/bonus):0
+ const unit=(budget-base*bonus)/totalWeight
  let cursor=opening
  for(const cue of cues){
   cue.start=cursor
-  cue.length=cue.weight*unit
+  cue.length=cue.weight*(unit+(podium(cue)?base:0))
   cursor+=cue.length
  }
  const width=board.width+(board.width%2),height=board.height+(board.height%2)
@@ -1559,6 +1564,89 @@ function revealScene(v,board,parts,format){
  const clamp=x=>Math.max(0,Math.min(1,x)),ease=x=>1-Math.pow(1-clamp(x),3)
  const name=v.name.trim()||'Oshi Sorter'
  const colors=['#ff92b9',...medals,'#ffedf6']
+ // All podium artwork is drawn in the export canvas, behind the portraits.
+ function drawMedal(c,i,top,color,age,hold,opacity){
+  const beat=clamp(age/hold),intro=ease(age/Math.min(.62,hold*.52))
+  const tau=2*Math.PI,cy=top-u*.122
+  c.save();c.translate(w/2,cy);c.scale(u,u)
+  const center=(h/2-cy)/u
+  const glow=c.createRadialGradient(0,center,0,0,center,.83)
+  glow.addColorStop(0,color);glow.addColorStop(1,color+'00')
+  c.globalAlpha=opacity*.32;c.fillStyle=glow;c.fillRect(-.84,center-.84,1.68,1.68)
+  c.fillStyle=color
+  if(i===0){
+   // Slow fan of gold rays. Keep the portrait and name clear.
+   c.save();c.translate(0,center);c.rotate(age*.115)
+   for(let j=0;j<28;j++){
+    c.rotate(tau/28);c.globalAlpha=opacity*(j%2?.1:.055)*intro
+    c.beginPath();c.moveTo(0,0);c.lineTo(-.035,.91);c.lineTo(.035,.91);c.fill()
+   }
+   c.restore()
+  }else if(i===1){
+   for(const dir of [-1,1]){
+    c.save();c.translate(dir*.46,-.35)
+    c.rotate(dir*(.23+.48*Math.sin(Math.PI*beat)))
+    const beam=c.createLinearGradient(0,0,0,1.64)
+    beam.addColorStop(0,'#f4faff');beam.addColorStop(1,'#c8e0ff00')
+    c.fillStyle=beam;c.globalAlpha=opacity*.27
+    c.beginPath();c.moveTo(-.025,0);c.lineTo(.025,0);c.lineTo(.29,1.64);c.lineTo(-.29,1.64);c.fill()
+    c.restore()
+   }
+  }
+  // Four-point glints follow the sides of the stage.
+  for(let j=0;j<[28,16,10][i];j++){
+   const f=(j*.618+age*.42)%1,dir=j%2?1:-1
+   const x=dir*(.32+.16*Math.sin(j*2.4)**2),y=(j*.37%1)*(.9+center*.4)-.07-f*.12
+   const r=(.005+.011*(j%4)/3)*Math.sin(Math.PI*f)
+   c.globalAlpha=opacity*intro*Math.sin(Math.PI*f)
+   c.fillStyle=j%3?color:'#fff'
+   c.beginPath();c.moveTo(x,y-r*1.55);c.quadraticCurveTo(x,y,x+r,y)
+   c.quadraticCurveTo(x,y,x,y+r*1.55);c.quadraticCurveTo(x,y,x-r,y)
+   c.quadraticCurveTo(x,y,x,y-r*1.55);c.fill()
+  }
+  c.globalAlpha=opacity
+  c.save();c.translate(0,(1-intro)*.038)
+  const metal=c.createLinearGradient(-.08,-.075,.08,.075)
+  metal.addColorStop(0,color);metal.addColorStop(.37,'#fff8eb');metal.addColorStop(.62,color);metal.addColorStop(1,['#cb861f','#8696b2','#ac5735'][i])
+  c.fillStyle='#24182b';c.beginPath();c.arc(0,0,.085,0,tau);c.fill()
+  c.strokeStyle=metal;c.lineWidth=.007;c.lineCap='round'
+  for(const dir of [-1,1]){
+   c.beginPath();c.arc(0,0,.084,-tau/4,-tau/4+dir*Math.PI*intro,dir<0);c.stroke()
+   c.save();c.scale(dir,1)
+   // Unfurl the laurel leaves in mirrored pairs from the base.
+   c.lineWidth=.0028
+   c.beginPath();c.moveTo(.068,.07)
+   for(let j=0;j<=24*intro;j++){
+    const f=j/24;c.lineTo(.068+.132*f,.07-.121*f*f)
+   }
+   c.stroke()
+   for(let j=0;j<7;j++){
+    const f=(j+1)/8,k=ease((intro-f*.84)/.22)
+    c.save();c.translate(.068+.132*f,.07-.121*f*f);c.rotate(-Math.atan(1.83*f))
+    c.scale(k,k);c.fillStyle=metal
+    for(const sign of [-1,1]){
+     c.save();c.rotate(sign*.72);c.beginPath();c.moveTo(0,0)
+     c.quadraticCurveTo(.012,-.011,.029,0);c.quadraticCurveTo(.012,.011,0,0);c.fill();c.restore()
+    }
+    c.restore()
+   }
+   c.restore()
+  }
+  c.fillStyle=metal
+  c.textAlign='center';c.textBaseline='middle'
+  c.save();c.scale(.001,.001);c.font='900 76px "Segoe UI",system-ui,sans-serif';c.fillText('#'+(i+1),0,-2,134);c.restore()
+  if(i===0){
+   const k=ease((age/Math.min(.8,hold*.68)-.18)/.82)
+   c.globalAlpha=opacity*k
+   c.translate(0,-.099-(1-k)*.064+.006*Math.sin(k*Math.PI*2))
+   c.fillStyle=metal;c.beginPath();c.moveTo(-.051,0)
+   c.lineTo(-.066,-.054);c.lineTo(-.027,-.03);c.lineTo(0,-.073)
+   c.lineTo(.027,-.03);c.lineTo(.066,-.054);c.lineTo(.051,0);c.closePath();c.fill()
+   for(const x of [-.066,0,.066]){c.beginPath();c.arc(x,x?-.054:-.073,.006,0,tau);c.fill()}
+   c.fillStyle='#9a4522';c.beginPath();c.moveTo(0,-.043);c.lineTo(.009,-.029);c.lineTo(0,-.015);c.lineTo(-.009,-.029);c.fill()
+  }
+  c.restore();c.restore()
+ }
  function draw(c,t){
   c.setTransform(1,0,0,1,0,0)
   c.fillStyle='#21182c';c.fillRect(0,0,width,height)
@@ -1600,13 +1688,15 @@ function revealScene(v,board,parts,format){
     // The spotlight uses the whole frame independently of the filled rows.
     const faces=cue.faces,cols=Math.min(3,faces.length),rows=Math.ceil(faces.length/cols)
     const gap=u*.023,rowGap=u*.11
-    const side=Math.min(w*.65,(w*.9-gap*(cols-1))/cols,(h*.85-u*.28-rowGap*(rows-1))/(1.2*rows))
+    const medal=podium(cue),hold=length-rest-travel
+    const side=Math.min(w*.65,(w*.9-gap*(cols-1))/cols,(h*.85-u*(medal?.46:.28)-rowGap*(rows-1))/(1.2*rows))
     const top=(h-rows*side*1.2-(rows-1)*rowGap)/2+u*.035
     const color=tier?v.labels[i][1]:medals[i]||'#ffabc6'
     const a=ease(age/Math.min(.26,length*.18))
     c.save();c.globalAlpha=.92*a*(1-move);c.fillStyle='#21182c';c.fillRect(0,0,w,h)
     c.globalAlpha=a*(1-ease(move));c.translate(0,(1-a)*u*.035)
-    label(tier?'Tier '+v.labels[i][0]:'#'+(i+1),w/2,top-u*.1,u*.099,tier?'#ffabc6':color)
+    if(medal)drawMedal(c,i,top,color,age,hold,a*(1-ease(move)))
+    else label(tier?'Tier '+v.labels[i][0]:'#'+(i+1),w/2,top-u*.1,u*.099,tier?'#ffabc6':color)
     faces.forEach((id,j)=>{
      const row=Math.floor(j/cols),count=Math.min(cols,faces.length-row*cols)
      const startX=w/2+(j%cols-(count-1)/2)*(side+gap)-side/2
@@ -1614,10 +1704,22 @@ function revealScene(v,board,parts,format){
      const dest=items[j],mix=(from,to)=>from+(to-from)*move
      const x=mix(startX,dest.x),y=mix(startY,dest.y)
      const fw=mix(side,dest.w),fh=mix(side*1.2,dest.photoH)
+     if(medal){
+      const rise=1-ease(age/Math.min(.55,hold*.56))
+      c.save();c.translate(x+fw/2,y+fh/2+rise*u*.052)
+      c.scale(1-.09*rise,1-.09*rise);c.translate(-x-fw/2,-y-fh/2)
+     }
      c.globalAlpha=a
      c.save();c.beginPath();c.roundRect(x,y,fw,fh,mix(side*.055,14));c.clip()
      c.drawImage(parts.images.get(id),x,y,fw,fh);c.restore()
-     c.globalAlpha=a*(1-move);c.strokeStyle=color;c.lineWidth=4;c.stroke()
+     c.globalAlpha=a*(1-move);c.strokeStyle=color;c.lineWidth=medal?6:4;c.stroke()
+     if(medal){
+      const sweep=clamp((age/hold-.17)/.75)
+      const edge=x+fw*(sweep*1.6-.3)
+      const shine=c.createLinearGradient(edge-fw*.18,y,edge+fw*.18,y)
+      shine.addColorStop(0,color+'00');shine.addColorStop(.5,'#fff');shine.addColorStop(1,color+'00')
+      c.strokeStyle=shine;c.stroke()
+     }
      c.globalAlpha=a*(1-ease(move))
      label(nickname(id),x+fw/2,y+fh+u*.05,Math.min(u*.06,fw*.17),'#fff',fw)
      // Bring in the badge and name on the moving photo, at the exact board scale on landing.
@@ -1626,6 +1728,7 @@ function revealScene(v,board,parts,format){
       const s=parts.scale
       c.drawImage(board,dest.x*s,dest.y*s,dest.w*s,dest.h*s,x,y,fw,fh*dest.h/dest.photoH)
      }
+     if(medal)c.restore()
     })
     c.restore()
    }
