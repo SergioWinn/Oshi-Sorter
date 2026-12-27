@@ -102,6 +102,12 @@ dialog::backdrop{background:#19153390}dialog p{margin:12px 0;overflow-wrap:anywh
 #resultGrid canvas{max-width:940px;margin:auto}
 #result footer{margin-bottom:15px}
 @media(max-width:540px){#exportBox{padding:13px}#presets button{font-size:12px;padding:6px 8px}#proof{max-height:37dvh}}
+#credits{max-width:864px;margin:26px auto 0;padding:16px 0 0;border-top:1px solid var(--line);gap:4px 16px}
+#credits a{border:0;background:transparent;color:var(--accent);font-weight:650;padding:0 3px;gap:7px}
+#credits a:hover{text-decoration:underline;text-underline-offset:3px}
+#credits p{display:flex;align-items:center;gap:2px}
+#credits .support{padding:0 15px;background:var(--pale);border-radius:24px}
+@media(max-width:460px){#credits{flex-direction:column;justify-content:center}}
 </style><style>
 body{
  --rank-bg:var(--ink);--rank-text:#fff;
@@ -154,6 +160,12 @@ body{
 #tierHelp{max-width:65ch}#previewLink{color:var(--muted)}
 #tierChoice{margin:10px 0}#tierChoice select{margin-top:6px}
 @media(max-width:600px){#mode button{padding:10px;align-items:flex-start;flex-direction:column;gap:6px}#mode i{width:32px;height:32px;align-content:center}#mode #numbers i em{height:14px!important}#mode span{font-size:12px;line-height:1.4}#home .head{padding:14px}#home .head h1{font-size:25px}.tierTag{width:68px;font-size:14px}.token{width:62px;font-size:11px}.tierRow{min-height:80px}#resultGrid:not(.tiers){grid-template-columns:repeat(3,minmax(0,1fr))}}
+#credits{max-width:864px;margin:26px auto 0;padding:16px 0 0;border-top:1px solid var(--line);gap:4px 16px}
+#credits a{border:0;background:transparent;color:var(--accent);font-weight:650;padding:0 3px;gap:7px}
+#credits a:hover{text-decoration:underline;text-underline-offset:3px}
+#credits p{display:flex;align-items:center;gap:2px}
+#credits .support{padding:0 15px;background:var(--pale);border-radius:24px}
+@media(max-width:460px){#credits{flex-direction:column;justify-content:center}}
 </style><style>
 .themeTools,.pngActions{display:flex;align-items:center;gap:10px}
 .themeToggle{padding:0;display:inline-grid;place-items:center;min-width:44px;width:44px;height:44px;border-radius:50%;flex:none!important}
@@ -308,6 +320,12 @@ dialog .dialogClose,#box .dialogClose,#shareBox .dialogClose{
 }
 #tierEdit #saveTier{width:100%}
 h1[tabindex="-1"]:focus{outline:none}
+#credits{max-width:864px;margin:26px auto 0;padding:16px 0 0;border-top:1px solid var(--line);gap:4px 16px}
+#credits a{border:0;background:transparent;color:var(--accent);font-weight:650;padding:0 3px;gap:7px}
+#credits a:hover{text-decoration:underline;text-underline-offset:3px}
+#credits p{display:flex;align-items:center;gap:2px}
+#credits .support{padding:0 15px;background:var(--pale);border-radius:24px}
+@media(max-width:460px){#credits{flex-direction:column;justify-content:center}}
 </style><noscript>Buka file HTML ini di browser yang mengizinkan JavaScript.</noscript>
 <div id=home>
 <div class=head><div><small>JKT48　/　OSHI SORTER</small><h1>Susun favoritmu</h1></div><div class="themeTools"><div id=faces></div><button type=button class=themeToggle aria-label="Mode gelap" aria-pressed=false><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class=moon d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z"/><g class=sun><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g></svg></button></div></div>
@@ -384,7 +402,12 @@ h1[tabindex="-1"]:focus{outline:none}
 <p id=partial></p>
 <hr><div class=line><button class=main id=exportPic>Gambar / video</button><button id=download>Simpan draf JSON</button></div></dialog>
 <dialog id=box aria-labelledby=who><div class=dialogHead><h2 id=who></h2><button type=button class=dialogClose id=cancel aria-label="Tutup pengaturan ranking" title="Tutup"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><p id=info></p><form class=line><label>Ranking <input type=number inputmode=numeric required min=1 autofocus id=pos></label><button class=main>Pindahkan</button><button type=button id=tie>Seri dengan</button></form><p id=preview></p><div class=line><button id=insertHere>Sisipkan sebelum ini</button><button id=remove>Keluarkan</button></div></dialog>
-</main><script>
+</main>
+<footer id=credits lang=en>
+<p>Developed by <a href="https://x.com/estrellawin19" target="_blank" rel="noopener noreferrer">@estrellawin19</a></p>
+<a class=support href="https://tako.id/Sportagame19Win" target="_blank" rel="noopener noreferrer"><svg width="16" height="16" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21 3.8 13C-3 6 6-2 12 5.5 18-2 27 6 20.2 13Z"/></svg>Support via Tako</a>
+</footer>
+<script>
 const pref=matchMedia('(prefers-color-scheme: dark)')
 let chosenTheme
 try{chosenTheme=localStorage.getItem('oshi-theme')}catch{}
