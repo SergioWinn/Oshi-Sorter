@@ -51,7 +51,7 @@ dialog::backdrop{background:#19153390}dialog p{margin:12px 0;overflow-wrap:anywh
 #box label{width:100%}#box button,#shareBox .line button{flex:1;padding-inline:7px}#shareBox .line{margin-top:10px}
 #shareBox .line:first-child{justify-content:space-between;margin:0}#shareBox #closeShare{flex:none}
 @media(max-width:760px){#gens{grid-template-columns:repeat(3,minmax(0,1fr))}#gens button{padding-block:7px}.actions{display:grid;grid-template-columns:1fr 1.2fr}#count{grid-column:1/-1}header,.head{padding:16px 0}#status{display:none}header .line{gap:5px}nav{gap:6px}button,a{padding-inline:10px}section{gap:9px;grid-template-columns:repeat(auto-fill,minmax(118px,1fr))}#edit header .line{width:100%}#edit header button{flex:auto}}
-@media(max-width:540px){#home{margin-top:0}#faces img:nth-child(n+4){display:none}#faces img{width:36px}#home h1{font-size:28px}#home small{letter-spacing:1px}article{padding:14px}.fields{gap:7px;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}.fields input{padding-inline:6px}input[type=month]{font-size:14px}#gens{gap:5px}#gens button{font-size:12px}.genhead button{font-size:13px;padding-inline:6px}hr{margin:15px 0}nav button,header button{font-size:13px;padding-inline:8px}nav input{padding-inline:8px}section{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}#grid:not(.tiers){grid-template-columns:repeat(auto-fill,minmax(min(114px,100%),1fr))}.card,#pool button{padding:3px}.card b,.sub{padding:0 0 0 2px;width:calc(100% - 41px)}.card b,#pool b{font-size:13px}.sub{font-size:11px;margin-bottom:6px}.grip{font-size:22px;bottom:0}.rank,.diff{font-size:12px;top:6px;left:6px;padding:3px 4px}.diff{left:auto;right:6px}.help{font-size:13px}.line{gap:6px}#pool small{font-size:11px}dialog{padding:16px}#edit header .line{display:contents}#edit header{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}#edit header button:last-child{grid-column:auto}#edit header h1{font-size:26px}#edit header button{padding:6px}#edit header div:first-child{grid-column:1/2}#edit header small{font-size:10px}}
+@media(max-width:540px){#home{margin-top:0}#faces img:nth-child(n+4){display:none}#faces img{width:36px}#home h1{font-size:28px}#home small{letter-spacing:1px}article{padding:14px}.fields{gap:7px;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}.fields input{padding-inline:6px}#gens{gap:5px}#gens button{font-size:12px}.genhead button{font-size:13px;padding-inline:6px}hr{margin:15px 0}nav button,header button{font-size:13px;padding-inline:8px}nav input{padding-inline:8px}section{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}#grid:not(.tiers){grid-template-columns:repeat(auto-fill,minmax(min(114px,100%),1fr))}.card,#pool button{padding:3px}.card b,.sub{padding:0 0 0 2px;width:calc(100% - 41px)}.card b,#pool b{font-size:13px}.sub{font-size:11px;margin-bottom:6px}.grip{font-size:22px;bottom:0}.rank,.diff{font-size:12px;top:6px;left:6px;padding:3px 4px}.diff{left:auto;right:6px}.help{font-size:13px}.line{gap:6px}#pool small{font-size:11px}dialog{padding:16px}#edit header .line{display:contents}#edit header{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}#edit header button:last-child{grid-column:auto}#edit header h1{font-size:26px}#edit header button{padding:6px}#edit header div:first-child{grid-column:1/2}#edit header small{font-size:10px}}
 @media(max-width:369px){section{grid-template-columns:repeat(2,minmax(0,1fr))}.fields{grid-template-columns:1fr}#faces{display:none}#gens button{font-size:13px}#filters button,.actions button{font-size:12px}#picker nav{flex-wrap:wrap}#picker nav input{flex-basis:100%;max-width:100%}#picker nav button{flex:1}}
 @media(max-height:480px){nav{position:static}}
 
@@ -325,6 +325,15 @@ h1[tabindex="-1"]:focus{outline:none}
 img[data-photo]{background:var(--pale);color:transparent}
 .pic img[data-photo]{visibility:hidden}
 #faces img[data-photo]{border-color:transparent;background:#513e59}
+#home .fields,#shareBox .fields{grid-template-columns:minmax(0,1fr)}
+#heading{overflow-wrap:anywhere;min-width:0}
+#edit header>div:first-child{min-width:0;flex:1 1 280px}
+.titleRow{display:flex;align-items:center;gap:8px}
+#edit header #rename{display:grid;place-items:center;padding:0;flex:0 0 44px;min-width:44px;width:44px;height:44px;border-radius:50%}
+#titleBox input{margin:8px 0 14px}
+#titleBox form{margin-top:14px}
+#titleBox button.main{width:100%}
+#titleBox p{margin:0 0 14px}
 </style><noscript>Buka file HTML ini di browser yang mengizinkan JavaScript.</noscript>
 <div id=home inert>
 <div class=head><div><small>JKT48　/　OSHI SORTER</small><h1>Susun favoritmu</h1></div><div class="themeTools"><div id=faces></div><button type=button class=themeToggle aria-label="Mode gelap" aria-pressed=false><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class=moon d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z"/><g class=sun><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g></svg></button></div></div>
@@ -338,13 +347,13 @@ img[data-photo]{background:var(--pale);color:transparent}
 <div class=line id=filters><button id=both>Semua aktif</button><button id=regular>Member</button><button id=trainee>Trainee</button></div><p id=rosterNote></p>
 <div class="line genhead"><h2>Generasi</h2><div class=line><button id=allGen>Semua</button><button id=clearGen>Kosongkan</button></div></div>
 <div id=gens><i aria-hidden=true></i><i aria-hidden=true></i><i aria-hidden=true></i><i aria-hidden=true></i><i aria-hidden=true></i><i aria-hidden=true></i><i aria-hidden=true></i><i aria-hidden=true></i><i aria-hidden=true></i><i aria-hidden=true></i></div><hr>
-<div class=fields><label>Nama<input id=name maxlength=45 placeholder="Nama kamu"></label><label>Bulan<input type=month id=period min="2000-01" max="2099-12" placeholder="YYYY-MM"></label></div>
+<div class=fields><label>Judul<input id=name maxlength=100 dir=auto placeholder="Misalnya, Favorit di panggung"></label></div>
 <p id=desc></p>
 <div class="line actions"><strong id=count aria-live=polite></strong><button id=go class=main>Mulai menyusun <svg class="uiIcon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button></div>
 </article>
-<details id=imports><summary>Buka ranking dari link, file, atau arsip</summary>
+<details id=imports><summary>Buka dari link, file, atau arsip</summary>
 <div class=line><input type=url id=paste aria-label="Link Oshi Sorter" placeholder="Tempel link atau kode hasil"><button id=loadLink>Muat link</button></div>
-<div class=line><button id=loadFile>Buka file ranking</button><input type=file id=file accept=".json,application/json" hidden></div>
+<div class=line><button id=loadFile>Buka file JSON</button><input type=file id=file accept=".json,application/json" hidden></div>
 <div class=line id=archiveRow hidden><label for=archive>Arsip lokal</label><select id=archive></select><button id=restore>Buka arsip</button></div><p id=archiveWarning role=status></p><div id=notice role=status></div>
 </details>
 <p>Ranking dan tier list punya draf terpisah di browser ini. Untuk pindah perangkat, pilih Bagikan → Simpan draf JSON.</p>
@@ -381,10 +390,10 @@ img[data-photo]{background:var(--pale);color:transparent}
 <main id=result hidden><header><div><small>JKT48 / OSHI SORTER</small><h1 id=resultTitle></h1></div><div class="themeTools"><button id=createOwn>Susun sendiri</button><button type=button class=themeToggle aria-label="Mode gelap" aria-pressed=false><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class=moon d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z"/><g class=sun><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g></svg></button></div></header>
 <p id=resultInfo></p><section id=resultGrid style="margin-top:18px"></section>
 <label id=extraRoster hidden><input type=checkbox id=includeActive><span id=extraText></span></label>
-<footer><button class=main id=saveImage>Gambar / video</button><button id=useResult>Gunakan bulan berikutnya</button></footer></main>
+<footer><button class=main id=saveImage>Gambar / video</button><button id=useResult>Gunakan sebagai acuan</button></footer></main>
 <dialog id=moveBox aria-labelledby=moveWho><div class=dialogHead><h2 id=moveWho></h2><button type=button class=dialogClose id=stay aria-label="Tutup pilihan tier" title="Tutup"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><p>Pilih tier tujuan</p><select autofocus id=moveDest aria-label="Pilih tier"></select><div class=line style="margin-top:12px"><button class=main id=moveTo>Pindahkan</button><button id=unplace>Keluarkan</button></div></dialog><dialog id=tierEdit aria-labelledby=tierTitle><div class=dialogHead><h2 id=tierTitle>Atur tier</h2><button type=button class=dialogClose id=cancelTier aria-label="Tutup pengaturan tier" title="Tutup"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><label>Nama tier<input autofocus id=tierName maxlength=24></label><div class=tierColorTitle><span id=paletteTitle>Warna tier</span><span id=colorName role=status></span></div>
 <div id=tierPalette role=group aria-labelledby=paletteTitle></div>
-<label id=customTierColor><span id=colorSample aria-hidden=true></span>Warna kustom<input id=tierColor type=color></label><div class=line><button id=up>Naik</button><button id=down>Turun</button><button id=deleteTier>Hapus tier</button></div><div class=line><button id=saveTier class=main>Simpan</button></div></dialog><main id=edit hidden><header><div><small id=editorMode></small><h1 id=heading>Oshi Sorter</h1></div><button type=button class=themeToggle aria-label="Mode gelap" aria-pressed=false><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class=moon d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z"/><g class=sun><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g></svg></button><div class=line><button id=setup><svg class="uiIcon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg> Beranda</button><button id=keep>Arsipkan</button><button id=next>Bulan berikutnya <svg class="uiIcon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button></div></header>
+<label id=customTierColor><span id=colorSample aria-hidden=true></span>Warna kustom<input id=tierColor type=color></label><div class=line><button id=up>Naik</button><button id=down>Turun</button><button id=deleteTier>Hapus tier</button></div><div class=line><button id=saveTier class=main>Simpan</button></div></dialog><main id=edit hidden><header><div><small id=editorMode></small><div class=titleRow><h1 id=heading dir=auto>Oshi Sorter</h1><button id=rename aria-label="Ubah judul" title="Ubah judul"><svg width="18" height="18" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 16 16 4a2.83 2.83 0 0 1 4 4L8 20l-5 1zM14 6l4 4"/></svg></button></div></div><button type=button class=themeToggle aria-label="Mode gelap" aria-pressed=false><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class=moon d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z"/><g class=sun><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g></svg></button><div class=line><button id=setup><svg class="uiIcon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg> Beranda</button><button id=keep>Arsipkan</button><button id=next>Buat salinan <svg class="uiIcon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button></div></header>
 <p id=message role=status></p><nav><input type=search id=find placeholder="Cari" aria-label="Cari member"><button id=jump aria-label="Ke daftar member">Member</button><button id=undo aria-label="Urungkan perubahan terakhir" title="Urungkan"><svg class="uiIcon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5 3 11l6 6M3 11h12a6 6 0 0 1 6 6v2"/></svg><span>Urungkan</span></button><span id=status></span><button class=main id=openShare>Bagikan <svg class="uiIcon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3m-5 5 5-5 5 5M4 13v6a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-6"/></svg></button><p id=noMatch role=status aria-atomic=true></p></nav>
 <div id=board>
 <aside id=bank>
@@ -399,8 +408,12 @@ img[data-photo]{background:var(--pale);color:transparent}
 <p class=help id=instructions>Tarik ⠿ untuk menggeser. Ketuk foto untuk pindah nomor, seri, atau keluarkan.<span id=relative> Panah dibandingkan dengan <strong id=source></strong>.</span></p>
 <p id=tierHelp>Seret foto ke baris, atau pilih tier lalu ketuk foto. Ketuk label tier untuk mengganti nama, warna, dan urutan.</p><div class=line id=tierTools><button id=addTier><svg class="uiIcon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg> Tambah tier</button></div><div id=empty><div class=sample>#1</div><h3>Ranking masih kosong</h3><p>Ketuk foto di daftar member untuk menambahkannya. Nomor bisa diubah kapan saja.</p></div>
 <section id=grid></section></div></div><footer><button id=reset>Reset urutan</button><span id=save></span></footer>
+<dialog id=titleBox aria-labelledby=titleAction><div class=dialogHead><h2 id=titleAction>Ubah judul</h2><button type=button class=dialogClose id=closeTitle aria-label="Tutup pengaturan judul" title="Tutup"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+<form id=titleForm><label>Judul<input id=newTitle dir=auto maxlength=100 required autofocus></label>
+<p id=copyNote hidden>Susunan asli akan diarsipkan. Salinan menjadi draf aktif dengan urutan yang sama.</p>
+<p id=titleError role=alert></p><button class=main id=applyTitle>Simpan</button></form></dialog>
 <dialog id=shareBox aria-labelledby=shareTitle><div class=line><h2 id=shareTitle>Bagikan ranking</h2><button type=button class=dialogClose id=closeShare aria-label="Tutup menu bagikan" title="Tutup"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
-<div class=fields><label>Nama<input id=label maxlength=45 placeholder="Nama kamu"></label><label>Bulan<input type=month id=when min="2000-01" max="2099-12" placeholder="YYYY-MM"></label></div>
+<div class=fields><label>Judul<input id=label maxlength=100 dir=auto placeholder="Misalnya, Favorit di panggung"></label></div>
 <p id=partial></p>
 <hr><div class=line><button class=main id=exportPic>Gambar / video</button><button id=download>Simpan draf JSON</button></div></dialog>
 <dialog id=box aria-labelledby=who><div class=dialogHead><h2 id=who></h2><button type=button class=dialogClose id=cancel aria-label="Tutup pengaturan ranking" title="Tutup"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><p id=info></p><form class=line><label>Ranking <input type=number inputmode=numeric required min=1 autofocus id=pos></label><button class=main>Pindahkan</button><button type=button id=tie>Seri dengan</button></form><p id=preview></p><div class=line><button id=insertHere>Sisipkan sebelum ini</button><button id=remove>Keluarkan</button></div></dialog>
@@ -559,16 +572,8 @@ function parse(r){
  if(g.some(a=>!a.length)||ids.some(x=>typeof x!=='string'||!validId(x))||new Set(ids).size!==ids.length)throw Error()
  return {d,g}
 }
-function month(s){return s.match(/(20\d\d)[- /]?(0[1-9]|1[012])\s*$/)}
-function suggest(){
- let m=month(data[2])
- if(!m)return fullName(data[2],currentMonth)
- let dt=new Date(+m[1],+m[2],1)
- return data[2].slice(0,m.index)+dt.getFullYear()+String(dt.getMonth()+1).padStart(2,'0')
-}
 function headingText(){
- let m=month(resultName())
- $('heading').textContent=m?new Date(+m[1],m[2]-1,1).toLocaleDateString('id-ID',{month:'long',year:'numeric'}):titleInput.value||'Oshi Sorter'
+ $('heading').textContent=resultName()
 }
 function loadRank(r,v){
  let {d,g}=parse(r)
@@ -579,7 +584,7 @@ function loadRank(r,v){
  labels=nextLabels;active=0
  baseline=d[3]!=='local'&&!labels
  raw=r;data=d;start=labels?(validGroups(d[5]?.previous,original,labels)?onlyActive(d[5].previous,labels):labels.map(()=>[])):baseline?onlyActive(g,null):[];groups=start
- setTitle(suggest())
+ setTitle(d[2].slice(0,100))
  if(v&&validGroups(v.groups,original,labels)){groups=onlyActive(v.groups,labels);setTitle(v.name)}
  $('slot').value='';$('pool').scrollTop=0
  $('source').textContent=d[2]||'hasil awal'
@@ -630,7 +635,7 @@ function keep(){
  }
  if(a[slot]&&(a[slot].raw!==raw||JSON.stringify(a[slot].groups)!==JSON.stringify(groups)||JSON.stringify(a[slot].labels)!==JSON.stringify(labels))&&!confirm('Perbarui arsip '+mode+' '+name+' dengan urutan sekarang?'))return false
  a[slot]={name,groups,labels,raw,time:Date.now()}
- try{localStorage.setItem(archiveKey,JSON.stringify(a));$('message').textContent=name+' sudah tersimpan. Buka lewat Pengaturan → Buka ranking.';return true}
+ try{localStorage.setItem(archiveKey,JSON.stringify(a));$('message').textContent=name+' sudah tersimpan. Buka lewat Beranda → Buka dari link, file, atau arsip.';return true}
  catch{$('message').textContent='Arsip tidak dapat disimpan. Gunakan Simpan draf JSON untuk mencadangkan ranking.';return false}
 }
 $('restore').onclick=()=>{
@@ -639,13 +644,35 @@ $('restore').onclick=()=>{
  if(proceed(isTierDraft(v)))try{loadRank(v.raw,v);openEditor()}catch{$('notice').textContent='Arsip ini tidak memuat member aktif. Pilih arsip lain.'}
 }
 $('keep').onclick=keep
-$('next').onclick=()=>{
- if(!confirm('Arsipkan '+resultName()+' lalu pakai urutan ini sebagai acuan bulan berikutnya?')||!keep())return
- nextFrom({name:resultName(),groups,labels,roster})
+let copying=false
+function editTitle(copy){
+ copying=copy
+ const input=$('newTitle')
+ $('titleAction').textContent=copy?'Buat salinan':'Ubah judul'
+ $('applyTitle').textContent=copy?'Buat salinan':'Simpan'
+ $('copyNote').hidden=!copy
+ $('titleError').textContent=''
+ input.value=copy?('Salinan '+resultName()).slice(0,100):resultName()
+ showPanel('titleBox',copy)
+ input.select()
 }
-function nextFrom(v){
+$('next').onclick=()=>editTitle(true)
+$('rename').onclick=()=>editTitle(false)
+$('titleForm').onsubmit=e=>{
+ e.preventDefault()
+ const name=$('newTitle').value.trim()
+ if(!name||copying&&name===resultName()){
+  $('titleError').textContent=name?'Gunakan judul lain untuk salinan.':'Masukkan judul.'
+  $('newTitle').focus();return
+ }
+ if(copying&&!keep()){$('titleError').textContent='Salinan belum dibuat karena susunan asli belum diarsipkan.';return}
+ $('titleBox').close()
+ if(copying)nextFrom(snapshot(),name)
+ else{setTitle(name);sync()}
+}
+function nextFrom(v,name=v.name){
  const d=v.labels?[3,v.roster,v.name,'local','',{tiers:v.labels,previous:v.groups}]:[3,v.groups,v.name,'previous','',{waiting:v.roster.filter(id=>!v.groups.flat().includes(id))}]
- loadRank(encode(d));openEditor()
+ loadRank(encode(d));setTitle(name);openEditor()
 }
 function sync(){
 headingText()
@@ -663,7 +690,7 @@ try{
  localStorage.setItem(draftKeys[type],JSON.stringify(currentDraft))
  $('save').textContent='Draf '+modeName(labels)+' tersimpan otomatis di browser ini.'
 }catch{$('save').textContent='Draf hanya tersimpan sementara. Pilih Bagikan → Simpan draf JSON sebelum menutup halaman.'}
-try{localStorage.setItem('oshi-owner',titleInput.value.trim())}catch{}
+
 }
 function rank(id,g=groups){return g.findIndex(a=>a.includes(id))+1}
 // Keep existing portrait nodes attached when only their position changes.
@@ -749,7 +776,7 @@ if(id){let el=grid.querySelector('[data-id="'+id+'"]');el.scrollIntoView({block:
 }
 $('undo').onclick=()=>{({groups,labels}=historyList.pop());active=0;render()}
 $('reset').onclick=()=>{if(confirm(baseline?'Kembalikan urutan ke '+$('source').textContent+'?':'Kembalikan semua member ke daftar yang belum masuk?'))commit(labels?labels.map(()=>[]):start)}
-titleInput.oninput=$('when').onchange=sync
+titleInput.oninput=sync
 $('find').oninput=()=>{
  let q=$('find').value.trim().toLowerCase()
  for(let c of grid.querySelectorAll('[data-id]'))c.classList.toggle('hit',!!q&&matches(c.dataset.id,q))
@@ -822,18 +849,19 @@ const ids=Object.keys(members).sort((a,b)=>nickname(a).localeCompare(nickname(b)
 const gens=[...new Set(ids.map(id=>members[id][2]))].sort((a,b)=>Number(a)-Number(b))
 const labelGen=g=>g.startsWith('V')?'JKT48V '+g.slice(1):'Gen '+g
 let mode='both',chosen=new Set(gens),eligible=[]
-const date=new Date(),currentMonth=date.getFullYear()+'-'+String(date.getMonth()+1).padStart(2,'0')
-$('period').value=currentMonth
-$('name').value=''
-try{$('name').value=localStorage.getItem('oshi-owner')||''}catch{}
-function fullName(n,p){return (n.trim()||'Oshi Sorter')+' '+(p||currentMonth).replace('-','')}
-function resultName(){return fullName(titleInput.value,$('when').value)}
-function setTitle(name){
- const m=month(name)
- titleInput.value=m?name.slice(0,m.index).trim():name
- $('when').value=m?m[1]+'-'+m[2]:currentMonth
+function resultName(){return titleInput.value.trim()||modeName(labels)+' saya'}
+function setTitle(name){titleInput.value=name.trim()}
+function fileTitle(name){
+ const safe=name.replace(/[<>:"/\\|?*\x00-\x1f]/g,'_').replace(/[. ]+$/,'')
+ let result='',bytes=0
+ const encoder=new TextEncoder()
+ for(const ch of safe){
+  bytes+=encoder.encode(ch).length
+  if(bytes>120)break
+  result+=ch
+ }
+ return result||'Oshi Sorter'
 }
-// Only section names go in the URL. Draft contents stay in this browser.
 let restoring=false
 function screen(id,state=null){
  const section=id==='edit'?modeName(labels):id==='result'?'Hasil':'Beranda'
@@ -937,7 +965,7 @@ function openEditor(){
 }
 function fresh(order){
  if(!proceed(tierMode))return
- let name=fullName($('name').value,$('period').value)
+ let name=$('name').value.trim()
  loadRank(encode([3,order,'urutan awal','local','',tierMode?{tiers:defaults}:{}]))
  setTitle(name);openEditor()
 }
@@ -1034,7 +1062,7 @@ $('file').onchange=async e=>{
 $('download').onclick=()=>{
  const name=resultName()
  const a=document.createElement('a')
- a.download=name.replace(/[^a-zA-Z0-9 _-]/g,'_')+(labels?'-tier-list':'-ranking')+'.json'
+ a.download=fileTitle(name)+(labels?'-tier-list':'-ranking')+'.json'
  a.href=URL.createObjectURL(new Blob([JSON.stringify({name,groups,labels,raw})],{type:'application/json'}))
  a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
 }
@@ -1194,7 +1222,7 @@ function preview(v,code=null){document.querySelectorAll("dialog[open]").forEach(
  const missing=ids.length-v.roster.length
  $('extraRoster').hidden=!v.fromCode||missing<=0||!v.roster.length
  $('includeActive').checked=false
- $('extraText').textContent='Tambahkan '+missing+' member aktif lainnya ke daftar pilihan bulan berikutnya'
+ $('extraText').textContent='Tambahkan '+missing+' member aktif lainnya ke daftar pilihan'
  $('saveImage').disabled=$('useResult').disabled=!v.groups.flat().length
  if(v.groups.flat().length){
   if(v.groups.flat().some(id=>!members[id][1]))$('resultGrid').textContent='Menunggu foto member…'
@@ -1243,6 +1271,7 @@ for(const dialog of document.querySelectorAll('dialog')){
  })
 }
 function restoreEditorPanel(panel,target){
+ if(panel==='titleBox')return editTitle(target===true)
  if(panel==='shareBox'||panel==='exportBox'){
   if(!$('shareBox').open)$('shareBox').showModal()
   if(panel==='exportBox'&&groups.flat().length)openExport(snapshot())
@@ -1349,6 +1378,18 @@ function autoLayout(entries,tier,total){
  const h=top+content-gap+pad,scale=Math.min(1,7900/h)
  return {w,h,pad,gap,tagW,cols,cw,ch,bar,cardH,rowH,top,offset:0,scale}
 }
+function titleLines(c,text,width,size){
+ const title=text.trim()||'Oshi Sorter'
+ c.save();c.font='700 '+size+'px "Segoe UI",system-ui,sans-serif'
+ const fits=c.measureText(title).width<=width
+ c.restore()
+ if(fits)return [title]
+ const chars=Array.from(title),mid=Math.ceil(chars.length/2)
+ for(let n=0;n<=Math.floor(mid*.4);n++){
+  for(const j of [mid-n,mid+n])if(chars[j]===' ')return [chars.slice(0,j).join('').trim(),chars.slice(j+1).join('').trim()]
+ }
+ return [chars.slice(0,mid).join(''),chars.slice(mid).join('')]
+}
 async function buildCanvas(v,entries,seq,format='auto',parts=null){
  const tier=!!v.labels
  const chosen=entries.flatMap(({i,people})=>people.map(id=>({i,id})))
@@ -1380,9 +1421,8 @@ async function buildCanvas(v,entries,seq,format='auto',parts=null){
  c.save();c.translate(0,offset)
  txt('JKT48   /   OSHI SORTER',pad,44,24,'#ffabc6',600)
  txt(tier?'TIER LIST':'RANKING',w-pad,44,24,'#ffabc6',340,'right')
- let m=month(v.name),title=m?v.name.slice(0,m.index).trim():v.name
- txt(title||'Oshi Sorter',pad,113,58,'#ffffff',fixed?w-2*pad-390:720)
- if(m)txt(new Date(+m[1],m[2]-1,1).toLocaleDateString('id-ID',{month:'long',year:'numeric'}),w-pad,113,34,'#ffffff',365,'right')
+ const lines=titleLines(c,v.name,w-2*pad,58)
+ lines.forEach((line,i)=>txt(line,pad,lines.length===1?113:89+i*43,lines.length===1?58:38,'#ffffff',w-2*pad))
  rect(pad,161,w-pad*2,2,0,'#513e59')
  c.restore()
  function card(id,x,y,i){
@@ -1517,8 +1557,7 @@ function revealScene(v,board,parts,format){
  const width=board.width+(board.width%2),height=board.height+(board.height%2)
  const w=board.width/parts.scale,h=board.height/parts.scale,u=Math.min(w,h*1.22)
  const clamp=x=>Math.max(0,Math.min(1,x)),ease=x=>1-Math.pow(1-clamp(x),3)
- const m=month(v.name),name=(m?v.name.slice(0,m.index):v.name).trim()||'Oshi Sorter'
- const date=m?new Date(+m[1],m[2]-1,1).toLocaleDateString('id-ID',{month:'long',year:'numeric'}):''
+ const name=v.name.trim()||'Oshi Sorter'
  const colors=['#ff92b9',...medals,'#ffedf6']
  function draw(c,t){
   c.setTransform(1,0,0,1,0,0)
@@ -1599,10 +1638,10 @@ function revealScene(v,board,parts,format){
    glow.addColorStop(0,'#672441');glow.addColorStop(1,'#21182c')
    c.fillStyle=glow;c.fillRect(0,0,w,h)
    c.translate(0,(1-k)*u*.08);c.globalAlpha=fade*k
-   label('JKT48   /   OSHI SORTER',w/2,h/2-u*.17,u*.032,'#ffabc6')
-   label(name,w/2,h/2-u*.055,u*.11,'#fff')
-   label(tier?'TIER REVEAL':'RANKING REVEAL',w/2,h/2+u*.06,u*.049,'#ffda65')
-   label(date,w/2,h/2+u*.15,u*.038,'#fff')
+   const lines=titleLines(c,name,w*.87,u*.085)
+   label('JKT48   /   OSHI SORTER',w/2,h/2-u*.15,u*.032,'#ffabc6')
+   lines.forEach((line,i)=>label(line,w/2,h/2+(i-(lines.length-1)/2)*u*.074,u*(lines.length===1?.085:.064),'#fff'))
+   label(tier?'TIER REVEAL':'RANKING REVEAL',w/2,h/2+u*.15,u*.049,'#ffda65')
    c.restore()
   }
   if(t>time-.25&&t<time+1.3){
@@ -1946,7 +1985,7 @@ $('copyImage').onclick=async()=>{
 function downloadMedia(url,extension){
  if(!url)return
  const suffix=!$('countLabel').hidden?'-'+$('cardCount').value+'-kartu':(expData.labels?'-tier-':'-rank-')+selectedRows.map(i=>i+1).join('-').slice(0,110)
- const file=expData.name.replace(/[^a-z0-9 _-]/ig,'_')+suffix+(imageFormat==='auto'?'':'-'+imageFormat)+'.'+extension
+ const file=fileTitle(expData.name)+suffix+(imageFormat==='auto'?'':'-'+imageFormat)+'.'+extension
  const a=document.createElement('a')
  a.href=url;a.download=file;document.body.append(a);a.click();a.remove()
 }
