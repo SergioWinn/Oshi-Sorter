@@ -245,6 +245,10 @@ body{
 #proof[aria-busy=true]:empty{margin-top:14px;min-height:90px;display:grid;place-items:center;background:var(--paper);border-radius:12px;font-size:14px;color:var(--muted)}
 #proof[aria-busy=true]:empty:before{content:'Menyiapkan gambar…'}
 #proof{scrollbar-width:thin}
+#previewFrame{position:relative}
+#previewFrame:has(#photoState:not([hidden])){min-height:132px}
+#photoState{position:absolute;inset:0;display:grid;justify-items:center;align-content:center;gap:10px;text-align:center;padding:12px;background:var(--paper);border-radius:12px}
+#photoMessage{margin:0;color:var(--ink)}
 .rank{padding:2px 5px;font-size:12px;line-height:1.25;border-radius:5px}
 @media(max-width:540px){.rank{font-size:11px;padding:2px 4px}}
 #exportBox #proof:focus-visible{border-radius:12px}
@@ -370,7 +374,10 @@ img[data-photo]{background:var(--pale);color:transparent}
 <div class=line><button class=main id=makeMovie disabled>Buat pratinjau video</button><button id=stopMovie hidden>Batal</button><button class=main id=downloadMovie hidden>Unduh video</button></div>
 </div>
 <details id=exportNames hidden><summary id=exportNamesTitle>Daftar member dalam gambar</summary><ul id=exportList tabindex=0 aria-labelledby=exportNamesTitle></ul></details>
-<div id=proof role=region aria-label="Pratinjau gambar"></div></dialog>
+<div id=previewFrame>
+<div id=proof role=region aria-label="Pratinjau gambar"></div>
+<div id=photoState hidden><p role=status id=photoMessage></p><button type=button id=retryPhotos hidden>Coba lagi</button></div>
+</div></dialog>
 <main id=result hidden><header><div><small>JKT48 / OSHI SORTER</small><h1 id=resultTitle></h1></div><div class="themeTools"><button id=createOwn>Susun sendiri</button><button type=button class=themeToggle aria-label="Mode gelap" aria-pressed=false><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class=moon d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z"/><g class=sun><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g></svg></button></div></header>
 <p id=resultInfo></p><section id=resultGrid style="margin-top:18px"></section>
 <label id=extraRoster hidden><input type=checkbox id=includeActive><span id=extraText></span></label>
@@ -499,8 +506,25 @@ function attachPhoto(img,id){
  if(members[id][1])img.src=members[id][1]
  else img.dataset.photo=id
 }
+let lastPhotoAt=0,photoTimer
+function finishPendingPhotos(){
+ clearInterval(photoTimer);photoTimer=null
+ for(const resolve of photoWaiters.values())resolve()
+ photoWaiters.clear()
+}
+function waitForPhoto(id){
+ if(!photoTimer){
+  lastPhotoAt=performance.now()
+  // Stopping navigation can skip DOMContentLoaded. Bound inactivity, not total transfer time.
+  photoTimer=setInterval(()=>{
+   if(document.readyState!=='loading'||performance.now()-lastPhotoAt>20000)finishPendingPhotos()
+  },500)
+ }
+ return new Promise(resolve=>photoWaiters.set(id,resolve))
+}
 function receivePhoto(id,src){
  document.currentScript?.remove()
+ lastPhotoAt=performance.now()
  if(!Object.hasOwn(members,id))return
  members[id][1]=src
  for(const img of document.querySelectorAll('img[data-photo="'+id+'"]')){
@@ -509,11 +533,9 @@ function receivePhoto(id,src){
  }
  photoWaiters.get(id)?.()
  photoWaiters.delete(id)
+ if(!photoWaiters.size&&photoTimer)finishPendingPhotos()
 }
-document.addEventListener('DOMContentLoaded',()=>{
- for(const resolve of photoWaiters.values())resolve()
- photoWaiters.clear()
-},{once:true})
+document.addEventListener('DOMContentLoaded',finishPendingPhotos,{once:true})
 const onRoster=id=>Object.hasOwn(members,id)
 function onlyActive(g,t){return g.map(a=>a.filter(onRoster)).filter(a=>t||a.length)}
 let groups,selected,drag,data,start,raw,roster=[],baseline=false
@@ -1280,12 +1302,12 @@ async function portrait(id){
  if(!portraits.has(id)){
   portraits.set(id,(async()=>{
    if(!members[id][1]&&document.readyState==='loading')
-    await new Promise(resolve=>photoWaiters.set(id,resolve))
+    await waitForPhoto(id)
    if(!members[id][1])throw Error('Missing portrait')
    const im=new Image();im.src=members[id][1]
    await im.decode()
    return im
-  })())
+  })().catch(error=>{portraits.delete(id);throw error}))
  }
  return portraits.get(id)
 }
@@ -1330,13 +1352,21 @@ function autoLayout(entries,tier,total){
 async function buildCanvas(v,entries,seq,format='auto',parts=null){
  const tier=!!v.labels
  const chosen=entries.flatMap(({i,people})=>people.map(id=>({i,id})))
- const images=new Map(await Promise.all(chosen.map(async({id})=>[id,await portrait(id)])))
- if(seq!==undefined&&seq!==expSeq)return
  const total=chosen.length
  const fixed=format!=='auto'
  const {w,h,pad,gap,tagW,cols,cw,ch,bar,cardH,rowH,top,offset,scale}=fixed?socialLayout(format,entries,tier,total):autoLayout(entries,tier,total)
  const canvas=document.createElement('canvas')
  canvas.width=Math.round(w*scale);canvas.height=Math.ceil(h*scale)
+ if(seq!==undefined){
+  // Reserve the exact final geometry before waiting for the original WebPs.
+  canvas.setAttribute('role','img')
+  canvas.setAttribute('aria-label',v.name+' · '+$('exportSummary').textContent+' · '+describeImage(v,entries))
+  if(parts)movieDetails(v,canvas)
+  $('proof').replaceChildren(canvas);$('proof').scrollTop=0
+  if(chosen.some(({id})=>!members[id][1]))photoStatus('Menunggu foto member yang dipilih…')
+ }
+ const images=new Map(await Promise.all(chosen.map(async({id})=>[id,await portrait(id)])))
+ if(seq!==undefined&&seq!==expSeq)return
  const c=canvas.getContext('2d');c.scale(scale,scale)
  function rect(x,y,width,height,r,color){
   c.beginPath();if(c.roundRect)c.roundRect(x,y,width,height,r);else c.rect(x,y,width,height)
@@ -1406,7 +1436,47 @@ function describeImage(v,entries){
   return lines.map(line=>line.textContent).join('; ')
 }
 let expData,expSeq=0,readyURL,selectedRows,readyBlob
+let photoRetry
+function photoStatus(message='',retry=false){
+ $('photoState').hidden=!message
+ $('photoMessage').textContent=message
+ $('retryPhotos').hidden=!retry
+}
+$('retryPhotos').onclick=async()=>{
+ if(photoRetry)return
+ if(location.protocol==='file:'){
+  if(confirm('Muat ulang file HTML? Pastikan draf sudah disimpan.'))location.reload()
+  return
+ }
+ const job=photoRetry=new AbortController(),seq=expSeq
+ const timeout=setTimeout(()=>job.abort(),45000)
+ const retry=$('retryPhotos')
+ retry.disabled=true
+ $('photoMessage').textContent='Memuat ulang foto…'
+ try{
+  // Read only validated data URLs from the same static page. Never execute the response.
+  const response=await fetch(location.href.split('#')[0],{signal:job.signal,cache:'no-store',redirect:'error'})
+  if(!response.ok)throw Error()
+  const html=await response.text()
+  if(seq!==expSeq||job.signal.aborted)return
+  const pattern=/<script>receivePhoto\("(\d+)","(data:image\/webp;base64,[A-Za-z0-9+/=]+)"\)<\/script>/g
+  let count=0
+  for(const [,id,src] of html.matchAll(pattern)){
+   if(onRoster(id)&&!members[id][1]){receivePhoto(id,src);count++}
+  }
+  if(!count)throw Error()
+  refreshImage()
+  $('exportNamesTitle').focus({preventScroll:true})
+ }catch{
+  if(seq===expSeq)photoStatus('Foto belum bisa dimuat. Periksa koneksi lalu coba lagi.',true)
+ }finally{
+  clearTimeout(timeout)
+  if(photoRetry===job){photoRetry=null;retry.disabled=false}
+ }
+}
 function clearPng(){
+ photoRetry?.abort();photoRetry=null;$('retryPhotos').disabled=false
+ photoStatus()
  clearMovie()
  if(readyURL)URL.revokeObjectURL(readyURL)
  readyURL=readyBlob=null;$('copyImage').disabled=$('confirmPng').disabled=true;$('copyFeedback').textContent=''
@@ -1425,7 +1495,7 @@ function rangeIndices(text,n){
 // All cues use the actual export bounds. A tied rank is a single cue.
 function revealScene(v,board,parts,format){
  const tier=!!v.labels,order=[...new Set(parts.map(p=>p.i))].reverse()
- const duration=30,opening=1.65,time=duration-4
+ const duration=movieDuration,opening=1.65,time=duration-4
  const cues=[]
  for(const i of order){
   const items=parts.filter(p=>p.i===i)
@@ -1680,10 +1750,14 @@ function clearMovie(){
  $('movieBar').hidden=$('stopMovie').hidden=true
  for(const id of ['movieInfo','movieTitle','movieStatus'])$(id).textContent=''
 }
+const movieDuration=30
+function movieDetails(v,canvas){
+ const {width,height}=canvas
+ $('movieTitle').textContent=v.labels?'Tier Reveal':'Ranking Reveal'
+ $('movieInfo').textContent=(v.labels?'Dari tier terbawah ke atas. ':'Dari peringkat terbawah ke atas. ')+movieDuration+' detik · '+(width+width%2)+' × '+(height+height%2)+' px · Tanpa suara'
+}
 function setupMovie(v,canvas,parts){
  scene=revealScene(v,canvas,parts,imageFormat)
- $('movieTitle').textContent=v.labels?'Tier Reveal':'Ranking Reveal'
- $('movieInfo').textContent=(v.labels?'Dari tier terbawah ke atas. ':'Dari peringkat terbawah ke atas. ')+scene.duration+' detik · '+scene.width+' × '+scene.height+' px · Tanpa suara'
  const ok=!!(window.VideoEncoder&&window.VideoFrame||window.MediaRecorder&&canvas.captureStream)
  $('makeMovie').disabled=!ok
  if(!ok)$('movieStatus').textContent='Browser ini belum mendukung ekspor video. Buka HTML di Chrome atau Edge.'
@@ -1792,13 +1866,10 @@ async function prepareImage(v,rows,limit,seq){
  if(seq!==expSeq)return
  try{
   const entries=exportEntries(v,rows,limit)
-  if(entries.some(e=>e.people.some(id=>!members[id][1])))$('proof').textContent='Menunggu foto member yang dipilih…'
   const parts=movieMode?[]:null
   const canvas=await buildCanvas(v,entries,seq,imageFormat,parts)
   if(seq!==expSeq)return
-  canvas.setAttribute('role','img')
-  canvas.setAttribute('aria-label',v.name+' · '+$('exportSummary').textContent+' · '+describeImage(v,entries))
-  $('proof').replaceChildren(canvas);$('proof').scrollTop=0
+  photoStatus()
   if(parts){setupMovie(v,canvas,parts);return}
   const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'))
   if(seq!==expSeq)return
@@ -1806,8 +1877,11 @@ async function prepareImage(v,rows,limit,seq){
   readyBlob=blob;readyURL=URL.createObjectURL(blob);$('copyImage').disabled=$('confirmPng').disabled=false
  }catch(error){
   if(seq===expSeq){
-   $('proof').replaceChildren()
-   $('exportSummary').textContent=error.message==='Missing portrait'?'Foto belum lengkap. Muat ulang halaman untuk mencoba lagi.':'Gambar gagal dimuat. Coba pilih lebih sedikit member.'
+   if(error.message==='Missing portrait')photoStatus('Unduhan foto terhenti. Periksa koneksi lalu coba lagi.',true)
+   else{
+    photoStatus();$('proof').replaceChildren()
+    $('exportSummary').textContent='Gambar gagal dimuat. Coba pilih lebih sedikit member.'
+   }
   }
  }
  finally{if(seq===expSeq)$('proof').setAttribute('aria-busy','false')}
