@@ -303,7 +303,13 @@ body ::selection{background:var(--accent);color:white}
 #moviePanel strong{display:block}
 #moviePanel p{margin:5px 0 10px;line-height:1.45}
 #moviePanel progress{width:100%;accent-color:var(--accent);height:10px;display:block;margin-bottom:10px}
-#moviePanel video{display:block;max-height:50dvh;width:100%;background:#21182c;border-radius:12px;margin-bottom:10px}
+#transport{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;gap:6px}
+#transport button{padding:8px 10px;min-width:58px}
+#transport input{accent-color:var(--accent);padding:0;cursor:pointer;margin:0}
+#transport output{font-variant-numeric:tabular-nums;font-size:14px}
+#moviePanel .nativeChoice{font-size:14px;margin:0}
+#nativeControls{width:20px;min-height:20px;margin:0;accent-color:var(--accent)}
+#moviePanel video{contain:paint;isolation:isolate;transform:translateZ(0);display:block;max-height:50dvh;width:100%;background:#21182c;border-radius:12px;margin-bottom:10px}
 #moviePanel button{flex:1}
 #moviePanel .line{gap:7px}
 #exportBox.movie #proof:not(:empty){display:grid;justify-items:center;max-height:none;background:var(--paper);border-radius:12px;padding:10px}
@@ -415,6 +421,12 @@ img[data-photo]{background:var(--pale);color:transparent}
 <div id=songTools><select aria-label="Pilih musik latar" id=song><option value=Bintang>Bintang · Idol pop</option><option value=Pijar>Pijar · Elektro pop</option><option value=Senja>Senja · Sinematik</option></select><button type=button id=listenSong>Dengar</button></div>
 <audio id=audition preload=none hidden></audio>
 <video id=moviePlayer playsinline controls preload=auto hidden aria-label="Pratinjau video" aria-describedby=exportList></video>
+<div id=previewControls hidden>
+<div id=transport><button type=button id=togglePlayback>Putar</button>
+<input type=range id=playhead min=0 max=30 step=0.1 value=0 aria-label="Posisi video">
+<output id=playTime aria-hidden=true>0:00</output><button type=button id=expandMovie aria-label="Layar penuh">Penuh</button></div>
+<label class=nativeChoice><input type=checkbox id=nativeControls>Kontrol bawaan browser (volume, kecepatan)</label>
+</div>
 <p id=movieStatus role=status></p><progress id=movieBar max=100 value=0 hidden aria-label="Proses pembuatan video"></progress>
 <div class=line><button class=main id=makeMovie disabled>Buat pratinjau video</button><button id=stopMovie hidden>Batal</button><button class=main id=downloadMovie hidden>Unduh video</button></div>
 </div>
@@ -1694,7 +1706,7 @@ function pageScene(v,board,parts,format){
  const bottom=format==='story'?225:top
  const area=H-top-bottom,mid=top+area/2
  const name=v.name.trim()||'Oshi Sorter',pink='#ffabc6'
- const plate=document.createElement('canvas');plate.width=W;plate.height=H
+ const plate=document.createElement('canvas')
  const g=plate.getContext('2d',{alpha:false})
  let last
  function label(t,x,y,size,ink,max=W*.89,weight=800){
@@ -1754,7 +1766,12 @@ function pageScene(v,board,parts,format){
  }
  function draw(c,t){
   c.setTransform(1,0,0,1,0,0)
-  if(t>=27){c.fillStyle='#21182c';c.fillRect(0,0,W,H);c.drawImage(board,0,0);return}
+  if(t>=27){
+   // Drop the reveal backing store before the video decoder needs its buffers.
+   if(plate.width===W){plate.width=plate.height=1;last=undefined}
+   c.fillStyle='#21182c';c.fillRect(0,0,W,H);c.drawImage(board,0,0);return
+  }
+  if(plate.width!==W||plate.height!==H){plate.width=W;plate.height=H}
   const p=t<2?null:pages.find(q=>t<q.start+q.length)||pages.at(-1)
   if(last!==p||t===0){paint(p);last=p}
   c.drawImage(plate,0,0)
@@ -2160,12 +2177,57 @@ for(const id of ['asImage','asMovie'])$(id).onclick=()=>{
  if(movieMode===(id==='asMovie'))return
  setMedia(!movieMode);refreshImage()
 }
+// Keep playback controls outside the video layer to avoid animated overlays.
+const playhead=$('playhead'),togglePlayback=$('togglePlayback')
+function syncTransport(){
+ const time=Math.floor(player.currentTime||0)
+ playhead.value=player.currentTime||0
+ $('playTime').textContent=Math.floor(time/60)+':'+String(time%60).padStart(2,'0')
+ playhead.setAttribute('aria-valuetext',time+' detik')
+}
+const expandMovie=$('expandMovie')
+expandMovie.hidden=!(document.fullscreenEnabled&&player.requestFullscreen||player.webkitEnterFullscreen)
+expandMovie.onclick=async()=>{
+ player.controls=true
+ try{
+  if(document.fullscreenEnabled&&player.requestFullscreen)await player.requestFullscreen()
+  else player.webkitEnterFullscreen()
+ }catch{
+  $('nativeControls').checked=true
+  setTransport()
+ }
+}
+player.addEventListener('fullscreenchange',()=>{if(document.fullscreenElement!==player)setTransport()})
+player.addEventListener('webkitendfullscreen',setTransport)
+function setTransport(){
+ const native=$('nativeControls').checked||!Number.isFinite(player.duration)||player.duration<=0
+ player.controls=native
+ $('transport').hidden=native
+ playhead.max=native?30:player.duration
+ syncTransport()
+}
+$('nativeControls').onchange=setTransport
+playhead.oninput=()=>{player.currentTime=+playhead.value}
+player.ontimeupdate=syncTransport
+player.addEventListener('play',()=>{togglePlayback.textContent='Jeda'})
+player.onpause=()=>{togglePlayback.textContent='Putar'}
+togglePlayback.onclick=()=>{
+ if(!player.paused)return player.pause()
+ player.play().catch(e=>{if(e.name!=='AbortError')$('movieStatus').textContent='Video belum bisa diputar. Coba kontrol bawaan browser.'})
+}
+player.onclick=()=>{if(!player.controls)togglePlayback.click()}
+let previewTimer
+function clearPreviewWait(){
+ clearTimeout(previewTimer)
+ player.oncanplaythrough=player.onloadeddata=null
+}
 function resetPlayer(){
+ clearPreviewWait()
  stopSample()
- player.onerror=player.onloadeddata=null
+ player.onerror=null
  player.pause()
  if(player.hasAttribute('src')){player.removeAttribute('src');player.load()}
- player.hidden=true
+ player.hidden=true;$('previewControls').hidden=true
  if(movieURL)URL.revokeObjectURL(movieURL)
  movieURL=null;$('downloadMovie').hidden=true
 }
@@ -2266,21 +2328,31 @@ $('makeMovie').onclick=async()=>{
   const ext=blob.type.includes('mp4')?'mp4':'webm'
   const url=movieURL=URL.createObjectURL(blob)
   player.onerror=()=>failed('Video gagal diputar. Coba ukuran X atau Story IG.')
-  player.onloadeddata=()=>{
+  function ready(){
    if(job!==movieJob||signal.aborted)return
    lockMovieSettings(false)
    const focusPlayer=document.activeElement===$('stopMovie')
    bar.hidden=$('stopMovie').hidden=true
+   setTransport()
+   togglePlayback.textContent='Putar'
+   $('previewControls').hidden=false
    $('proof').hidden=true;player.hidden=false
    status.textContent='Video siap. Tekan putar untuk melihat hasilnya.'
    const download=$('downloadMovie')
    download.textContent='Unduh '+ext.toUpperCase()
    download.hidden=false
    download.onclick=()=>{if(movieURL===url)downloadMedia(url,ext)}
-   player.onloadeddata=null
-   if(focusPlayer)player.focus()
+   clearPreviewWait()
+   if(focusPlayer)(player.controls?player:togglePlayback).focus()
   }
   signal.addEventListener('abort',()=>failed('Pembuatan video dibatalkan.'),{once:true})
+  // Wait for buffered playback, with a first-frame fallback for native recorders.
+  player.oncanplaythrough=ready
+  player.onloadeddata=()=>{
+   if(job!==movieJob||signal.aborted)return
+   if(player.readyState===4)ready()
+   else previewTimer=setTimeout(ready,600)
+  }
   player.src=url;player.load()
  }catch(err){
   failed(signal.aborted?'Pembuatan video dibatalkan.':err.message==='Audio'?'Musik gagal dimuat. Coba lagi atau nonaktifkan musik latar.':$('musicOn').checked?'Video gagal dibuat. Coba lagi atau nonaktifkan musik latar.':'Video gagal dibuat. Coba lebih sedikit kartu atau gunakan ukuran X.')
