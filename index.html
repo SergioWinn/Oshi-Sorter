@@ -349,6 +349,10 @@ img[data-photo]{background:var(--pale);color:transparent}
 .photoBar select{width:auto;max-width:100%;margin:0;min-width:0;min-height:44px}
 .photoBar button{min-height:44px}
 @media(max-width:540px){.photoBar label{width:100%}.photoBar select{flex:1}.photoBar button{width:100%}}
+#scope{width:100%;min-height:46px;margin:6px 0 8px}
+.scopeLabel{font-weight:600;color:var(--muted)}
+#rosterNote,#photoTip{line-height:1.45}
+#photoTip{margin:0 0 16px;color:var(--muted)}
 </style><noscript>Buka file HTML ini di browser yang mengizinkan JavaScript.</noscript>
 <div id=home inert>
 <div class=head><div><small>JKT48　/　OSHI SORTER</small><h1>Susun favoritmu</h1></div><div class="themeTools"><div id=faces></div><button type=button class=themeToggle aria-label="Mode gelap" aria-pressed=false><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class=moon d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z"/><g class=sun><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g></svg></button></div></div>
@@ -358,7 +362,12 @@ img[data-photo]{background:var(--pale);color:transparent}
 </div>
 <article><h2>Pilih format</h2><div id=mode>
 <button id=tiers aria-pressed=true><i aria-hidden=true><em></em><em></em><em></em></i><div><b>Tier list</b><span>Kelompokkan per baris</span></div></button>
-<button id=numbers aria-pressed=false><i aria-hidden=true><em></em><em></em><em></em><em></em></i><div><b>Ranking</b><span>Urutkan dari nomor&nbsp;1</span></div></button></div><h2>Hanya member dan trainee aktif</h2>
+<button id=numbers aria-pressed=false><i aria-hidden=true><em></em><em></em><em></em><em></em></i><div><b>Ranking</b><span>Urutkan dari nomor&nbsp;1</span></div></button></div><h2>Pilih peserta</h2>
+<label for=scope class=scopeLabel>Cakupan</label>
+<select id=scope>
+<option value=active>Aktif saja</option><option value=all>Semua · aktif dan alumni</option>
+<option value=former>Semua alumni</option><option>Ex member</option><option>Ex trainee</option><option>Ex JKT48V</option>
+</select>
 <div class=line id=filters><button id=both>Semua aktif</button><button id=regular>Member</button><button id=trainee>Trainee</button></div><p id=rosterNote></p>
 <div class="line genhead"><h2>Generasi</h2><div class=line><button id=allGen>Semua</button><button id=clearGen>Kosongkan</button></div></div>
 <div id=gens><i aria-hidden=true></i><i aria-hidden=true></i><i aria-hidden=true></i><i aria-hidden=true></i><i aria-hidden=true></i><i aria-hidden=true></i><i aria-hidden=true></i><i aria-hidden=true></i><i aria-hidden=true></i><i aria-hidden=true></i></div><hr>
@@ -367,6 +376,7 @@ img[data-photo]{background:var(--pale);color:transparent}
 <button id=kabesha aria-pressed=true><svg aria-hidden=true viewBox="0 0 24 24"><rect x="3" y="2" width="18" height="20" rx="3"/><circle cx="12" cy="9" r="3"/><path d="M6.5 19a5.5 5.5 0 0 1 11 0"/></svg>Kabesha</button>
 <button id=carnival aria-pressed=false><svg aria-hidden=true viewBox="0 0 24 24"><path d="M5 22V3m0 1q4-3 8-1t8 0v11q-4 2-8 0t-8 1"/><path d="M9 9q3 4 7 1"/></svg>Smile Carnival</button>
 </div>
+<p id=photoTip hidden>Smile Carnival hanya tersedia untuk peserta aktif. Alumni memakai foto profil.</p>
 <div class=fields><label>Judul<input id=name maxlength=100 dir=auto placeholder="Misalnya, Favorit di panggung"></label></div>
 <p id=desc></p>
 <div class="line actions"><strong id=count aria-live=polite></strong><button id=go class=main>Mulai menyusun <svg class="uiIcon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button></div>
@@ -534,11 +544,16 @@ for(const [id,profile] of Object.entries(members)){
  const until=inactiveFrom[profile[0]]
  if(until&&until<=todayInJakarta)delete members[id]
 }
+const alumni={"65ce68e91dd7aa2c8c0ca67a":["Icha","assets/alumni-65ce68e91dd7aa2c8c0ca67a.0e399a2601d5fada.webp","1","Ex trainee","Allisa Astri"],"65ce68e51dd7aa2c8c0ca57e":["Mova","assets/alumni-65ce68e51dd7aa2c8c0ca57e.6812e550908810c5.webp","1","Ex member","Alissa Galliamova"],"34":["Ayana / A-chan","assets/alumni-34.abf323e5aeaf55a5.webp","1","Ex member","Ayana Shahab"],"38":["Beby","assets/alumni-38.57af2ab02a81ef7b.webp","1","Ex member","Beby Chaesara Anadila"],"54":["Cindy G1","assets/alumni-54.fe3d1a15c05a359d.webp","1","Ex member","Cindy Gulla"],"65ce68e81dd7aa2c8c0ca664":["Cleo","assets/alumni-65ce68e81dd7aa2c8c0ca664.11a0491e98e6ea11.webp","1","Ex trainee","Cleopatra"],"65ce68e51dd7aa2c8c0ca57c":["Delima","assets/alumni-65ce68e51dd7aa2c8c0ca57c.c9ce7d9ba7f7abb4.webp","1","Ex member","Delima Rizky"],"68":["Kinal","assets/alumni-68.d25b17bdee52cde7.webp","1","Ex member","Devi Kinal Putri"],"72":["Nyash","assets/alumni-72.80102c786aabe79c.webp","1","Ex member","Diasta Priswarini"],"65ce68e61dd7aa2c8c0ca5d6":["Fira","assets/alumni-65ce68e61dd7aa2c8c0ca5d6.5111faf42713871e.webp","1","Ex trainee","Fahira"],"95":["Frieska","assets/alumni-95.d2f01a554e5bae1a.webp","1","Ex member","Frieska Anastasia Laksani"],"98":["Gaby","assets/alumni-98.3229d2bd1b372326.jpeg","1","Ex member","Gabriela Margareth Warouw"],"103":["Ghaida","assets/alumni-103.327ea3098a84d1d5.webp","1","Ex member","Ghaida Farisya"],"65ce68e91dd7aa2c8c0ca67c":["Becky","assets/alumni-65ce68e91dd7aa2c8c0ca67c.9228157b3c0e76ba.webp","1","Ex trainee","Intania Pratama Ilham"],"128":["Jeje","assets/alumni-128.ebc6ac9ba1962318.webp","1","Ex member","Jessica Vania"],"129":["Ve","assets/alumni-129.368950de2cbe63a6.jpeg","1","Ex member","Jessica Veranda"],"158":["Melody","assets/alumni-158.602f328b5d0ffe39.webp","1","Ex member","Melody Nurramdhani Laksani"],"169":["Nabilah / Ayu-chin","assets/alumni-169.f757858356a05f24.jpeg","1","Ex member","Nabilah Ratna Ayu Azalia"],"65ce68e81dd7aa2c8c0ca634":["Ochi","assets/alumni-65ce68e81dd7aa2c8c0ca634.16c80a32edadea73.webp","1","Ex trainee","Neneng Rosediana"],"200":["Rena-Chan","assets/alumni-200.06b16a8d2ef4b234.webp","1","Ex member","Nozawa Rena"],"203":["Ikey","assets/alumni-203.01b1e169a300f76b.webp","1","Ex member","Rezky Wiranti Dhike"],"205":["Rica","assets/alumni-205.d84028e0cae423e9.webp","1","Ex member","Rica Leyona"],"220":["Sendy","assets/alumni-220.84ee39e5cea1d17a.webp","1","Ex member","Sendy Ariani"],"225":["Shan-Ju / Shania","assets/alumni-225.14aab85ab034c44c.webp","1","Ex member","Shania Junianatha"],"65ce68ea1dd7aa2c8c0ca6b2":["Amy","assets/alumni-65ce68ea1dd7aa2c8c0ca6b2.c6e371a995709e74.webp","1","Ex trainee","Siti Gayatri"],"232":["Sonia","assets/alumni-232.649384cca896cb5f.webp","1","Ex member","Sonia Natalia"],"233":["Panda","assets/alumni-233.1c40dbe7892456ba.webp","1","Ex member","Sonya Pandarmawan"],"65ce68e51dd7aa2c8c0ca57a":["Stella","assets/alumni-65ce68e51dd7aa2c8c0ca57a.47f3907756b46b1c.webp","1","Ex member","Stella Cornelia"],"10":["Akicha","assets/alumni-10.ab74c4fccdc5050c.jpeg","1","Ex member","Takajo Aki"],"109":["Haruka","assets/alumni-109.89ce10973ffa36e1.jpeg","1","Ex member","Nakagawa Haruka"],"12":["Acha","assets/alumni-12.6450d7b8e145ce39.webp","2","Ex member","Alicia Chanzia"],"65ce68ea1dd7aa2c8c0ca6d4":["Althea","assets/alumni-65ce68ea1dd7aa2c8c0ca6d4.19cc3efc809f522f.webp","2","Ex trainee","Althea Callista"],"65ce68e81dd7aa2c8c0ca64a":["Ni-Chan","assets/alumni-65ce68e81dd7aa2c8c0ca64a.f72a8d8c6303a411.webp","2","Ex trainee","Annisa Athia"],"57":["Cinvia / Yupi","assets/alumni-57.4271c4fb2ad76bb7.webp","2","Ex member","Cindy Yuvia"],"62":["Della","assets/alumni-62.1afa1466132e07a4.webp","2","Ex member","Della Delila"],"63":["Delli","assets/alumni-63.b97157cfa3ab08dc.webp","2","Ex trainee","Dellia Erdita"],"65":["Dena","assets/alumni-65.210b5fe103a877cb.webp","2","Ex trainee","Dena Siti Rohyati"],"73":["Uty","assets/alumni-73.2ab09e92af6d441a.webp","2","Ex member","Dwi Putri Bonita"],"83":["Shafa","assets/alumni-83.0703ea506e055e25.webp","2","Ex member","Fakhriyani Shafariyanti"],"65ce68e91dd7aa2c8c0ca686":["Kariin","assets/alumni-65ce68e91dd7aa2c8c0ca686.2db7ee64bd46881a.webp","2","Ex member","Intar Putri Kariina"],"124":["Hanna","assets/alumni-124.7c15b8a27e108f58.webp","2","Ex member","Jennifer Hanna"],"125":["Rachel","assets/alumni-125.90c66c9414ee9ebe.webp","2","Ex member","Jennifer Rachel Natasya"],"147":["Lidya","assets/alumni-147.526145607a47da73.webp","2","Ex member","Lidya Maulida Djuhandar"],"170":["Dhifa","assets/alumni-170.b74c9036ff040ccd.webp","2","Ex trainee","Nadhifa Karimah"],"172":["Nadila","assets/alumni-172.83e24587855eca36.webp","2","Ex member","Nadila Cindi Wantari"],"174":["Natalia / Nat","assets/alumni-174.21640a8aac7ce21d.webp","2","Ex member","Natalia"],"179":["Noella","assets/alumni-179.8f8f6193e582ad23.webp","2","Ex member","Noella Sisterina"],"180":["Nobi-Chan / Novi","assets/alumni-180.6c712576417c130a.webp","2","Ex member","Novinta Dhini"],"65ce68e81dd7aa2c8c0ca63c":["Imoy","assets/alumni-65ce68e81dd7aa2c8c0ca63c.164430a6e97b9e7b.webp","2","Ex trainee","Nurhalima Oktavianti"],"184":["Octi","assets/alumni-184.b4d030c716e84631.webp","2","Ex member","Octi Sevpin"],"65ce68e91dd7aa2c8c0ca68a":["Olive","assets/alumni-65ce68e91dd7aa2c8c0ca68a.26a199e3e36bdeb0.webp","2","Ex trainee","Olivia Robberecht"],"189":["Sisil","assets/alumni-189.4d018526bf2569fc.webp","2","Ex trainee","Priscillia Sari Dewi"],"197":["Viny","assets/alumni-197.ebeeaf723d5c4159.webp","2","Ex member","Ratu Vienny Fitrilya"],"210":["Ikha","assets/alumni-210.427a912988862ed6.webp","2","Ex member","Riskha Fairunissa"],"213":["Rona / Ayen","assets/alumni-213.30fbdf7aed64fa1b.webp","2","Ex member","Rona Anggreani"],"215":["Saktia / Via","assets/alumni-215.b3d8eb4d6346c9eb.webp","2","Ex member","Saktia Oktapyani"],"228":["Naomi","assets/alumni-228.6dd83a2b585974d0.webp","2","Ex member","Shinta Naomi"],"229":["Sinka","assets/alumni-229.93713f38d68fc7bb.webp","2","Ex member","Sinka Juliani"],"240":["Tata","assets/alumni-240.6679c1d881091648.webp","2","Ex member","Thalia"],"241":["Vanka","assets/alumni-241.6f5818365b6dfdbd.webp","2","Ex member","Thalia Ivanka Elizabeth"],"247":["Yona","assets/alumni-247.8aea488084e0a095.webp","2","Ex member","Viviyona Apriani"],"207":["Chika-chan","assets/alumni-207.3e9bc1dd3cb9e509.jpeg","2","Ex member","Chikano Rina"],"65ce68e51dd7aa2c8c0ca59a":["Cia","assets/alumni-65ce68e51dd7aa2c8c0ca59a.8526289751849156.webp","3","Ex trainee","Alycia Ferryana"],"15":["Manda","assets/alumni-15.91578fea23228d48.webp","3","Ex trainee","Amanda Dwi Arista"],"21":["Andela","assets/alumni-21.af0162ff3923f7c5.webp","3","Ex member","Andela Yuwono"],"23":["Anggie","assets/alumni-23.75dd67554c8fe595.webp","3","Ex trainee","Anggie Putri Kurniasari"],"25":["Anin","assets/alumni-25.bcc49d3314bd86d1.webp","3","Ex member","Aninditha Rahma Cahyadi"],"35":["Okta","assets/alumni-35.2dec4805d7ea1514.webp","3","Ex member","Ayu Safira Oktaviani"],"49":["Chika G3","assets/alumni-49.cc9824a3654d73da.webp","3","Ex member","Chikita Ravenska Mamesah"],"74":["Elaine","assets/alumni-74.0ed258c9d79be402.webp","3","Ex member","Elaine Hartanto"],"84":["Farina","assets/alumni-84.199d80207154aa31.webp","3","Ex trainee","Farina Yogi Devani"],"93":["Sisca","assets/alumni-93.03ee21525c2f8094.webp","3","Ex member","Fransisca Saraswati Puspa Dewi"],"117":["Indah G3","assets/alumni-117.3707acf14040966a.webp","3","Ex trainee","Indah Permata Sari"],"145":["Kei","assets/alumni-145.9d8368f2210d8bf2.webp","3","Ex trainee","Kezia Putri Andinta"],"151":["Desy","assets/alumni-151.d021ab1c0b4dcea9.webp","3","Ex member","Maria Genoveva Natalia Desy Purnamasari Gunawan"],"153":["Grace","assets/alumni-153.6d35bdc43bde8928.webp","3","Ex member","Martha Graciela"],"160":["Michelle","assets/alumni-160.e27116233a076a8f.webp","3","Ex member","Michelle Christo Kusnadi"],"163":["Milen","assets/alumni-163.af690e51834537ad.webp","3","Ex trainee","Milenia Christien Glory Goenawan"],"171":["Nadse","assets/alumni-171.fe5df46edf5ba56c.webp","3","Ex member","Nadhifa Salsabila"],"176":["Aurel","assets/alumni-176.9c8faf524f742c03.webp","3","Ex member","Ni Made Ayu Vania Aurellia"],"177":["Nina","assets/alumni-177.f87c8f4cb730a18f.webp","3","Ex member","Nina Hamidah"],"65ce68e71dd7aa2c8c0ca624":["Pipit","assets/alumni-65ce68e71dd7aa2c8c0ca624.a6d9625fbf3a6749.webp","3","Ex trainee","Pipit Ananda"],"193":["Farin","assets/alumni-193.8cd5f28842472427.webp","3","Ex trainee","Putri Farin Kartika"],"212":["Yukka","assets/alumni-212.757b6f2ec16d6f9e.webp","3","Ex trainee","Rizka Khalila"],"222":["Afa","assets/alumni-222.9f9260e6b1d935ca.webp","3","Ex trainee","Shaffa Nabila"],"226":["Shani","assets/alumni-226.9c5dc6fb95949af4.webp","3","Ex member","Shani Indira Natio"],"224":["Gracia","assets/alumni-224.ac8db94f3713c607.jpeg","3","Ex member","Shania Gracia"],"230":["Sofia","assets/alumni-230.95eaaa8629848ef1.webp","3","Ex member","Sofia Meifaliani"],"236":["Stefi","assets/alumni-236.48d8e3e5c151b7ab.webp","3","Ex member","Stephanie Pricilla Indarto Putri"],"237":["Angel","assets/alumni-237.b082869cd8de8ab0.webp","3","Ex member","Syahfira Angela Nurhaliza"],"242":["Tya","assets/alumni-242.65a816fe41b685b5.webp","3","Ex trainee","Triarona Kusuma"],"248":["Cesen","assets/alumni-248.2ffb22247c286eda.webp","3","Ex member","Yansen Indiani"],"252":["Zebi","assets/alumni-252.077326fbc997d4f7.webp","3","Ex trainee","Zebi Magnolia Fawwaz"],"234":["Lintang","assets/alumni-234.f82981f9d745621e.webp","4","Ex member","Sri Lintang"],"4":["Lisa","assets/alumni-4.71ffd4af7b660494.webp","4","Ex member","Adriani Elisabeth"],"53":["Christi","assets/alumni-53.a75e090fb7aa9e3c.webp","4","Ex member","Christi"],"55":["Cindy G4","assets/alumni-55.bd8886f5bd179dfd.webp","4","Ex member","Cindy Hapsari Maharani Pujiantoro Putri"],"90":["Fia","assets/alumni-90.b927385aaaabc3d9.webp","4","Ex member","Fidly Immanda Azzahra"],"65ce68ea1dd7aa2c8c0ca6d8":["Jessica","assets/alumni-65ce68ea1dd7aa2c8c0ca6d8.82c05dc98782a175.webp","4","Ex trainee","Jessica Berliana Ekawardani"],"133":["Jinan","assets/alumni-133.3342e7321f50f923.webp","4","Ex member","Jinan Safa Safira"],"149":["Devi","assets/alumni-149.ed7ac83ef46bbedf.webp","4","Ex member","Made Devi Ranita Ningtara"],"65ce68eb1dd7aa2c8c0ca6f8":["Mega","assets/alumni-65ce68eb1dd7aa2c8c0ca6f8.0b04c49ea2b51418.webp","4","Ex trainee","Mega Suryani"],"157":["Melati","assets/alumni-157.23e5262047dac23a.webp","4","Ex member","Melati Putri Rahel Sesilia"],"239":["Celine","assets/alumni-239.99a78c9bd09ab8ca.jpeg","4","Ex member","Tan Zhi Hui Celine"],"251":["Yuri","assets/alumni-251.8734b1c77b74d6c5.webp","4","Ex member","Zahra Yuriva Dermawan"],"3":["Zara","assets/alumni-3.a037ff03366a5755.webp","5","Ex member","Adhisty Zara"],"65ce68ea1dd7aa2c8c0ca6dc":["Anggi","assets/alumni-65ce68ea1dd7aa2c8c0ca6dc.08bd921077afa452.webp","5","Ex trainee","Anggita Destiana Dewi"],"50":["Chintya","assets/alumni-50.2f1a53558f0f00fd.webp","5","Ex trainee","Chintya Hanindhitakirana Wirawan"],"58":["Citra","assets/alumni-58.5135a6a2b8d7229b.webp","5","Ex member","Citra Ayu Pranajaya Wibrado"],"71":["Diani","assets/alumni-71.a0a8d828c27c67a5.webp","5","Ex member","Diani Amalia Ramadhani"],"75":["Ori","assets/alumni-75.6eeec0baee32b841.webp","5","Ex member","Elizabeth Gloria Setiawan"],"81":["Eve","assets/alumni-81.0767e932fffdf487.webp","5","Ex member","Eve Antoinette Ichwan"],"101":["Aby","assets/alumni-101.b759b792c1a21104.webp","5","Ex member","Gabryela Marcelina"],"110":["Kyla","assets/alumni-110.edac7b3a26d92269.webp","5","Ex member","Hasyakyla Utami Kusumawardhani"],"65ce68e71dd7aa2c8c0ca626":["Helma","assets/alumni-65ce68e71dd7aa2c8c0ca626.8937d81e035e353c.webp","5","Ex trainee","Helma Sonya"],"181":["Aya","assets/alumni-181.aa8437d419a19e03.webp","5","Ex member","Nurhayati"],"190":["Pucchi","assets/alumni-190.7dde89b23d2b0f60.webp","5","Ex member","Puti Nadhira Azalia"],"198":["Gina","assets/alumni-198.aca887bd794479b9.webp","5","Ex member","Regina Angelina"],"65ce68ea1dd7aa2c8c0ca6b8":["Sanda","assets/alumni-65ce68ea1dd7aa2c8c0ca6b8.b347a8da8be2185f.webp","5","Ex trainee","Rissanda Putri Tuarissa"],"214":["Ru-chan","assets/alumni-214.25ab0243217afd92.webp","5","Ex member","Ruth Damayanti Sitanggang"],"218":["Julie","assets/alumni-218.d269d9bd8d65ba9a.webp","5","Ex member","Sania Julia Montolalu"],"245":["Violet","assets/alumni-245.efe5eecec7a37c42.webp","5","Ex member","Violeta Burhan"],"65ce68e81dd7aa2c8c0ca65a":["Ella G6","assets/alumni-65ce68e81dd7aa2c8c0ca65a.3ce1c9ee68b57268.webp","6","Ex trainee","Amanda Priscella"],"20":["Tasya","assets/alumni-20.1a84e3311c17b71e.webp","6","Ex member","Anastasya Narwastu Tety Handuran"],"27":["Ariel","assets/alumni-27.54f631bd8404e914.webp","6","Ex member","Ariella Calista Ichwan"],"65ce68e51dd7aa2c8c0ca58e":["Denise","assets/alumni-65ce68e51dd7aa2c8c0ca58e.1e784b51c717bdf2.webp","6","Ex trainee","Denise Caroline"],"78":["Erika","assets/alumni-78.1256a9507eb26726.webp","6","Ex member","Erika Ebisawa Kuswan"],"65ce68e81dd7aa2c8c0ca66e":["Sintia","assets/alumni-65ce68e81dd7aa2c8c0ca66e.e990b8629c961cd0.webp","6","Ex trainee","Erika Sintia"],"106":["Ciel","assets/alumni-106.845615664f711ff7.webp","6","Ex trainee","Graciella Ruth Wiranto"],"65ce68ea1dd7aa2c8c0ca6c2":["Jee","assets/alumni-65ce68ea1dd7aa2c8c0ca6c2.730ade9d72e6e273.webp","6","Ex trainee","Jihan Miftahul Jannah"],"142":["Indy","assets/alumni-142.047b61051f7687eb.webp","6","Ex member","Kandiya Rafa Maulidita"],"65ce68e91dd7aa2c8c0ca694":["Riri","assets/alumni-65ce68e91dd7aa2c8c0ca694.7494dd7626cd9e7d.webp","6","Ex trainee","Putri Cahyaning Anggraini"],"208":["Nanda","assets/alumni-208.9dcbd5fa6340cf96.webp","6","Ex member","Rinanda Syahputri"],"209":["Amel","assets/alumni-209.ee6282accdef683a.webp","6","Ex member","Riska Amelia Putri"],"223":["Shalza","assets/alumni-223.3a035f08ac0f34ea.webp","6","Ex trainee","Shalza Grasita"],"900000001":["Sayaya","assets/alumni-900000001.a695581eb8ad0895.webp","6","Ex member","Saya Kawamoto"],"7":["Aiko","assets/alumni-7.075d8b6c9c2da6ab.webp","7","Ex trainee","Aiko Harumi"],"32":["Yori","assets/alumni-32.66fd019731f3197a.webp","7","Ex member","Aurel Mayori"],"36":["Zee","assets/alumni-36.9f9f8b71fa8386c8.webp","7","Ex member","Azizi Asadel"],"65ce68e81dd7aa2c8c0ca65c":["Lea","assets/alumni-65ce68e81dd7aa2c8c0ca65c.4b103b8739fcf8b7.webp","7","Ex trainee","Calista Lea"],"70":["Dey","assets/alumni-70.479a3364850241d4.webp","7","Ex member","Dhea Angelia"],"86":["Febi","assets/alumni-86.787466a459da3664.webp","7","Ex trainee","Febi Komaril"],"87":["Bri","assets/alumni-87.6f3054983cc205da.webp","7","Ex trainee","Febrina Diponegoro"],"99":["Brielle","assets/alumni-99.bbd188d200a6ee27.webp","7","Ex member","Gabriel Angelina"],"130":["Jesslyn","assets/alumni-130.1022151dc5315096.webp","7","Ex member","Jesslyn Callista"],"65ce68eb1dd7aa2c8c0ca6fa":["Kanya","assets/alumni-65ce68eb1dd7aa2c8c0ca6fa.579e7e3a85c7136e.webp","7","Ex trainee","Kanya Caya"],"167":["Lala","assets/alumni-167.e324530f4c364934.webp","7","Ex member","Nabila Fitriana"],"206":["Rifa","assets/alumni-206.43a8bf7d83336d65.webp","7","Ex trainee","Rifa Fatmasari"],"246":["Vivi","assets/alumni-246.c67e666bab41d881.webp","7","Ex member","Viona Fadrin"],"249":["Chika G7","assets/alumni-249.fee6d7f8c11e9aec.webp","7","Ex member","Yessica Tamara"],"18":["Afiqah","assets/alumni-18.606714188176a23b.webp","8","Ex member","Amanina Afiqah"],"19":["Mira","assets/alumni-19.bdd1ebea1635589b.webp","8","Ex member","Amirah Fatin"],"56":["Nunu","assets/alumni-56.b214ac54674d3415.webp","8","Ex trainee","Cindy Nugroho"],"69":["Devytha","assets/alumni-69.55326ce222944b72.webp","8","Ex trainee","Devytha Maharani"],"76":["Erichan","assets/alumni-76.548cd950a725d9d3.webp","8","Ex trainee","Eriena Kartika"],"92":["Flora","assets/alumni-92.3d9f6cf6a86ae240.webp","8","Ex member","Flora Shafiq"],"100":["Vany","assets/alumni-100.f2863e9ef701f047.webp","8","Ex trainee","Gabriella Stevany"],"144":["Keisya","assets/alumni-144.6c91c7552eb988a9.webp","8","Ex trainee","Keisya Ramadhani"],"65ce68eb1dd7aa2c8c0ca6fe":["Ratu","assets/alumni-65ce68eb1dd7aa2c8c0ca6fe.7a570b7e02f614cc.webp","8","Ex member","Nyimas Ratu Rafa"],"186":["Pamela","assets/alumni-186.524408d7ef1808e4.webp","8","Ex trainee","Pamela Krysanthe"],"201":["Reva","assets/alumni-201.e152bfb8eaf82dfc.webp","8","Ex trainee","Reva Adriana"],"202":["Adel","assets/alumni-202.902a3e0761a855d3.webp","8","Ex member","Reva Fidela"],"216":["Alma","assets/alumni-216.2d1a6b3e32f1221b.webp","8","Ex trainee","Salma Annisa"],"243":["Ume","assets/alumni-243.0b92d6c3748c0742.webp","8","Ex member","Umega Maulana"],"250":["Ara","assets/alumni-250.97bad058240e625f.webp","8","Ex member","Zahra Nur"],"5":["Ashel","assets/alumni-5.88591cf507755285.webp","9","Ex member","Adzana Shaliha"],"40":["Caithlyn","assets/alumni-40.e701abb47c4dc974.webp","9","Ex trainee","Caithlyn Gwyneth"],"47":["Chalista","assets/alumni-47.0951c28bc4866b39.webp","9","Ex trainee","Chalista Ellysia"],"51":["Abel","assets/alumni-51.441683a5a67c1ce4.webp","9","Ex trainee","Christabel Jocelyn"],"65ce68e51dd7aa2c8c0ca5b0":["Iris","assets/alumni-65ce68e51dd7aa2c8c0ca5b0.ec3e8064f43c639e.webp","9","Ex trainee","Iris Vevina Prasetio"],"168":["Nabila","assets/alumni-168.3d4bf0991d73ad72.webp","9","Ex trainee","Nabila Gusmarlia"],"65ce68e71dd7aa2c8c0ca5f0":["Olivia","assets/alumni-65ce68e71dd7aa2c8c0ca5f0.8244d7e00a654c5a.webp","9","Ex trainee","Olivia Payten"],"192":["Zahra","assets/alumni-192.e340a84f1f0eec39.webp","9","Ex trainee","Putri Elzahra"],"227":["Shinta","assets/alumni-227.956b274449e210f3.webp","9","Ex trainee","Shinta Devi"],"65ce68e91dd7aa2c8c0ca6a4":["Tiara","assets/alumni-65ce68e91dd7aa2c8c0ca6a4.3ae98c7faf6621f8.webp","9","Ex trainee","Tiara Sasi"],"65ce68e81dd7aa2c8c0ca660":["Abieza","assets/alumni-65ce68e81dd7aa2c8c0ca660.d9140c5d64deef6c.webp","10","Ex trainee","Abieza Syabira"],"65ce68ea1dd7aa2c8c0ca6e8":["Danessa","assets/alumni-65ce68ea1dd7aa2c8c0ca6e8.4000a91d10bbf04a.webp","10","Ex trainee","Danessa Valerie Hertanto"],"65ce68e71dd7aa2c8c0ca60a":["Naura","assets/alumni-65ce68e71dd7aa2c8c0ca60a.7753398932fa9f5c.webp","10","Ex trainee","Naura Safinatunnajah"],"11":["Giselle","assets/alumni-11.b48e624b7c07e8fd.jpeg","10","Ex trainee","Alia Giselle Maharani"],"17":["Amanda","assets/alumni-17.18ab556b4fc206bf.jpeg","10","Ex member","Amanda Puspita Sukma Mulyadewi"],"42":["Callie","assets/alumni-42.eddf254d66f0e232.webp","10","Ex member","Callista Alifia Wardhana"],"118":["Indira","assets/alumni-118.d7beeb36ede9ff6e.jpeg","10","Ex member","Indira Putri Seruni"],"13":["Alya","assets/alumni-13.0d838d1a2ad02a99.jpeg","11","Ex member","Alya Amanda"],"65ce68ec1dd7aa2c8c0ca73c":["Aulia","assets/alumni-65ce68ec1dd7aa2c8c0ca73c.a98a11bef5da6f31.webp","11","Ex trainee","Aulia Asyira"],"45":["Cathy","assets/alumni-45.c089ae1205453f20.jpeg","11","Ex member","Cathleen Nixie"],"48":["Chelsea","assets/alumni-48.d31c177bc4222695.jpeg","11","Ex member","Chelsea Davina"],"102":["Gendis","assets/alumni-102.70ee7b8047c98438.jpeg","11","Ex member","Gendis Mayrannisa"],"122":["Jeane","assets/alumni-122.1b21282f34aa6566.webp","11","Ex trainee","Jeane Victoria"],"9":["Shasha","assets/alumni-9.f0494c42c9a57e64.webp","12","Ex trainee","Aisa Maharani Napitupulu"],"146":["Moreen","assets/alumni-146.3b381d6cef5e7d0e.webp","12","Ex trainee","Letycia Moreen"],"199":["Regie","assets/alumni-199.932fe38d0f25ca86.jpeg","12","Ex trainee","Regina Wilian"],"30":["Auwia","assets/alumni-30.e720810e7308a7b3.jpeg","13","Ex trainee","Aulia Riza"],"312":["Maegan","assets/alumni-312.12bb81eee536b6d8.webp","14","Ex trainee","Maegan Jovanka"],"187":["Pia","assets/alumni-187.82aac13074ff7dea.jpeg","V1","Ex JKT48V","Pia Meraleo"],"238":["Tana","assets/alumni-238.2cc36b259882b069.jpeg","V1","Ex JKT48V","Tana Nona"],"6a0a2d3c6627cfdb3dfbdafb":["Kanaia","assets/alumni-6a0a2d3c6627cfdb3dfbdafb.78932451a547e1e1.webp","V1","Ex JKT48V","Kanaia Asa"],"119":["Isha","assets/alumni-119.d49c1210025bb304.png","V2","Ex JKT48V","Isha Kirana"],"154":["Maura","assets/alumni-154.0b721c15ba5684bf.png","V2","Ex JKT48V","Maura Nilambari"],"217":["Sami","assets/alumni-217.0cd45f5cdbcd1e63.png","V2","Ex JKT48V","Sami Maono"]}
+const aliases={"65ce68e81dd7aa2c8c0ca646":"34","65ce68e91dd7aa2c8c0ca6a8":"38","65ce68ea1dd7aa2c8c0ca6d0":"54","65ce68e81dd7aa2c8c0ca630":"68","65ce68ea1dd7aa2c8c0ca6d2":"72","65ce68e91dd7aa2c8c0ca6ac":"95","65ce68e71dd7aa2c8c0ca61a":"98","65ce68e81dd7aa2c8c0ca632":"103","65ce68eb1dd7aa2c8c0ca6ec":"128","65ce68e61dd7aa2c8c0ca5b8":"129","65ce68e91dd7aa2c8c0ca680":"158","65ce68e61dd7aa2c8c0ca5d8":"169","65ce68e71dd7aa2c8c0ca61c":"200","65ce68e81dd7aa2c8c0ca648":"203","65ce68e91dd7aa2c8c0ca684":"205","65ce68e81dd7aa2c8c0ca636":"220","65ce68eb1dd7aa2c8c0ca6ee":"225","65ce68eb1dd7aa2c8c0ca6f0":"232","65ce68e91dd7aa2c8c0ca67e":"233","65ce68e61dd7aa2c8c0ca5b6":"10","65ce68ea1dd7aa2c8c0ca6ea":"109","65ce68e71dd7aa2c8c0ca61e":"12","65ce68e61dd7aa2c8c0ca5ba":"57","65ce68e71dd7aa2c8c0ca60c":"62","65ce68e91dd7aa2c8c0ca682":"63","65ce68e91dd7aa2c8c0ca6aa":"65","65ce68e51dd7aa2c8c0ca596":"73","65ce68e81dd7aa2c8c0ca638":"83","65ce68e91dd7aa2c8c0ca68e":"124","65ce68e71dd7aa2c8c0ca5f2":"125","65ce68e61dd7aa2c8c0ca5bc":"147","65ce68e81dd7aa2c8c0ca63a":"170","65ce68e91dd7aa2c8c0ca690":"172","65ce68e51dd7aa2c8c0ca598":"174","65ce68e91dd7aa2c8c0ca688":"179","65ce68e81dd7aa2c8c0ca64c":"180","65ce68e71dd7aa2c8c0ca5f4":"184","65ce68e81dd7aa2c8c0ca64e":"189","65ce68e71dd7aa2c8c0ca620":"197","65ce68e71dd7aa2c8c0ca622":"210","65ce68e81dd7aa2c8c0ca63e":"213","65ce68ea1dd7aa2c8c0ca6d6":"215","65ce68e61dd7aa2c8c0ca5da":"228","65ce68e91dd7aa2c8c0ca698":"229","65ce68e81dd7aa2c8c0ca650":"240","65ce68e61dd7aa2c8c0ca5be":"241","65ce68ea1dd7aa2c8c0ca6b6":"247","65ce68e91dd7aa2c8c0ca6a6":"207","65ce68e61dd7aa2c8c0ca5c0":"15","65ce68e91dd7aa2c8c0ca6ae":"21","65ce68e61dd7aa2c8c0ca5dc":"23","65ce68e51dd7aa2c8c0ca580":"25","65ce68e91dd7aa2c8c0ca69a":"35","65ce68eb1dd7aa2c8c0ca6f2":"49","65ce68e51dd7aa2c8c0ca59c":"74","65ce68e61dd7aa2c8c0ca5de":"84","65ce68e81dd7aa2c8c0ca666":"89","65ce68e51dd7aa2c8c0ca582":"93","65ce68e81dd7aa2c8c0ca668":"117","65ce68e91dd7aa2c8c0ca69c":"145","65ce68e51dd7aa2c8c0ca584":"151","65ce68ea1dd7aa2c8c0ca6b0":"153","65ce68e81dd7aa2c8c0ca66a":"160","65ce68e81dd7aa2c8c0ca652":"163","65ce68e51dd7aa2c8c0ca586":"171","65ce68e51dd7aa2c8c0ca59e":"176","65ce68e61dd7aa2c8c0ca5c2":"177","65ce68e71dd7aa2c8c0ca60e":"193","65ce68ea1dd7aa2c8c0ca6ba":"212","65ce68e61dd7aa2c8c0ca5c4":"222","65ce68e71dd7aa2c8c0ca610":"226","65ce68e51dd7aa2c8c0ca5a0":"224","65ce68e51dd7aa2c8c0ca5a2":"230","65ce68e71dd7aa2c8c0ca5f6":"236","65ce68e81dd7aa2c8c0ca640":"237","65ce68e91dd7aa2c8c0ca68c":"242","65ce68eb1dd7aa2c8c0ca6f4":"248","65ce68e71dd7aa2c8c0ca5f8":"252","65ce68e61dd7aa2c8c0ca5e0":"234","65ce68eb1dd7aa2c8c0ca6f6":"4","65ce68e61dd7aa2c8c0ca5c6":"53","65ce68e51dd7aa2c8c0ca588":"55","65ce68e81dd7aa2c8c0ca66c":"90","65ce68e81dd7aa2c8c0ca654":"133","65ce68e51dd7aa2c8c0ca5a4":"149","65ce68ea1dd7aa2c8c0ca6da":"157","65ce68e51dd7aa2c8c0ca58a":"239","65ce68e81dd7aa2c8c0ca642":"251","65ce68e91dd7aa2c8c0ca692":"3","65ce68e71dd7aa2c8c0ca612":"50","65ce68e61dd7aa2c8c0ca5e2":"58","65ce68ea1dd7aa2c8c0ca6b4":"71","65ce68e81dd7aa2c8c0ca656":"75","65ce68e51dd7aa2c8c0ca58c":"81","65ce68e61dd7aa2c8c0ca5e4":"101","65ce68e81dd7aa2c8c0ca644":"110","65ce68ea1dd7aa2c8c0ca6de":"181","65ce68e81dd7aa2c8c0ca658":"190","65ce68ea1dd7aa2c8c0ca6be":"198","65ce68e51dd7aa2c8c0ca5a6":"214","65ce68ea1dd7aa2c8c0ca6e0":"218","65ce68e71dd7aa2c8c0ca5fa":"245","65ce68ea1dd7aa2c8c0ca6e2":"20","65ce68e71dd7aa2c8c0ca5fc":"27","65ce68e71dd7aa2c8c0ca5fe":"78","65ce68e51dd7aa2c8c0ca590":"104","65ce68e61dd7aa2c8c0ca5c8":"106","65ce68e71dd7aa2c8c0ca628":"142","65ce68e51dd7aa2c8c0ca5a8":"208","65ce68ea1dd7aa2c8c0ca6c6":"209","65ce68ea1dd7aa2c8c0ca6bc":"223","65ce68e91dd7aa2c8c0ca696":"7","65ce68e61dd7aa2c8c0ca5ca":"22","65ce68e51dd7aa2c8c0ca592":"32","65ce68ea1dd7aa2c8c0ca6c0":"36","65ce68e71dd7aa2c8c0ca62a":"70","65ce68ea1dd7aa2c8c0ca6e4":"86","65ce68e91dd7aa2c8c0ca670":"87","65ce68e71dd7aa2c8c0ca614":"88","65ce68e91dd7aa2c8c0ca672":"94","65ce68e61dd7aa2c8c0ca5cc":"99","65ce68e91dd7aa2c8c0ca69e":"112","65ce68e61dd7aa2c8c0ca5e6":"127","65ce68e91dd7aa2c8c0ca674":"130","65ce68e51dd7aa2c8c0ca594":"166","65ce68e71dd7aa2c8c0ca600":"167","65ce68e51dd7aa2c8c0ca5aa":"206","65ce68e61dd7aa2c8c0ca5e8":"246","65ce68eb1dd7aa2c8c0ca6fc":"249","65ce68e91dd7aa2c8c0ca6a2":"18","65ce68e71dd7aa2c8c0ca616":"19","65ce68ea1dd7aa2c8c0ca6e6":"56","65ce68e91dd7aa2c8c0ca676":"59","65ce68ea1dd7aa2c8c0ca6c8":"69","65ce68e61dd7aa2c8c0ca5ce":"76","65ce68e91dd7aa2c8c0ca678":"91","65ce68e61dd7aa2c8c0ca5ea":"92","65ce68e71dd7aa2c8c0ca602":"100","65ce68e61dd7aa2c8c0ca5ec":"144","65ce68e61dd7aa2c8c0ca5d0":"148","65ce68e51dd7aa2c8c0ca5ac":"186","65ce68ea1dd7aa2c8c0ca6ca":"201","65ce68e71dd7aa2c8c0ca604":"202","65ce68ea1dd7aa2c8c0ca6cc":"216","65ce68e71dd7aa2c8c0ca606":"243","65ce68e51dd7aa2c8c0ca5ae":"250","65ce68e71dd7aa2c8c0ca62c":"5","65ce68e71dd7aa2c8c0ca5ee":"40","65ce68e81dd7aa2c8c0ca65e":"47","65ce68eb1dd7aa2c8c0ca700":"51","65ce68eb1dd7aa2c8c0ca702":"116","65ce68e71dd7aa2c8c0ca62e":"143","65ce68e91dd7aa2c8c0ca6a0":"152","65ce68e61dd7aa2c8c0ca5b2":"168","65ce68e71dd7aa2c8c0ca608":"192","65ce68e61dd7aa2c8c0ca5d2":"227","65ce68eb1dd7aa2c8c0ca704":"11","65ce68e71dd7aa2c8c0ca618":"17","65ce68e61dd7aa2c8c0ca5d4":"31","65ce68eb1dd7aa2c8c0ca706":"42","65ce68e61dd7aa2c8c0ca5b4":"97","65ce68e81dd7aa2c8c0ca662":"118","65ce68ea1dd7aa2c8c0ca6c4":"131","65ce68ea1dd7aa2c8c0ca6ce":"195","65ce68ec1dd7aa2c8c0ca738":"13","65ce68ec1dd7aa2c8c0ca73a":"26","65ce68ec1dd7aa2c8c0ca73e":"45","65ce68ec1dd7aa2c8c0ca740":"46","65ce68ec1dd7aa2c8c0ca742":"48","65ce68ec1dd7aa2c8c0ca744":"60","65ce68ec1dd7aa2c8c0ca746":"64","65ce68ec1dd7aa2c8c0ca748":"67","65ce68ec1dd7aa2c8c0ca74a":"102","65ce68ec1dd7aa2c8c0ca74c":"105","65ce68ec1dd7aa2c8c0ca74e":"107","65ce68ec1dd7aa2c8c0ca750":"122","65ce68ec1dd7aa2c8c0ca752":"159","65ce68ed1dd7aa2c8c0ca76c":"1","65ce68ed1dd7aa2c8c0ca76e":"2","65ce68ed1dd7aa2c8c0ca770":"9","65ce68ed1dd7aa2c8c0ca772":"33","65ce68ed1dd7aa2c8c0ca774":"44","65ce68ed1dd7aa2c8c0ca776":"96","65ce68ed1dd7aa2c8c0ca778":"114","65ce68ed1dd7aa2c8c0ca77a":"121","65ce68ed1dd7aa2c8c0ca77c":"146","65ce68ed1dd7aa2c8c0ca77e":"161","65ce68ed1dd7aa2c8c0ca780":"175","65ce68ed1dd7aa2c8c0ca782":"178","65ce68ed1dd7aa2c8c0ca784":"185","65ce68ed1dd7aa2c8c0ca786":"199","65ce68ed1dd7aa2c8c0ca788":"204","65ce68ed1dd7aa2c8c0ca78a":"221","65ce68ed1dd7aa2c8c0ca78c":"244","674dfe6cacac1892f8ec1a0f":"28","674dfe6dacac1892f8ec1a10":"30","674dfe6eacac1892f8ec1a11":"39","674dfe6facac1892f8ec1a12":"108","674dfe70acac1892f8ec1a13":"115","674dfe72acac1892f8ec1a14":"120","674dfe72acac1892f8ec1a15":"123","674dfe73acac1892f8ec1a16":"162","674dfe75acac1892f8ec1a17":"182","699622ee30ec9201e3effd1c":"6","699622ef30ec9201e3effd1e":"43","699622f030ec9201e3effd20":"52","699622f030ec9201e3effd22":"82","699622f130ec9201e3effd24":"85","699622f130ec9201e3effd26":"111","699622f230ec9201e3effd28":"312","699622f330ec9201e3effd2a":"155","699622f330ec9201e3effd2c":"194","699622f430ec9201e3effd2e":"196","699622f530ec9201e3effd30":"231","6a0a2ad7bd268e5baeffd673":"187","6a0a2ad7bd268e5baeffd675":"238","6a0a2ad7bd268e5baeffd671":"119","6a0a2ad7bd268e5baeffd672":"154","6a0a2ad7bd268e5baeffd674":"217"}
+const canonical=id=>typeof id==='string'&&Object.hasOwn(aliases,id)?aliases[id]:id
+const isAlum=id=>Object.hasOwn(alumni,id)
+Object.assign(members,alumni)
 let photoStyle='kabesha'
 try{if(localStorage.getItem('oshi-photo')==='carnival')photoStyle='carnival'}catch{}
 const profiles={"1": "assets/kabesha-1.5ce86d4cb8184115.jpg", "104": "assets/kabesha-104.3299c0e8a8543548.jpg", "105": "assets/kabesha-105.4dda185703461065.jpg", "107": "assets/kabesha-107.1d659e6b4b156048.jpg", "108": "assets/kabesha-108.5bec17312c910332.jpg", "111": "assets/kabesha-111.ce9badf83e917cc6.jpg", "112": "assets/kabesha-112.4b693834c965d23f.jpg", "114": "assets/kabesha-114.562f7f9147ca31f7.jpg", "115": "assets/kabesha-115.58a3cb4a4ea53dfe.jpg", "116": "assets/kabesha-116.5befa53cc51f1aac.jpg", "120": "assets/kabesha-120.170a16670f8011da.jpg", "121": "assets/kabesha-121.4a305f67f6880675.jpg", "123": "assets/kabesha-123.79bd1c897e7342f2.jpg", "127": "assets/kabesha-127.78e111cb23b6e0b8.jpg", "131": "assets/kabesha-131.4aff4409ac28d229.jpg", "143": "assets/kabesha-143.99dacf790da818d2.jpg", "148": "assets/kabesha-148.c9db7f066ab8cf1f.jpg", "152": "assets/kabesha-152.68bf141e11975770.jpg", "155": "assets/kabesha-155.33e2d189e7ccb237.jpg", "159": "assets/kabesha-159.e3cc59c51d25f270.jpg", "161": "assets/kabesha-161.e8092d685e2a32c4.jpg", "162": "assets/kabesha-162.5fe0e58e72a063e9.jpg", "166": "assets/kabesha-166.964f9322aa05055f.jpg", "175": "assets/kabesha-175.c44ce0e272813d16.jpg", "178": "assets/kabesha-178.a94f8ba776ac92aa.jpg", "182": "assets/kabesha-182.f3572b9145e47ef1.jpg", "185": "assets/kabesha-185.2c5fed107271915e.jpg", "194": "assets/kabesha-194.e1788df5780e35c6.jpg", "195": "assets/kabesha-195.a999a1eba1fb9a2f.jpg", "196": "assets/kabesha-196.39b833a079f99ad1.jpg", "2": "assets/kabesha-2.0e527a36eb0b0e49.jpg", "204": "assets/kabesha-204.f24a66ce0a7b738f.jpg", "22": "assets/kabesha-22.49360c8806f12b8b.jpg", "221": "assets/kabesha-221.a8a9e38ddbccae11.jpg", "231": "assets/kabesha-231.c5c28813b1915606.jpg", "244": "assets/kabesha-244.0f8d8f5a1f26359a.jpg", "26": "assets/kabesha-26.356d1659c06e2b72.jpg", "28": "assets/kabesha-28.d0cb5409781c1fb0.jpg", "31": "assets/kabesha-31.75996fc9c66dc52e.jpg", "33": "assets/kabesha-33.f35b2a89847b3ace.jpg", "39": "assets/kabesha-39.37ead940e994aa6b.jpg", "43": "assets/kabesha-43.e8b8dbc055692477.jpg", "44": "assets/kabesha-44.64c81420404355f5.jpg", "46": "assets/kabesha-46.c6674f7ee36d99fa.jpg", "52": "assets/kabesha-52.84878fbcf365eeb3.jpg", "59": "assets/kabesha-59.028f13af54c94ec7.jpg", "6": "assets/kabesha-6.dd0e6e453cb8c8e1.jpg", "60": "assets/kabesha-60.42d54966e8359e2d.jpg", "64": "assets/kabesha-64.a651fbb90afc7412.jpg", "67": "assets/kabesha-67.0a2c4cf4aa5adf28.jpg", "82": "assets/kabesha-82.cab7c878ca556402.jpg", "85": "assets/kabesha-85.cdc4cb08fe62fe24.jpg", "88": "assets/kabesha-88.b6ca471d4e1f85de.jpg", "89": "assets/kabesha-89.11e7424c99ba8ee0.jpg", "91": "assets/kabesha-91.08b9e218b57739be.jpg", "94": "assets/kabesha-94.8abe929272e27621.jpg", "96": "assets/kabesha-96.00eb778021c32262.jpg", "97": "assets/kabesha-97.c35ae2ee356497fb.jpg"}
 function photoURL(id,style=photoStyle){
- return style==='kabesha'?profiles[id]:members[id][1]
+ return style==='kabesha'&&!isAlum(id)?profiles[id]:members[id][1]
 }
 function setPhotoStyle(style){
  photoStyle=style
@@ -576,7 +591,8 @@ function parse(r){
  if(typeof r!=='string'||!r||r.length>30000)throw Error()
  let d=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(r.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))))
  if(d[0]!==3||!Array.isArray(d[1])||!d[1].length||typeof d[2]!=='string')throw Error()
- let g=d[1].map(a=>Array.isArray(a)?a:[a]),ids=g.flat()
+ let g=d[1].map(a=>(Array.isArray(a)?a:[a]).map(canonical)),ids=g.flat()
+ if(Array.isArray(d[5]?.waiting))d[5].waiting=d[5].waiting.map(canonical)
  if(g.some(a=>!a.length)||ids.some(x=>typeof x!=='string'||!validId(x))||new Set(ids).size!==ids.length)throw Error()
  return {d,g}
 }
@@ -599,7 +615,7 @@ function loadRank(r,v){
 
  $('find').value='';historyList.length=0
  let unknown=original.length-roster.length
- $('message').textContent=unknown?unknown+' nama di luar daftar aktif tidak ditampilkan.':''
+ $('message').textContent=unknown?unknown+' ID tidak dikenali atau ambigu dan tidak ditampilkan.':''
 }
 function useLink(link){
  try{
@@ -609,7 +625,7 @@ function useLink(link){
  let r=new URL(value).searchParams.get('r').replaceAll(' ','+')
  const {d}=parse(r)
  if(proceed(!!d[5]?.tiers)){loadRank(r);openEditor()}
- }catch(e){$('notice').textContent=e.message==='inactive'?'Hasil ini tidak memuat member aktif.':'Link atau kode hasil tidak terbaca. Salin ulang seluruh teks.'}
+ }catch(e){$('notice').textContent=e.message==='inactive'?'Hasil ini tidak memuat peserta yang dikenali.':'Link atau kode hasil tidak terbaca. Salin ulang seluruh teks.'}
 }
 $('openShare').onclick=()=>{sync();showPanel('shareBox')}
 const archiveKey='oshi-months-v1'
@@ -649,7 +665,7 @@ function keep(){
 $('restore').onclick=()=>{
  let v=archived()?.[$('archive').value]
  if(!readable(v)){refreshArchive();$('notice').textContent='Arsip ini tidak tersedia. Pilih arsip lain atau buka file JSON.';return}
- if(proceed(isTierDraft(v)))try{loadRank(v.raw,v);openEditor()}catch{$('notice').textContent='Arsip ini tidak memuat member aktif. Pilih arsip lain.'}
+ if(proceed(isTierDraft(v)))try{loadRank(v.raw,v);openEditor()}catch{$('notice').textContent='Arsip ini tidak memuat peserta yang dikenali. Pilih arsip lain.'}
 }
 $('keep').onclick=keep
 let copying=false
@@ -854,9 +870,10 @@ if(!d.to||d.to===d.c)return
 let g=without(d.id);g.splice(rank(d.to.dataset.id,g)-1+Number(d.after),0,[d.id]);commit(g,d.id)
 }
 const ids=Object.keys(members).sort((a,b)=>nickname(a).localeCompare(nickname(b),'id')||members[a][4].localeCompare(members[b][4]))
-const gens=[...new Set(ids.map(id=>members[id][2]))].sort((a,b)=>Number(a)-Number(b))
+const gens=[...new Set(ids.map(id=>members[id][2]))].sort((a,b)=>a.localeCompare(b,'id',{numeric:true}))
+const activeIds=ids.filter(id=>!isAlum(id))
 const labelGen=g=>g.startsWith('V')?'JKT48V '+g.slice(1):'Gen '+g
-let mode='both',chosen=new Set(gens),eligible=[]
+let scope='active',mode='both',chosen=new Set(gens),eligible=[]
 function resultName(){return titleInput.value.trim()||modeName(labels)+' saya'}
 function setTitle(name){titleInput.value=name.trim()}
 function fileTitle(name){
@@ -872,6 +889,18 @@ function fileTitle(name){
 }
 let restoring=false
 function screen(id,state=null){
+ const people=id==='edit'?roster:id==='result'?shared?.roster:null
+ if(people){
+  const panel=$(id).querySelector('.photoBar')
+  panel.querySelector('label').hidden=people.every(isAlum)
+  let note=panel.querySelector('.alumniNote')
+  if(!note){
+   note=document.createElement('span');note.className='alumniNote'
+   note.textContent='Alumni memakai foto profil.'
+   panel.append(note)
+  }
+  note.hidden=!people.some(isAlum)
+ }
  const section=id==='edit'?modeName(labels):id==='result'?'Hasil':'Beranda'
  const hash=id==='edit'?(labels?'#tierlist':'#ranking'):id==='result'?(location.hash.startsWith('#oshi=')?location.hash:'#hasil'):''
  if(!restoring&&hash!==location.hash){
@@ -895,11 +924,22 @@ function updateFaces(){
  }))
 }
 function update(){
- let valid=ids.filter(id=>mode==='both'||members[id][3]===(mode==='regular'?'Member':'Trainee'))
- $('rosterNote').textContent=ids.filter(i=>members[i][3]==='Member').length+' member dan '+ids.filter(i=>members[i][3]==='Trainee').length+' trainee'
+ const current=scope==='active'
+ $('filters').hidden=!current
+ const valid=current?activeIds.filter(id=>mode==='both'||members[id][3]===(mode==='regular'?'Member':'Trainee')):ids.filter(id=>scope==='all'||(scope==='former'?isAlum(id):members[id][3]===scope))
+ const stats=['Member','Trainee','Ex member','Ex trainee','Ex JKT48V'].map(label=>{
+  const n=valid.filter(id=>members[id][3]===label).length
+  return n?n+' '+label.replace('Ex ','ex ').replace('Member','member').replace('Trainee','trainee'):''
+ }).filter(Boolean)
+ $('rosterNote').textContent=stats.join(' · ')
+ $('photoTip').hidden=current
+ const alumniOnly=scope!=='active'&&scope!=='all'
+ $('photoThemes').hidden=alumniOnly
+ $('photoLabel').hidden=alumniOnly
+ $('photoTip').textContent=alumniOnly?'Alumni memakai foto profil.':'Smile Carnival hanya tersedia untuk peserta aktif. Alumni memakai foto profil.'
  eligible=valid.filter(id=>chosen.has(members[id][2]))
  for(let k of ['regular','trainee','both'])$(k).setAttribute('aria-pressed',k===mode)
- $('gens').innerHTML=gens.map(g=>{
+ $('gens').innerHTML=gens.filter(g=>valid.some(id=>members[id][2]===g)).map(g=>{
  let count=valid.filter(id=>members[id][2]===g).length
  return '<button data-g="'+g+'" aria-pressed="'+(chosen.has(g)&&count>0)+'" '+(!count?'disabled':'')+'>'+labelGen(g)+'<span>'+count+' member</span></button>'
  }).join('')
@@ -910,6 +950,7 @@ function update(){
  showDrafts()
  refreshArchive()
 }
+$('scope').onchange=e=>{scope=e.target.value;chosen=new Set(gens);mode='both';update()}
 for(let k of ['regular','trainee','both'])$(k).onclick=()=>{mode=k;update()}
 $('gens').onclick=e=>{let g=e.target.closest('button')?.dataset.g;if(!g)return;chosen.has(g)?chosen.delete(g):chosen.add(g);update();$('gens').querySelector('[data-g="'+g+'"]').focus({preventScroll:true})}
 $('allGen').onclick=()=>{chosen=new Set(gens);update()}
@@ -962,7 +1003,7 @@ function resumeDraft(type){
   openEditor()
  }catch{
   $('imports').open=true
-  $('notice').textContent='Draf ini tidak dapat dibuka. Periksa daftar member aktif atau buka cadangan JSON.'
+  $('notice').textContent='Draf ini tidak dapat dibuka. Periksa daftar peserta atau buka cadangan JSON.'
  }
 }
 function proceed(tier){
@@ -1087,7 +1128,7 @@ $('file').onchange=async e=>{
  let v=JSON.parse(await f.text())
  if(!readable(v))throw Error()
  if(proceed(isTierDraft(v))){loadRank(v.raw,v);openEditor()}
- }catch(err){$('notice').textContent=err.message==='inactive'?'File ini tidak memuat member aktif.':'File tidak valid. Gunakan JSON dari tombol Simpan draf JSON.'}
+ }catch(err){$('notice').textContent=err.message==='inactive'?'File ini tidak memuat peserta yang dikenali.':'File tidak valid. Gunakan JSON dari tombol Simpan draf JSON.'}
  finally{e.target.value=''}
 }
 $('download').onclick=()=>{
@@ -1240,7 +1281,7 @@ function unpack(code){
  if(!code.startsWith('OS1.')||code.length>24000)throw Error()
  let [name,t,g]=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(code.slice(4).replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))))
  if(typeof name!=='string'||name.length>100||!Array.isArray(g)||g.length>512||(t!==null&&!validLabels(t)))throw Error()
- g=g.map(a=>a.map(i=>Number.isInteger(i)?dictionary[i]:i))
+ g=g.map(a=>a.map(i=>Number.isInteger(i)?dictionary[i]:canonical(i)))
  const all=g.flat()
  if(!all.length||all.length>512||!validGroups(g,all,t))throw Error()
  return {name,labels:t,groups:onlyActive(g,t),roster:all.filter(onRoster),fromCode:true}
@@ -1256,14 +1297,14 @@ function renderResultBoard(v){
    canvas.setAttribute('aria-label',v.groups.map((a,i)=>(v.labels?.[i]?.[0]||'#'+(i+1))+' '+a.map(nickname).join(', ')).join('; '))
    $('resultGrid').replaceChildren(canvas)
   }).catch(()=>{if(shared===v&&seq===resultRender)paint($('resultGrid'),v)})
- }else $('resultInfo').textContent='Hasil ini tidak memuat member aktif.'
+ }else $('resultInfo').textContent='Hasil ini tidak memuat peserta yang dikenali.'
 }
 function preview(v,code=null){document.querySelectorAll("dialog[open]").forEach(dialog=>dialog.close())
  shared=v;$('resultTitle').textContent=v.name
  $('createOwn').textContent=v.fromCode?'Susun sendiri':'Kembali ke editor'
  $('resultInfo').textContent=v.groups.flat().length+' member · '+v.groups.length+(v.labels?' tier':' peringkat')
  $('resultGrid').replaceChildren()
- const missing=ids.length-v.roster.length
+ const missing=activeIds.filter(id=>!v.roster.includes(id)).length
  $('extraRoster').hidden=!v.fromCode||missing<=0||!v.roster.length
  $('includeActive').checked=false
  $('extraText').textContent='Tambahkan '+missing+' member aktif lainnya ke daftar pilihan'
@@ -1281,7 +1322,7 @@ $('createOwn').onclick=()=>{
 $('useResult').onclick=()=>{
  if(!proceed(!!shared.labels))return
  const expand=!$('extraRoster').hidden&&$('includeActive').checked
- nextFrom(expand?{...shared,roster:ids}:shared)
+ nextFrom(expand?{...shared,roster:[...new Set([...shared.roster,...activeIds])]}:shared)
 }
 // Preserve the parent page when opening a dialog, including an imported result.
 function showPanel(id,target=null){
@@ -1364,7 +1405,7 @@ if('scrollRestoration' in history)history.scrollRestoration='manual'
 window.addEventListener('popstate',restorePage)
 const portraits=new Map()
 async function portrait(id,style=photoStyle){
- const key=style+id
+ const key=(isAlum(id)?'kabesha':style)+id
  if(!portraits.has(key)){
   portraits.set(key,(async()=>{
    const im=new Image();im.src=photoURL(id,style)
@@ -1404,7 +1445,7 @@ function socialLayout(format,entries,tier,total){
 }
 function autoLayout(entries,tier,total){
  const w=1200,pad=36,gap=12,top=186,tagW=182
- const cols=tier?Math.min(7,Math.max(4,...entries.map(e=>e.people.length))):total<=3?total:total<=4?2:total<=9?3:total<=12?4:total<=20?5:6
+ const cols=total>80?Math.ceil(Math.sqrt(total/1.8)):tier?Math.min(7,Math.max(4,...entries.map(e=>e.people.length))):total<=3?total:total<=4?2:total<=9?3:total<=12?4:total<=20?5:6
  const cardW=Math.floor((w-2*pad-(tier?tagW+gap:0)-(cols-1)*gap)/cols)
  const cw=tier?cardW:Math.min(cardW,710),ch=Math.floor(cw*1.2),bar=tier?42:Math.max(46,Math.min(74,Math.round(cw*.20))),cardH=ch+bar
  const rowH=e=>Math.max(1,Math.ceil(e.people.length/cols))*(cardH+gap)-gap
@@ -1437,7 +1478,7 @@ async function buildCanvas(v,entries,seq,format='auto',parts=null){
   // Reserve the exact final geometry before waiting for the original WebPs.
   canvas.setAttribute('role','img')
   canvas.setAttribute('aria-label',v.name+' · '+$('exportSummary').textContent+' · '+describeImage(v,entries))
-  if(parts)movieDetails(v,canvas)
+  if(parts)movieDetails(v,canvas,chosen.some(p=>isAlum(p.id)))
   $('proof').replaceChildren(canvas);$('proof').scrollTop=0
   if(chosen.some(({id})=>!portraits.has(style+id)))photoStatus('Menunggu foto member yang dipilih…')
  }
@@ -1466,8 +1507,8 @@ async function buildCanvas(v,entries,seq,format='auto',parts=null){
   if(parts)parts.push({i,id,x,y,w:cw,h:cardH,photoH:ch})
   const img=images.get(id)
   c.save();rect(x,y,cw,cardH,14,'#42364f');c.clip()
-  const crop=Math.min(img.naturalHeight,img.naturalWidth*ch/cw)
-  c.drawImage(img,0,(img.naturalHeight-crop)/2,img.naturalWidth,crop,x,y,cw,ch)
+  const crop=Math.min(img.naturalHeight,img.naturalWidth*ch/cw),sw=Math.min(img.naturalWidth,img.naturalHeight*cw/ch)
+  c.drawImage(img,(img.naturalWidth-sw)/2,(img.naturalHeight-crop)/2,sw,crop,x,y,cw,ch)
   c.restore()
   txt(nickname(id),x+cw/2,y+ch+bar/2,Math.min(36,Math.round(bar*.57)),'#ffffff',cw-12,'center')
   if(!tier){
@@ -1498,7 +1539,7 @@ async function buildCanvas(v,entries,seq,format='auto',parts=null){
    card(id,left+j%cols*(cw+gap),top+Math.floor(j/cols)*(cardH+gap),i)
   })
  }
- if(parts){parts.style=style;parts.scale=scale;parts.top=top;parts.images=images}
+ if(parts){parts.style=chosen.some(p=>isAlum(p.id))?'kabesha':style;parts.scale=scale;parts.top=top;parts.images=images}
  return canvas
 }
 function describeImage(v,entries){
@@ -1960,10 +2001,10 @@ function clearMovie(){
  for(const id of ['movieInfo','movieTitle','movieStatus'])$(id).textContent=''
 }
 const movieDuration=30
-function movieDetails(v,canvas){
+function movieDetails(v,canvas,mixed){
  const {width,height}=canvas
- $('movieTitle').textContent=photoStyle==='kabesha'?(v.labels?'Sorotan tier':'Sorotan ranking'):(v.labels?'Tier Reveal':'Ranking Reveal')
- $('movieInfo').textContent=(v.labels?'Dari tier terbawah ke atas. ':'Dari peringkat terbawah ke atas. ')+movieDuration+' detik · '+(width+width%2)+' × '+(height+height%2)+' px · '+(photoStyle==='kabesha'?'Kabesha · Foto tetap, sorotan bergilir':'Smile Carnival')
+ $('movieTitle').textContent=mixed||photoStyle==='kabesha'?(v.labels?'Sorotan tier':'Sorotan ranking'):(v.labels?'Tier Reveal':'Ranking Reveal')
+ $('movieInfo').textContent=(v.labels?'Dari tier terbawah ke atas. ':'Dari peringkat terbawah ke atas. ')+movieDuration+' detik · '+(width+width%2)+' × '+(height+height%2)+' px · '+(mixed?'Foto profil alumni · Sorotan bergilir':photoStyle==='kabesha'?'Kabesha · Foto tetap, sorotan bergilir':'Smile Carnival')
 }
 function setupMovie(v,canvas,parts){
  scene=revealScene(v,canvas,parts,imageFormat)
