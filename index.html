@@ -336,6 +336,14 @@ img[data-photo]{background:var(--pale);color:transparent}
 #titleBox form{margin-top:14px}
 #titleBox button.main{width:100%}
 #titleBox p{margin:0 0 14px}
+#photoThemes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0 16px}
+#photoThemes button{display:flex;align-items:center;gap:10px;justify-content:flex-start;text-align:left;padding:8px 12px;min-height:52px;line-height:1.25;background:var(--paper);color:var(--ink)}
+#photoThemes svg{width:26px;height:26px;flex:none;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
+#photoThemes [aria-pressed=true]::after{width:7px;height:12px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);flex:none;margin-right:5px}
+#photoThemes [aria-pressed=true]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);color:var(--accent);background:var(--pale)}
+#photoThemes [aria-pressed=true]::after{content:'';margin-left:auto}
+@media(max-width:500px){#photoThemes button{padding:8px;gap:6px;font-size:13px}#photoThemes svg{width:21px;height:21px}}
+@media(max-width:350px){#photoThemes{grid-template-columns:1fr}}
 </style><noscript>Buka file HTML ini di browser yang mengizinkan JavaScript.</noscript>
 <div id=home inert>
 <div class=head><div><small>JKT48　/　OSHI SORTER</small><h1>Susun favoritmu</h1></div><div class="themeTools"><div id=faces></div><button type=button class=themeToggle aria-label="Mode gelap" aria-pressed=false><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class=moon d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z"/><g class=sun><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g></svg></button></div></div>
@@ -349,6 +357,11 @@ img[data-photo]{background:var(--pale);color:transparent}
 <div class=line id=filters><button id=both>Semua aktif</button><button id=regular>Member</button><button id=trainee>Trainee</button></div><p id=rosterNote></p>
 <div class="line genhead"><h2>Generasi</h2><div class=line><button id=allGen>Semua</button><button id=clearGen>Kosongkan</button></div></div>
 <div id=gens><i aria-hidden=true></i><i aria-hidden=true></i><i aria-hidden=true></i><i aria-hidden=true></i><i aria-hidden=true></i><i aria-hidden=true></i><i aria-hidden=true></i><i aria-hidden=true></i><i aria-hidden=true></i><i aria-hidden=true></i></div><hr>
+<h2 id=photoLabel>Tema foto</h2>
+<div id=photoThemes role=group aria-labelledby=photoLabel>
+<button id=kabesha aria-pressed=true><svg aria-hidden=true viewBox="0 0 24 24"><rect x="3" y="2" width="18" height="20" rx="3"/><circle cx="12" cy="9" r="3"/><path d="M6.5 19a5.5 5.5 0 0 1 11 0"/></svg>Kabesha</button>
+<button id=carnival aria-pressed=false><svg aria-hidden=true viewBox="0 0 24 24"><path d="M5 22V3m0 1q4-3 8-1t8 0v11q-4 2-8 0t-8 1"/><path d="M9 9q3 4 7 1"/></svg>Smile Carnival</button>
+</div>
 <div class=fields><label>Judul<input id=name maxlength=100 dir=auto placeholder="Misalnya, Favorit di panggung"></label></div>
 <p id=desc></p>
 <div class="line actions"><strong id=count aria-live=polite></strong><button id=go class=main>Mulai menyusun <svg class="uiIcon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button></div>
@@ -515,12 +528,24 @@ for(const [id,profile] of Object.entries(members)){
  const until=inactiveFrom[profile[0]]
  if(until&&until<=todayInJakarta)delete members[id]
 }
+let photoStyle='kabesha'
+try{if(localStorage.getItem('oshi-photo')==='carnival')photoStyle='carnival'}catch{}
+const profiles={"1": "assets/kabesha-1.5ce86d4cb8184115.jpg", "104": "assets/kabesha-104.3299c0e8a8543548.jpg", "105": "assets/kabesha-105.4dda185703461065.jpg", "107": "assets/kabesha-107.1d659e6b4b156048.jpg", "108": "assets/kabesha-108.5bec17312c910332.jpg", "111": "assets/kabesha-111.ce9badf83e917cc6.jpg", "112": "assets/kabesha-112.4b693834c965d23f.jpg", "114": "assets/kabesha-114.562f7f9147ca31f7.jpg", "115": "assets/kabesha-115.58a3cb4a4ea53dfe.jpg", "116": "assets/kabesha-116.5befa53cc51f1aac.jpg", "120": "assets/kabesha-120.170a16670f8011da.jpg", "121": "assets/kabesha-121.4a305f67f6880675.jpg", "123": "assets/kabesha-123.79bd1c897e7342f2.jpg", "127": "assets/kabesha-127.78e111cb23b6e0b8.jpg", "131": "assets/kabesha-131.4aff4409ac28d229.jpg", "143": "assets/kabesha-143.99dacf790da818d2.jpg", "148": "assets/kabesha-148.c9db7f066ab8cf1f.jpg", "152": "assets/kabesha-152.68bf141e11975770.jpg", "155": "assets/kabesha-155.33e2d189e7ccb237.jpg", "159": "assets/kabesha-159.e3cc59c51d25f270.jpg", "161": "assets/kabesha-161.e8092d685e2a32c4.jpg", "162": "assets/kabesha-162.5fe0e58e72a063e9.jpg", "166": "assets/kabesha-166.964f9322aa05055f.jpg", "175": "assets/kabesha-175.c44ce0e272813d16.jpg", "178": "assets/kabesha-178.a94f8ba776ac92aa.jpg", "182": "assets/kabesha-182.f3572b9145e47ef1.jpg", "185": "assets/kabesha-185.2c5fed107271915e.jpg", "194": "assets/kabesha-194.e1788df5780e35c6.jpg", "195": "assets/kabesha-195.a999a1eba1fb9a2f.jpg", "196": "assets/kabesha-196.39b833a079f99ad1.jpg", "2": "assets/kabesha-2.0e527a36eb0b0e49.jpg", "204": "assets/kabesha-204.f24a66ce0a7b738f.jpg", "22": "assets/kabesha-22.49360c8806f12b8b.jpg", "221": "assets/kabesha-221.a8a9e38ddbccae11.jpg", "231": "assets/kabesha-231.c5c28813b1915606.jpg", "244": "assets/kabesha-244.0f8d8f5a1f26359a.jpg", "26": "assets/kabesha-26.356d1659c06e2b72.jpg", "28": "assets/kabesha-28.d0cb5409781c1fb0.jpg", "31": "assets/kabesha-31.75996fc9c66dc52e.jpg", "33": "assets/kabesha-33.f35b2a89847b3ace.jpg", "39": "assets/kabesha-39.37ead940e994aa6b.jpg", "43": "assets/kabesha-43.e8b8dbc055692477.jpg", "44": "assets/kabesha-44.64c81420404355f5.jpg", "46": "assets/kabesha-46.c6674f7ee36d99fa.jpg", "52": "assets/kabesha-52.84878fbcf365eeb3.jpg", "59": "assets/kabesha-59.028f13af54c94ec7.jpg", "6": "assets/kabesha-6.dd0e6e453cb8c8e1.jpg", "60": "assets/kabesha-60.42d54966e8359e2d.jpg", "64": "assets/kabesha-64.a651fbb90afc7412.jpg", "67": "assets/kabesha-67.0a2c4cf4aa5adf28.jpg", "82": "assets/kabesha-82.cab7c878ca556402.jpg", "85": "assets/kabesha-85.cdc4cb08fe62fe24.jpg", "88": "assets/kabesha-88.b6ca471d4e1f85de.jpg", "89": "assets/kabesha-89.11e7424c99ba8ee0.jpg", "91": "assets/kabesha-91.08b9e218b57739be.jpg", "94": "assets/kabesha-94.8abe929272e27621.jpg", "96": "assets/kabesha-96.00eb778021c32262.jpg", "97": "assets/kabesha-97.c35ae2ee356497fb.jpg"}
+function photoURL(id,style=photoStyle){
+ return style==='kabesha'?profiles[id]:members[id][1]
+}
+function setPhotoStyle(style){
+ photoStyle=style
+ for(const key of ['kabesha','carnival'])$(key).setAttribute('aria-pressed',key===style)
+ for(const img of document.querySelectorAll('img[data-person]'))attachPhoto(img,img.dataset.person)
+}
 function attachPhoto(img,id){
+ img.dataset.person=id
  img.decoding='async'
  img.loading='lazy'
  img.onerror=()=>{img.dataset.photo=id}
  img.onload=()=>{delete img.dataset.photo}
- img.src=members[id][1]
+ img.src=photoURL(id)
 }
 const onRoster=id=>Object.hasOwn(members,id)
 function onlyActive(g,t){return g.map(a=>a.filter(onRoster)).filter(a=>t||a.length)}
@@ -861,7 +886,7 @@ function updateFaces(){
 }
 function update(){
  let valid=ids.filter(id=>mode==='both'||members[id][3]===(mode==='regular'?'Member':'Trainee'))
- $('rosterNote').textContent='Smile Carnival · '+ids.filter(i=>members[i][3]==='Member').length+' member dan '+ids.filter(i=>members[i][3]==='Trainee').length+' trainee'
+ $('rosterNote').textContent=ids.filter(i=>members[i][3]==='Member').length+' member dan '+ids.filter(i=>members[i][3]==='Trainee').length+' trainee'
  eligible=valid.filter(id=>chosen.has(members[id][2]))
  for(let k of ['regular','trainee','both'])$(k).setAttribute('aria-pressed',k===mode)
  $('gens').innerHTML=gens.map(g=>{
@@ -1215,7 +1240,7 @@ function preview(v,code=null){document.querySelectorAll("dialog[open]").forEach(
  $('extraText').textContent='Tambahkan '+missing+' member aktif lainnya ke daftar pilihan'
  $('saveImage').disabled=$('useResult').disabled=!v.groups.flat().length
  if(v.groups.flat().length){
-  if(v.groups.flat().some(id=>!portraits.has(id)))$('resultGrid').textContent='Menunggu foto member…'
+  if(v.groups.flat().some(id=>!portraits.has(photoStyle+id)))$('resultGrid').textContent='Menunggu foto member…'
   buildCanvas(v,exportEntries(v,v.groups.map((_,i)=>i))).then(canvas=>{
    if(shared!==v)return
    canvas.setAttribute('role','img')
@@ -1317,15 +1342,16 @@ let lastResultKey=''
 if('scrollRestoration' in history)history.scrollRestoration='manual'
 window.addEventListener('popstate',restorePage)
 const portraits=new Map()
-async function portrait(id){
- if(!portraits.has(id)){
-  portraits.set(id,(async()=>{
-   const im=new Image();im.src=members[id][1]
+async function portrait(id,style=photoStyle){
+ const key=style+id
+ if(!portraits.has(key)){
+  portraits.set(key,(async()=>{
+   const im=new Image();im.src=photoURL(id,style)
    try{await im.decode()}catch{throw Error('Missing portrait')}
    return im
-  })().catch(error=>{portraits.delete(id);throw error}))
+  })().catch(error=>{portraits.delete(key);throw error}))
  }
- return portraits.get(id)
+ return portraits.get(key)
 }
 function exportEntries(v,indices,limit){
  let remaining=limit??Infinity
@@ -1378,6 +1404,7 @@ function titleLines(c,text,width,size){
  return [chars.slice(0,mid).join(''),chars.slice(mid).join('')]
 }
 async function buildCanvas(v,entries,seq,format='auto',parts=null){
+ const style=photoStyle
  const tier=!!v.labels
  const chosen=entries.flatMap(({i,people})=>people.map(id=>({i,id})))
  const total=chosen.length
@@ -1391,9 +1418,9 @@ async function buildCanvas(v,entries,seq,format='auto',parts=null){
   canvas.setAttribute('aria-label',v.name+' · '+$('exportSummary').textContent+' · '+describeImage(v,entries))
   if(parts)movieDetails(v,canvas)
   $('proof').replaceChildren(canvas);$('proof').scrollTop=0
-  if(chosen.some(({id})=>!portraits.has(id)))photoStatus('Menunggu foto member yang dipilih…')
+  if(chosen.some(({id})=>!portraits.has(style+id)))photoStatus('Menunggu foto member yang dipilih…')
  }
- const images=new Map(await Promise.all(chosen.map(async({id})=>[id,await portrait(id)])))
+ const images=new Map(await Promise.all(chosen.map(async({id})=>[id,await portrait(id,style)])))
  if(seq!==undefined&&seq!==expSeq)return
  // Keep static exports on the same raster path for cached and embedded WebPs.
  // Video boards retain acceleration for repeated draws.
@@ -1418,7 +1445,8 @@ async function buildCanvas(v,entries,seq,format='auto',parts=null){
   if(parts)parts.push({i,id,x,y,w:cw,h:cardH,photoH:ch})
   const img=images.get(id)
   c.save();rect(x,y,cw,cardH,14,'#42364f');c.clip()
-  c.drawImage(img,x,y,cw,ch)
+  const crop=Math.min(img.naturalHeight,img.naturalWidth*ch/cw)
+  c.drawImage(img,0,(img.naturalHeight-crop)/2,img.naturalWidth,crop,x,y,cw,ch)
   c.restore()
   txt(nickname(id),x+cw/2,y+ch+bar/2,Math.min(36,Math.round(bar*.57)),'#ffffff',cw-12,'center')
   if(!tier){
@@ -1449,7 +1477,7 @@ async function buildCanvas(v,entries,seq,format='auto',parts=null){
    card(id,left+j%cols*(cw+gap),top+Math.floor(j/cols)*(cardH+gap),i)
   })
  }
- if(parts){parts.scale=scale;parts.top=top;parts.images=images}
+ if(parts){parts.style=style;parts.scale=scale;parts.top=top;parts.images=images}
  return canvas
 }
 function describeImage(v,entries){
@@ -1471,7 +1499,7 @@ function photoStatus(message='',retry=false){
  $('retryPhotos').hidden=!retry
 }
 $('retryPhotos').onclick=()=>{
- for(const img of document.querySelectorAll('img[data-photo]'))img.src=members[img.dataset.photo][1]
+ for(const img of document.querySelectorAll('img[data-photo]'))img.src=photoURL(img.dataset.photo)
  refreshImage()
  $('exportNamesTitle').focus({preventScroll:true})
 }
@@ -1607,9 +1635,32 @@ function revealScene(v,board,parts,format){
   }
   c.restore();c.restore()
  }
+ // Kabesha uses a still photo board. Only the cue borders and timer move.
+ function drawKabesha(c,t){
+  c.drawImage(board,0,0)
+  if(t>=time)return
+  c.save()
+  c.scale(parts.scale,parts.scale)
+  const cue=cues.find(item=>t>=item.start&&t<item.start+item.length)
+  const accent=cue&&!tier&&cue.i<3?medals[cue.i]:'#ffabc6'
+  c.lineWidth=5
+  c.lineCap='round'
+  c.strokeStyle=accent
+  c.beginPath();c.moveTo(36,162);c.lineTo(36+(w-72)*clamp(t/time),162);c.stroke()
+  if(cue){
+   const k=clamp((t-cue.start)/cue.length)
+   c.lineWidth=5+2*Math.sin(k*Math.PI)
+   c.shadowBlur=12;c.shadowColor=accent
+   for(const p of cue.items){
+    c.beginPath();c.roundRect(p.x+1,p.y+1,p.w-2,p.h-2,13);c.stroke()
+   }
+  }
+  c.restore()
+ }
  function draw(c,t){
   c.setTransform(1,0,0,1,0,0)
   c.fillStyle='#21182c';c.fillRect(0,0,width,height)
+  if(parts.style==='kabesha')return drawKabesha(c,t)
   if(t>=time+1.3){c.drawImage(board,0,0);return}
   c.save();c.scale(parts.scale,parts.scale)
   function label(text,x,y,size,color,max=w*.87){
@@ -1890,8 +1941,8 @@ function clearMovie(){
 const movieDuration=30
 function movieDetails(v,canvas){
  const {width,height}=canvas
- $('movieTitle').textContent=v.labels?'Tier Reveal':'Ranking Reveal'
- $('movieInfo').textContent=(v.labels?'Dari tier terbawah ke atas. ':'Dari peringkat terbawah ke atas. ')+movieDuration+' detik · '+(width+width%2)+' × '+(height+height%2)+' px'
+ $('movieTitle').textContent=photoStyle==='kabesha'?(v.labels?'Sorotan tier':'Sorotan ranking'):(v.labels?'Tier Reveal':'Ranking Reveal')
+ $('movieInfo').textContent=(v.labels?'Dari tier terbawah ke atas. ':'Dari peringkat terbawah ke atas. ')+movieDuration+' detik · '+(width+width%2)+' × '+(height+height%2)+' px · '+(photoStyle==='kabesha'?'Kabesha · Foto tetap, sorotan bergilir':'Smile Carnival')
 }
 function setupMovie(v,canvas,parts){
  scene=revealScene(v,canvas,parts,imageFormat)
@@ -2095,6 +2146,14 @@ function downloadMedia(url,extension){
 $('confirmPng').onclick=()=>downloadMedia(readyURL,'png')
 $('exportPic').onclick=()=>openExport(snapshot())
 $('saveImage').onclick=()=>openExport(shared)
+for(const key of ['kabesha','carnival']){
+
+ $(key).onclick=()=>{
+  setPhotoStyle(key)
+  try{localStorage.setItem('oshi-photo',key)}catch{}
+ }
+}
+setPhotoStyle(photoStyle)
 readDrafts()
 update()
 $('home').removeAttribute('inert')
