@@ -297,6 +297,9 @@ body ::selection{background:var(--accent);color:white}
 #moviePanel{margin:12px 0}
 #moviePanel label{display:flex;align-items:center;gap:9px;min-height:44px;margin-bottom:8px;cursor:pointer}
 #moviePanel #musicOn{width:20px;height:20px;min-height:0;margin:0;accent-color:var(--accent)}
+#songTools{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-bottom:12px}
+#songTools select{width:100%;min-width:0;min-height:44px}
+#listenSong{padding:8px 12px}
 #moviePanel strong{display:block}
 #moviePanel p{margin:5px 0 10px;line-height:1.45}
 #moviePanel progress{width:100%;accent-color:var(--accent);height:10px;display:block;margin-bottom:10px}
@@ -408,7 +411,9 @@ img[data-photo]{background:var(--pale);color:transparent}
 <div class="line expHead"><strong id=exportSummary role=status></strong><div class=pngActions><button class=main id=copyImage disabled>Salin gambar</button><button id=confirmPng disabled>Unduh PNG</button></div></div><p id=copyFeedback role=status aria-live=polite></p>
 <div id=moviePanel hidden>
 <strong id=movieTitle></strong><p id=movieInfo></p>
-<label><input type=checkbox id=musicOn checked>Musik latar · Bintang</label>
+<label><input type=checkbox id=musicOn checked>Musik latar</label>
+<div id=songTools><select aria-label="Pilih musik latar" id=song><option value=Bintang>Bintang · Idol pop</option><option value=Pijar>Pijar · Elektro pop</option><option value=Senja>Senja · Sinematik</option></select><button type=button id=listenSong>Dengar</button></div>
+<audio id=audition preload=none hidden></audio>
 <video id=moviePlayer playsinline controls preload=auto hidden aria-label="Pratinjau video" aria-describedby=exportList></video>
 <p id=movieStatus role=status></p><progress id=movieBar max=100 value=0 hidden aria-label="Proses pembuatan video"></progress>
 <div class=line><button class=main id=makeMovie disabled>Buat pratinjau video</button><button id=stopMovie hidden>Batal</button><button class=main id=downloadMovie hidden>Unduh video</button></div>
@@ -1583,9 +1588,168 @@ function rangeIndices(text,n){
  return [...set].sort((a,b)=>a-b)
 }
 // All cues use the actual export bounds. A tied rank is a single cue.
+// Partition a phase evenly, leaving tied ranks on the same page when possible.
+function revealPages(parts,tier){
+ const grouped=new Map()
+ for(const p of parts){
+  if(!grouped.has(p.i))grouped.set(p.i,[])
+  grouped.get(p.i).push(p)
+ }
+ const order=[...grouped.keys()].sort((a,b)=>b-a)
+ const pages=[]
+ let at=2
+ function phase(rows,end,limit){
+  if(!rows.length)return
+  const list=[]
+  for(const row of rows){
+   const count=Math.ceil(row.length/limit)
+   for(let j=0;j<count;j++){
+    const items=row.slice(Math.floor(j*row.length/count),Math.floor((j+1)*row.length/count))
+    list.push({items,page:j+1,count,i:items[0].i})
+   }
+  }
+  const start=at
+  list.forEach((p,j)=>{
+   const next=start+(end-start)*(j+1)/list.length
+   pages.push({...p,start:at,length:next-at})
+   at=next
+  })
+ }
+ if(tier){
+  const rows=order.map(i=>grouped.get(i))
+  // Split crowded tiers, reserving six seconds each for A and S on a full board.
+  const size=parts.length<=12?3:parts.length<=36?6:parts.length<=90?10:20
+  const n=rows.length
+  if(n>=3&&n<=6&&Math.max(...rows.map(r=>r.length))<=size*5){
+   phase(rows.slice(0,-2),15,size)
+   phase(rows.slice(-2,-1),21,size)
+   phase(rows.slice(-1),27,size)
+  }else phase(rows,27,size)
+ }else{
+  const low=order.filter(i=>i>=10),mid=order.filter(i=>i>=3&&i<10),high=order.filter(i=>i<3)
+  function batches(ranks,seconds,limit){
+   if(!ranks.length)return
+   const n=ranks.reduce((a,i)=>a+grouped.get(i).length,0)
+   const target=Math.min(limit,Math.ceil(n/seconds))
+   const sets=[]
+   let batch=[]
+   for(const i of ranks){
+    const row=grouped.get(i)
+    if(batch.length&&batch.length+row.length>target){sets.push(batch);batch=[]}
+    batch.push(...row)
+   }
+   if(batch.length)sets.push(batch)
+   return sets
+  }
+  const size=parts.length>120?20:parts.length>60?10:parts.length>30?5:3
+  if(low.length)phase(batches(low,13,size),mid.length?15:high.length?21:27,20)
+  if(mid.length)phase(batches(mid,parts.length>30?3:6,6),high.length?21:27,12)
+  if(high.length){
+   const start=at,weights=high.map(i=>[2.5,1.9,1.6][i]*Math.ceil(grouped.get(i).length/20))
+   const total=weights.reduce((a,b)=>a+b,0)
+   let sum=0
+   high.forEach((i,j)=>{sum+=weights[j];phase([grouped.get(i)],j===high.length-1?27:start+(27-start)*sum/total,20)})
+  }
+ }
+ return pages
+}
+function pageScene(v,board,parts,format){
+ const tier=!!v.labels,pages=revealPages(parts,tier)
+ const width=board.width+board.width%2,height=board.height+board.height%2,duration=30
+ const W=width,H=height,u=Math.min(W,H*.85),cx=W/2
+ const top=format==='story'?172:Math.max(38,(H-W*1.78)/2)
+ const bottom=format==='story'?225:top
+ const area=H-top-bottom,mid=top+area/2
+ const name=v.name.trim()||'Oshi Sorter',pink='#ffabc6'
+ const plate=document.createElement('canvas');plate.width=W;plate.height=H
+ const g=plate.getContext('2d',{alpha:false})
+ let last
+ function label(t,x,y,size,ink,max=W*.89,weight=800){
+  g.font=weight+' '+size+'px "Segoe UI",system-ui,sans-serif'
+  g.textAlign='center';g.textBaseline='middle';g.fillStyle=ink;g.fillText(t,x,y,max)
+ }
+ function rect(x,y,w,h,r,ink){
+  g.fillStyle=ink;g.beginPath();g.roundRect(x,y,w,h,r);g.fill()
+ }
+ function paint(p){
+  const wash=g.createRadialGradient(cx,mid,0,cx,mid,W*.86)
+  wash.addColorStop(0,'#48243f');wash.addColorStop(1,'#21182c')
+  g.fillStyle=wash;g.fillRect(0,0,W,H)
+  if(!p){
+   label('JKT48   /   OSHI SORTER',cx,mid-u*.16,u*.036,pink)
+   const lines=titleLines(g,name,W*.88,u*.08)
+   lines.forEach((s,i)=>label(s,cx,mid+(i-(lines.length-1)/2)*u*.087,u*.08,'white'))
+   label((tier?'TIER LIST':'RANKING')+'   ·   '+parts.length+' MEMBER',cx,mid+u*.16,u*.031,pink)
+   return
+  }
+  const items=p.items,n=items.length,first=items[0].i,last=items[n-1].i
+  const podium=!tier&&first<3
+  const color=tier?v.labels[first][1]:medals[first]||pink
+  const title=tier?'Tier '+v.labels[first][0]:'#'+(first+1)+(first===last?'':' – #'+(last+1))
+  label(name,cx,top+u*.032,u*.034,'#f5dfea',W*.85,650)
+  label(title,cx,top+u*.122,u*(podium?.095:.066),tier?pink:color)
+  const y0=top+u*.208,space=area-u*.30,gap=u*.015
+  let best=0,cols=1
+  for(let k=1;k<=Math.min(n,7);k++){
+   const rows=Math.ceil(n/k)
+   const cw=Math.min(W*.68,(W*.91-(k-1)*gap)/k,(space-(rows-1)*gap)/rows/(1.2+Math.min(.32,.20+k*.012)))
+   if(cw>best){cols=k;best=cw}
+  }
+  const cw=Math.floor(best),ph=cw*1.2,bar=cw*Math.min(.32,.20+cols*.012),ch=ph+bar,rows=Math.ceil(n/cols)
+  const start=y0+(space-rows*ch-(rows-1)*gap)/2
+  items.forEach(({id,i},j)=>{
+   const col=j%cols,row=Math.floor(j/cols),count=Math.min(cols,n-row*cols)
+   const x=cx+(col-(count-1)/2)*(cw+gap)-cw/2,y=start+row*(ch+gap)
+   const img=parts.images.get(id)
+   g.save()
+   rect(x,y,cw,ch,cw*.055,'#493952');g.clip()
+   const sw=Math.min(img.naturalWidth,img.naturalHeight/1.2),sh=sw*1.2
+   g.drawImage(img,(img.naturalWidth-sw)/2,(img.naturalHeight-sh)/2,sw,sh,x,y,cw,ph)
+   g.restore()
+   label(nickname(id),x+cw/2,y+ph+bar*.49,Math.min(58,bar*.70),'#fff',cw*.93)
+   if(!tier&&first!==last){
+    const size=Math.min(38,cw*.153),tw=size*(1.4+String(i+1).length*.61)
+    rect(x+5,y+5,tw,size*1.46,size*.32,'#341c38')
+    label('#'+(i+1),x+5+tw/2,y+5+size*.72,size,'white',tw-4)
+   }
+   if(podium||tier){
+    g.lineWidth=podium?6:3;g.strokeStyle=color
+    g.beginPath();g.roundRect(x,y,cw,ch,cw*.055);g.stroke()
+   }
+  })
+  label(tier&&p.count>1?'Bagian '+p.page+' / '+p.count:'JKT48   /   OSHI SORTER',cx,H-bottom-u*.042,u*.027,pink)
+ }
+ function draw(c,t){
+  c.setTransform(1,0,0,1,0,0)
+  if(t>=27){c.fillStyle='#21182c';c.fillRect(0,0,W,H);c.drawImage(board,0,0);return}
+  const p=t<2?null:pages.find(q=>t<q.start+q.length)||pages.at(-1)
+  if(last!==p||t===0){paint(p);last=p}
+  c.drawImage(plate,0,0)
+  const f=p?(t-p.start)/p.length:t/2
+  const color=p?(tier?v.labels[p.i][1]:medals[p.i]||pink):pink
+  c.save()
+  const y=p?top+u*.18:mid+u*.25
+  c.lineCap='round';c.lineWidth=6
+  for(const [amount,ink] of [[1,'#66455f'],[Math.max(0,Math.min(f,1)),color]]){
+   c.strokeStyle=ink;c.beginPath();c.moveTo(W*.23,y);c.lineTo(W*(.23+.54*amount),y);c.stroke()
+  }
+  if(p&&!tier&&p.i<3){
+   c.fillStyle=color
+   for(const sign of [-1,1])for(let i=0;i<3;i++){
+    c.save();c.translate(cx+sign*u*(.115+i*.045),top+u*.12)
+    c.rotate(Math.PI*.25);const d=u*.017*(1+.3*Math.sin(6*f-i))
+    c.fillRect(-d/2,-d/2,d,d);c.restore()
+   }
+  }
+  c.restore()
+ }
+ return {width,height,duration,draw,format,pages}
+}
+
 function revealScene(v,board,parts,format){
+ if(parts.style==='kabesha'||parts.length>24)return pageScene(v,board,parts,format)
  const tier=!!v.labels,order=[...new Set(parts.map(p=>p.i))].reverse()
- const duration=movieDuration,opening=1.65,time=duration-4
+ const duration=movieDuration,opening=2,time=duration-4.3
  const cues=[]
  for(const i of order){
   const items=parts.filter(p=>p.i===i)
@@ -1697,32 +1861,9 @@ function revealScene(v,board,parts,format){
   }
   c.restore();c.restore()
  }
- // Kabesha uses a still photo board. Only the cue borders and timer move.
- function drawKabesha(c,t){
-  c.drawImage(board,0,0)
-  if(t>=time)return
-  c.save()
-  c.scale(parts.scale,parts.scale)
-  const cue=cues.find(item=>t>=item.start&&t<item.start+item.length)
-  const accent=cue&&!tier&&cue.i<3?medals[cue.i]:'#ffabc6'
-  c.lineWidth=5
-  c.lineCap='round'
-  c.strokeStyle=accent
-  c.beginPath();c.moveTo(36,162);c.lineTo(36+(w-72)*clamp(t/time),162);c.stroke()
-  if(cue){
-   const k=clamp((t-cue.start)/cue.length)
-   c.lineWidth=5+2*Math.sin(k*Math.PI)
-   c.shadowBlur=12;c.shadowColor=accent
-   for(const p of cue.items){
-    c.beginPath();c.roundRect(p.x+1,p.y+1,p.w-2,p.h-2,13);c.stroke()
-   }
-  }
-  c.restore()
- }
  function draw(c,t){
   c.setTransform(1,0,0,1,0,0)
   c.fillStyle='#21182c';c.fillRect(0,0,width,height)
-  if(parts.style==='kabesha')return drawKabesha(c,t)
   if(t>=time+1.3){c.drawImage(board,0,0);return}
   c.save();c.scale(parts.scale,parts.scale)
   function label(text,x,y,size,color,max=w*.87){
@@ -1836,12 +1977,14 @@ function revealScene(v,board,parts,format){
 }
 
 // Fetch only for a sound-enabled preview. Download overlaps frame encoding.
+const tracks={"Bintang": {"src": "assets/bintang.7e31d65cfa79e2c2.m4a", "bytes": 479802, "fromData": 44, "endData": 473388, "start": 473504, "end": 479705, "idAt": 28, "offsetAt": 6143}, "Pijar": {"src": "assets/pijar.51f3577e45eff9bf.m4a", "bytes": 491492, "fromData": 44, "endData": 485078, "start": 485194, "end": 491395, "idAt": 28, "offsetAt": 6143}, "Senja": {"src": "assets/senja.e79f66498c43447d.m4a", "bytes": 488501, "fromData": 44, "endData": 482087, "start": 482203, "end": 488404, "idAt": 28, "offsetAt": 6143}}
 async function loadMusic(signal){
- const response=await fetch('assets/bintang.8e5658ecb0cc4ae0.m4a',{signal})
+ const meta=tracks[$("song").value]
+ const response=await fetch(meta.src,{signal})
  if(!response.ok)throw Error('Audio')
  const data=new Uint8Array(await response.arrayBuffer())
- if(data.length!==482278)throw Error('Audio')
- return data
+ if(data.length!==meta.bytes)throw Error('Audio')
+ return {data,meta}
 }
 async function movieMusic(task,signal){
  const bytes=await task
@@ -1849,11 +1992,11 @@ async function movieMusic(task,signal){
  if(!bytes)throw Error('Audio')
  return bytes
 }
-function movieAudioTrack(bytes,offset){
- // Offsets are specific to the embedded file (movie timescale 24).
- const track=bytes.slice(475980,482181),view=new DataView(track.buffer)
- view.setUint32(28,2)
- view.setUint32(6143,offset)
+function movieAudioTrack({data,meta},offset){
+ // Each AAC file has one chunk and a movie timescale of 24.
+ const track=data.slice(meta.start,meta.end),view=new DataView(track.buffer)
+ view.setUint32(meta.idAt,2)
+ view.setUint32(meta.offsetAt,offset)
  return track
 }
 function packMovie(samples,description,w,h,fps,music){
@@ -1883,7 +2026,7 @@ function packMovie(samples,description,w,h,fps,music){
  const minf=box('minf',box('vmhd',u32(1),zeros(8)),dinf,tables)
  const data=samples.map(s=>s.data)
  const sound=music?movieAudioTrack(music,ftyp.length+8+data.reduce((n,d)=>n+d.length,0)):zeros(0)
- if(music)data.push(music.subarray(44,475864))
+ if(music)data.push(music.data.subarray(music.meta.fromData,music.meta.endData))
  const moov=box('moov',mvhd,box('trak',tkhd,box('mdia',mdhd,hdlr,minf)),sound)
  return new Blob([ftyp,u32(8+data.reduce((a,d)=>a+d.length,0)),ascii('mdat'),...data,moov],{type:'video/mp4'})
 }
@@ -1932,7 +2075,7 @@ async function recordMovie(scene,c,signal,progress,music){
    ctx=new AudioContext()
    if(ctx.state==='suspended')ctx.resume().catch(()=>{})
    source=ctx.createBufferSource()
-   source.buffer=await ctx.decodeAudioData(music.buffer.slice(0))
+   source.buffer=await ctx.decodeAudioData(music.data.buffer.slice(0))
    checkJob(signal)
    if(ctx.state!=='running')throw Error('Audio')
    const output=ctx.createMediaStreamDestination()
@@ -1985,6 +2128,7 @@ for(const id of ['asImage','asMovie'])$(id).onclick=()=>{
  setMedia(!movieMode);refreshImage()
 }
 function resetPlayer(){
+ stopSample()
  player.onerror=player.onloadeddata=null
  player.pause()
  if(player.hasAttribute('src')){player.removeAttribute('src');player.load()}
@@ -2003,19 +2147,43 @@ function clearMovie(){
 const movieDuration=30
 function movieDetails(v,canvas,mixed){
  const {width,height}=canvas
- $('movieTitle').textContent=mixed||photoStyle==='kabesha'?(v.labels?'Sorotan tier':'Sorotan ranking'):(v.labels?'Tier Reveal':'Ranking Reveal')
- $('movieInfo').textContent=(v.labels?'Dari tier terbawah ke atas. ':'Dari peringkat terbawah ke atas. ')+movieDuration+' detik · '+(width+width%2)+' × '+(height+height%2)+' px · '+(mixed?'Foto profil alumni · Sorotan bergilir':photoStyle==='kabesha'?'Kabesha · Foto tetap, sorotan bergilir':'Smile Carnival')
+ $('movieTitle').textContent=v.labels?'Tier Reveal':'Ranking Reveal'
+ $('movieInfo').textContent=movieDuration+' detik · '+(width+width%2)+' × '+(height+height%2)+' px · '+(mixed?'All Member':photoStyle==='kabesha'?'Kabesha':'Smile Carnival')
 }
 function setupMovie(v,canvas,parts){
  scene=revealScene(v,canvas,parts,imageFormat)
+ if(scene.pages)$('movieInfo').textContent+=' · '+scene.pages.length+' halaman'
  const ok=!!(window.VideoEncoder&&window.VideoFrame||window.MediaRecorder&&canvas.captureStream)
  $('makeMovie').disabled=!ok
  if(!ok)$('movieStatus').textContent='Browser ini belum mendukung ekspor video. Buka HTML di Chrome atau Edge.'
 }
-$('musicOn').onchange=()=>refreshImage()
+const audition=$('audition'),song=$('song'),listen=$('listenSong')
+try{const k=localStorage.getItem('oshi-song');if(Object.hasOwn(tracks,k))song.value=k}catch{}
+function stopSample(){
+ audition.pause()
+ if(audition.hasAttribute('src'))audition.currentTime=0
+ listen.textContent='Dengar'
+}
+player.onplay=stopSample
+audition.onended=stopSample
+listen.onclick=async()=>{
+ if(!audition.paused)return stopSample()
+ player.pause()
+ audition.src=tracks[song.value].src
+ listen.textContent='Berhenti'
+ try{await audition.play()}catch(e){
+  if(e.name!=='AbortError'){stopSample();$('movieStatus').textContent='Musik gagal diputar. Coba lagi.'}
+ }
+}
+song.onchange=()=>{
+ try{localStorage.setItem('oshi-song',song.value)}catch{}
+ stopSample();refreshImage()
+}
+$('musicOn').onchange=()=>{stopSample();$('songTools').hidden=!$('musicOn').checked;refreshImage()}
 $('stopMovie').onclick=()=>movieJob?.abort()
 $('makeMovie').onclick=async()=>{
  if(!scene||movieJob)return
+ stopSample()
  const job=movieJob=new AbortController(),signal=job.signal,clip=scene
  const canvas=document.createElement('canvas')
  canvas.width=clip.width;canvas.height=clip.height
