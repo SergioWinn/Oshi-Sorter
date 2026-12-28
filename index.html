@@ -344,6 +344,11 @@ img[data-photo]{background:var(--pale);color:transparent}
 #photoThemes [aria-pressed=true]::after{content:'';margin-left:auto}
 @media(max-width:500px){#photoThemes button{padding:8px;gap:6px;font-size:13px}#photoThemes svg{width:21px;height:21px}}
 @media(max-width:350px){#photoThemes{grid-template-columns:1fr}}
+.photoBar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:12px 0}
+.photoBar label{display:flex;align-items:center;gap:10px;font-size:14px;margin:0}
+.photoBar select{width:auto;max-width:100%;margin:0;min-width:0;min-height:44px}
+.photoBar button{min-height:44px}
+@media(max-width:540px){.photoBar label{width:100%}.photoBar select{flex:1}.photoBar button{width:100%}}
 </style><noscript>Buka file HTML ini di browser yang mengizinkan JavaScript.</noscript>
 <div id=home inert>
 <div class=head><div><small>JKT48　/　OSHI SORTER</small><h1>Susun favoritmu</h1></div><div class="themeTools"><div id=faces></div><button type=button class=themeToggle aria-label="Mode gelap" aria-pressed=false><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class=moon d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z"/><g class=sun><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g></svg></button></div></div>
@@ -404,12 +409,13 @@ img[data-photo]{background:var(--pale);color:transparent}
 <div id=photoState hidden><p role=status id=photoMessage></p><button type=button id=retryPhotos hidden>Coba lagi</button></div>
 </div></dialog>
 <main id=result hidden><header><div><small>JKT48 / OSHI SORTER</small><h1 id=resultTitle></h1></div><div class="themeTools"><button id=createOwn>Susun sendiri</button><button type=button class=themeToggle aria-label="Mode gelap" aria-pressed=false><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class=moon d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z"/><g class=sun><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g></svg></button></div></header>
-<p id=resultInfo></p><section id=resultGrid style="margin-top:18px"></section>
+<p id=resultInfo></p><div class=photoBar><label>Tema foto<select class=photoChoice><option value=kabesha>Kabesha</option><option value=carnival>Smile Carnival</option></select></label></div><section id=resultGrid style="margin-top:18px"></section>
 <label id=extraRoster hidden><input type=checkbox id=includeActive><span id=extraText></span></label>
 <footer><button class=main id=saveImage>Gambar / video</button><button id=useResult>Gunakan sebagai acuan</button></footer></main>
 <dialog id=moveBox aria-labelledby=moveWho><div class=dialogHead><h2 id=moveWho></h2><button type=button class=dialogClose id=stay aria-label="Tutup pilihan tier" title="Tutup"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><p>Pilih tier tujuan</p><select autofocus id=moveDest aria-label="Pilih tier"></select><div class=line style="margin-top:12px"><button class=main id=moveTo>Pindahkan</button><button id=unplace>Keluarkan</button></div></dialog><dialog id=tierEdit aria-labelledby=tierTitle><div class=dialogHead><h2 id=tierTitle>Atur tier</h2><button type=button class=dialogClose id=cancelTier aria-label="Tutup pengaturan tier" title="Tutup"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><label>Nama tier<input autofocus id=tierName maxlength=24></label><div class=tierColorTitle><span id=paletteTitle>Warna tier</span><span id=colorName role=status></span></div>
 <div id=tierPalette role=group aria-labelledby=paletteTitle></div>
 <label id=customTierColor><span id=colorSample aria-hidden=true></span>Warna kustom<input id=tierColor type=color></label><div class=line><button id=up>Naik</button><button id=down>Turun</button><button id=deleteTier>Hapus tier</button></div><div class=line><button id=saveTier class=main>Simpan</button></div></dialog><main id=edit hidden><header><div><small id=editorMode></small><div class=titleRow><h1 id=heading dir=auto>Oshi Sorter</h1><button id=rename aria-label="Ubah judul" title="Ubah judul"><svg width="18" height="18" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 16 16 4a2.83 2.83 0 0 1 4 4L8 20l-5 1zM14 6l4 4"/></svg></button></div></div><button type=button class=themeToggle aria-label="Mode gelap" aria-pressed=false><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class=moon d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z"/><g class=sun><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g></svg></button><div class=line><button id=setup><svg class="uiIcon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg> Beranda</button><button id=keep>Arsipkan</button><button id=next>Buat salinan <svg class="uiIcon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button></div></header>
+<div class=photoBar><label>Tema foto<select class=photoChoice><option value=kabesha>Kabesha</option><option value=carnival>Smile Carnival</option></select></label><button type=button id=openOlder>Buka link, file, atau arsip</button></div>
 <p id=message role=status></p><nav><input type=search id=find placeholder="Cari" aria-label="Cari member"><button id=jump aria-label="Ke daftar member">Member</button><button id=undo aria-label="Urungkan perubahan terakhir" title="Urungkan"><svg class="uiIcon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5 3 11l6 6M3 11h12a6 6 0 0 1 6 6v2"/></svg><span>Urungkan</span></button><span id=status></span><button class=main id=openShare>Bagikan <svg class="uiIcon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3m-5 5 5-5 5 5M4 13v6a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-6"/></svg></button><p id=noMatch role=status aria-atomic=true></p></nav>
 <div id=board>
 <aside id=bank>
@@ -536,8 +542,12 @@ function photoURL(id,style=photoStyle){
 }
 function setPhotoStyle(style){
  photoStyle=style
+ for(const select of document.querySelectorAll('.photoChoice'))select.value=style
  for(const key of ['kabesha','carnival'])$(key).setAttribute('aria-pressed',key===style)
- for(const img of document.querySelectorAll('img[data-person]'))attachPhoto(img,img.dataset.person)
+ for(const img of document.querySelectorAll('img[data-person]')){
+  if(img.getAttribute('src')!==photoURL(img.dataset.person))attachPhoto(img,img.dataset.person)
+ }
+ if(!$('result').hidden&&shared)renderResultBoard(shared)
 }
 function attachPhoto(img,id){
  img.dataset.person=id
@@ -1048,6 +1058,12 @@ $('remove').onclick=()=>{
  if(c){c.scrollIntoView({block:'nearest'});c.focus({preventScroll:true})}
 }
 $('setup').onclick=()=>{update();screen('home')}
+$('openOlder').onclick=()=>{
+ update();screen('home')
+ $('imports').open=true
+ $('imports').querySelector('summary').focus({preventScroll:true})
+ $('imports').scrollIntoView({block:'center'})
+}
 $('resume').onclick=()=>resumeDraft('ranking')
 $('resumeTier').onclick=()=>resumeDraft('tier')
 window.addEventListener('storage',e=>{
@@ -1229,6 +1245,19 @@ function unpack(code){
  if(!all.length||all.length>512||!validGroups(g,all,t))throw Error()
  return {name,labels:t,groups:onlyActive(g,t),roster:all.filter(onRoster),fromCode:true}
 }
+let resultRender=0
+function renderResultBoard(v){
+ const seq=++resultRender
+ if(v.groups.flat().length){
+  if(v.groups.flat().some(id=>!portraits.has(photoStyle+id)))$('resultGrid').textContent='Menunggu foto member…'
+  buildCanvas(v,exportEntries(v,v.groups.map((_,i)=>i))).then(canvas=>{
+   if(shared!==v||seq!==resultRender)return
+   canvas.setAttribute('role','img')
+   canvas.setAttribute('aria-label',v.groups.map((a,i)=>(v.labels?.[i]?.[0]||'#'+(i+1))+' '+a.map(nickname).join(', ')).join('; '))
+   $('resultGrid').replaceChildren(canvas)
+  }).catch(()=>{if(shared===v&&seq===resultRender)paint($('resultGrid'),v)})
+ }else $('resultInfo').textContent='Hasil ini tidak memuat member aktif.'
+}
 function preview(v,code=null){document.querySelectorAll("dialog[open]").forEach(dialog=>dialog.close())
  shared=v;$('resultTitle').textContent=v.name
  $('createOwn').textContent=v.fromCode?'Susun sendiri':'Kembali ke editor'
@@ -1239,15 +1268,7 @@ function preview(v,code=null){document.querySelectorAll("dialog[open]").forEach(
  $('includeActive').checked=false
  $('extraText').textContent='Tambahkan '+missing+' member aktif lainnya ke daftar pilihan'
  $('saveImage').disabled=$('useResult').disabled=!v.groups.flat().length
- if(v.groups.flat().length){
-  if(v.groups.flat().some(id=>!portraits.has(photoStyle+id)))$('resultGrid').textContent='Menunggu foto member…'
-  buildCanvas(v,exportEntries(v,v.groups.map((_,i)=>i))).then(canvas=>{
-   if(shared!==v)return
-   canvas.setAttribute('role','img')
-   canvas.setAttribute('aria-label',v.groups.map((a,i)=>(v.labels?.[i]?.[0]||'#'+(i+1))+' '+a.map(nickname).join(', ')).join('; '))
-   $('resultGrid').replaceChildren(canvas)
-  }).catch(()=>{if(shared===v)paint($('resultGrid'),v)})
- }else $('resultInfo').textContent='Hasil ini tidak memuat member aktif.'
+ renderResultBoard(v)
  // Keep pasted codes in their own history entries, out of the address bar.
  screen('result',code?{resultCode:code}:null)
  lastResultKey=code||location.hash
@@ -2146,13 +2167,13 @@ function downloadMedia(url,extension){
 $('confirmPng').onclick=()=>downloadMedia(readyURL,'png')
 $('exportPic').onclick=()=>openExport(snapshot())
 $('saveImage').onclick=()=>openExport(shared)
-for(const key of ['kabesha','carnival']){
-
- $(key).onclick=()=>{
-  setPhotoStyle(key)
-  try{localStorage.setItem('oshi-photo',key)}catch{}
- }
+function choosePhotoStyle(style){
+ if(style===photoStyle)return
+ setPhotoStyle(style)
+ try{localStorage.setItem('oshi-photo',style)}catch{}
 }
+for(const key of ['kabesha','carnival'])$(key).onclick=()=>choosePhotoStyle(key)
+for(const select of document.querySelectorAll('.photoChoice'))select.onchange=()=>choosePhotoStyle(select.value)
 setPhotoStyle(photoStyle)
 readDrafts()
 update()
