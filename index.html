@@ -1395,7 +1395,9 @@ async function buildCanvas(v,entries,seq,format='auto',parts=null){
  }
  const images=new Map(await Promise.all(chosen.map(async({id})=>[id,await portrait(id)])))
  if(seq!==undefined&&seq!==expSeq)return
- const c=canvas.getContext('2d');c.scale(scale,scale)
+ // Keep static exports on the same raster path for cached and embedded WebPs.
+ // Video boards retain acceleration for repeated draws.
+ const c=canvas.getContext('2d',parts?undefined:{willReadFrequently:true,colorSpace:'srgb'});c.scale(scale,scale)
  function rect(x,y,width,height,r,color){
   c.beginPath();if(c.roundRect)c.roundRect(x,y,width,height,r);else c.rect(x,y,width,height)
   c.fillStyle=color;c.fill()
