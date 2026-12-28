@@ -1408,14 +1408,48 @@ function toHome(){
 let lastResultKey=''
 if('scrollRestoration' in history)history.scrollRestoration='manual'
 window.addEventListener('popstate',restorePage)
-const portraits=new Map()
+const portraits=new Map(),photoQueue=[]
+let photoSlots=5
+async function boardPhotos(chosen,style,seq){
+ const images=new Map()
+ let next=0,failed=false
+ const current=()=>!failed&&(seq===undefined||seq===expSeq)
+ async function worker(){
+  while(current()&&next<chosen.length){
+   const {id}=chosen[next++]
+   if(photoSlots)photoSlots--
+   else await new Promise(resolve=>photoQueue.push(resolve))
+   try{
+    if(!current())return
+    images.set(id,await portrait(id,style))
+    if(seq!==undefined&&current()&&images.size%10===0&&images.size<chosen.length)
+     photoStatus('Menyiapkan foto '+images.size+' dari '+chosen.length+'…')
+   }catch(e){failed=true;throw e}
+   finally{
+    if(photoQueue.length)photoQueue.shift()()
+    else photoSlots++
+   }
+  }
+ }
+ await Promise.all(Array.from({length:Math.min(5,chosen.length)},worker))
+ return images
+}
 async function portrait(id,style=photoStyle){
  const key=(isAlum(id)?'kabesha':style)+id
  if(!portraits.has(key)){
   portraits.set(key,(async()=>{
-   const im=new Image();im.src=photoURL(id,style)
-   try{await im.decode()}catch{throw Error('Missing portrait')}
-   return im
+   const src=photoURL(id,style)
+   for(let attempt=0;attempt<3;attempt++){
+    const im=new Image()
+    const timer=setTimeout(()=>im.removeAttribute('src'),15000)
+    try{
+     im.src=src
+     await im.decode()
+     if(im.naturalWidth)return im
+    }catch{}finally{clearTimeout(timer)}
+    if(attempt<2)await new Promise(done=>setTimeout(done,350*3**attempt+Math.random()*180))
+   }
+   throw Error('Missing portrait')
   })().catch(error=>{portraits.delete(key);throw error}))
  }
  return portraits.get(key)
@@ -1487,7 +1521,7 @@ async function buildCanvas(v,entries,seq,format='auto',parts=null){
   $('proof').replaceChildren(canvas);$('proof').scrollTop=0
   if(chosen.some(({id})=>!portraits.has(style+id)))photoStatus('Menunggu foto member yang dipilih…')
  }
- const images=new Map(await Promise.all(chosen.map(async({id})=>[id,await portrait(id,style)])))
+ const images=await boardPhotos(chosen,style,seq)
  if(seq!==undefined&&seq!==expSeq)return
  // Keep static exports on the same raster path for cached and embedded WebPs.
  // Video boards retain acceleration for repeated draws.
@@ -1566,7 +1600,6 @@ function photoStatus(message='',retry=false){
  $('retryPhotos').hidden=!retry
 }
 $('retryPhotos').onclick=()=>{
- for(const img of document.querySelectorAll('img[data-photo]'))img.src=photoURL(img.dataset.photo)
  refreshImage()
  $('exportNamesTitle').focus({preventScroll:true})
 }
@@ -2136,7 +2169,11 @@ function resetPlayer(){
  if(movieURL)URL.revokeObjectURL(movieURL)
  movieURL=null;$('downloadMovie').hidden=true
 }
+function lockMovieSettings(busy){
+ for(const el of $('exportBox').querySelectorAll('#mediaMode button,#exportOptions button,#exportOptions input,#musicOn,#song,#listenSong'))el.disabled=busy
+}
 function clearMovie(){
+ lockMovieSettings(false)
  const previous=movieJob
  movieJob=null;previous?.abort();scene=null;resetPlayer()
  $('proof').hidden=false
@@ -2175,11 +2212,19 @@ listen.onclick=async()=>{
   if(e.name!=='AbortError'){stopSample();$('movieStatus').textContent='Musik gagal diputar. Coba lagi.'}
  }
 }
+function changeSound(){
+ stopSample()
+ if(!movieURL)return
+ const completedScene=scene
+ clearMovie()
+ $('makeMovie').disabled=false
+ scene=completedScene
+}
 song.onchange=()=>{
  try{localStorage.setItem('oshi-song',song.value)}catch{}
- stopSample();refreshImage()
+ changeSound()
 }
-$('musicOn').onchange=()=>{stopSample();$('songTools').hidden=!$('musicOn').checked;refreshImage()}
+$('musicOn').onchange=()=>{$('songTools').hidden=!$('musicOn').checked;changeSound()}
 $('stopMovie').onclick=()=>movieJob?.abort()
 $('makeMovie').onclick=async()=>{
  if(!scene||movieJob)return
@@ -2191,6 +2236,7 @@ $('makeMovie').onclick=async()=>{
  const status=$('movieStatus'),bar=$('movieBar'),make=$('makeMovie')
  const progress=f=>{if(job===movieJob)bar.value=Math.min(99,Math.floor(f*100))}
  bar.value=0;bar.hidden=$('stopMovie').hidden=false
+ lockMovieSettings(true)
  make.hidden=true
  status.textContent='Menyiapkan video… Biarkan tab ini terbuka.'
  $('moviePanel').scrollIntoView({block:'nearest'})
@@ -2198,6 +2244,7 @@ $('makeMovie').onclick=async()=>{
  function failed(text){
   if(movieJob!==job)return
   const retry=$('moviePanel').contains(document.activeElement)
+  lockMovieSettings(false)
   resetPlayer();$('proof').hidden=false;status.textContent=text
   make.hidden=false;bar.hidden=$('stopMovie').hidden=true;movieJob=null
   if(retry&&$('exportBox').open)make.focus()
@@ -2221,6 +2268,7 @@ $('makeMovie').onclick=async()=>{
   player.onerror=()=>failed('Video gagal diputar. Coba ukuran X atau Story IG.')
   player.onloadeddata=()=>{
    if(job!==movieJob||signal.aborted)return
+   lockMovieSettings(false)
    const focusPlayer=document.activeElement===$('stopMovie')
    bar.hidden=$('stopMovie').hidden=true
    $('proof').hidden=true;player.hidden=false
