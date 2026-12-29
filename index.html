@@ -1590,7 +1590,7 @@ async function buildCanvas(v,entries,seq,format='auto',parts=null){
    card(id,left+j%cols*(cw+gap),top+Math.floor(j/cols)*(cardH+gap),i)
   })
  }
- if(parts){parts.style=chosen.some(p=>isAlum(p.id))?'kabesha':style;parts.scale=scale;parts.top=top;parts.images=images}
+ if(parts){parts.scale=scale;parts.top=top;parts.images=images}
  return canvas
 }
 function describeImage(v,entries){
@@ -1634,7 +1634,7 @@ function rangeIndices(text,n){
 }
 // All cues use the actual export bounds. A tied rank is a single cue.
 // Partition a phase evenly, leaving tied ranks on the same page when possible.
-function revealPages(parts,tier){
+function revealPages(parts,tier,finish){
  const grouped=new Map()
  for(const p of parts){
   if(!grouped.has(p.i))grouped.set(p.i,[])
@@ -1686,20 +1686,26 @@ function revealPages(parts,tier){
    if(batch.length)sets.push(batch)
    return sets
   }
-  const size=parts.length>120?20:parts.length>60?10:parts.length>30?5:3
-  if(low.length)phase(batches(low,13,size),mid.length?15:high.length?21:27,20)
-  if(mid.length)phase(batches(mid,parts.length>30?3:6,6),high.length?21:27,12)
-  if(high.length){
-   const start=at,weights=high.map(i=>[2.5,1.9,1.6][i]*Math.ceil(grouped.get(i).length/20))
-   const total=weights.reduce((a,b)=>a+b,0)
-   let sum=0
-   high.forEach((i,j)=>{sum+=weights[j];phase([grouped.get(i)],j===high.length-1?27:start+(27-start)*sum/total,20)})
-  }
+  const size=parts.length>120?20:10
+  const weights=high.map(i=>[2.6,1.95,1.75][i]*Math.ceil(grouped.get(i).length/6))
+  const total=weights.reduce((a,b)=>a+b,0)
+  // Reserve more time for unusually large tied podium groups.
+  const stop=high.length?finish:27
+  const other=low.length+mid.length
+  const split=other?stop-Math.min(stop-2-Math.min(12,other*.5),total):2
+  if(low.length)phase(batches(low,13,size),mid.length?2+(split-2)*.68:split,20)
+  if(mid.length)phase(batches(mid,3,6),split,12)
+  const start=at
+  let sum=0
+  high.forEach((i,j)=>{
+   sum+=weights[j]
+   phase([grouped.get(i)],j===high.length-1?stop:start+(stop-start)*sum/total,6)
+  })
  }
  return pages
 }
-function pageScene(v,board,parts,format){
- const tier=!!v.labels,pages=revealPages(parts,tier)
+function pageScene(v,board,parts,format,pages){
+ const tier=!!v.labels
  const width=board.width+board.width%2,height=board.height+board.height%2,duration=30
  const W=width,H=height,u=Math.min(W,H*.85),cx=W/2
  const top=format==='story'?172:Math.max(38,(H-W*1.78)/2)
@@ -1783,45 +1789,49 @@ function pageScene(v,board,parts,format){
   for(const [amount,ink] of [[1,'#66455f'],[Math.max(0,Math.min(f,1)),color]]){
    c.strokeStyle=ink;c.beginPath();c.moveTo(W*.23,y);c.lineTo(W*(.23+.54*amount),y);c.stroke()
   }
-  if(p&&!tier&&p.i<3){
-   c.fillStyle=color
-   for(const sign of [-1,1])for(let i=0;i<3;i++){
-    c.save();c.translate(cx+sign*u*(.115+i*.045),top+u*.12)
-    c.rotate(Math.PI*.25);const d=u*.017*(1+.3*Math.sin(6*f-i))
-    c.fillRect(-d/2,-d/2,d,d);c.restore()
-   }
-  }
   c.restore()
  }
- return {width,height,duration,draw,format,pages}
+ return {width,height,duration,draw,format,pages,release(){
+  if(plate.width===W){plate.width=plate.height=1;last=undefined}
+ }}
 }
 
 function revealScene(v,board,parts,format){
- if(parts.style==='kabesha'||parts.length>24)return pageScene(v,board,parts,format)
  const tier=!!v.labels,order=[...new Set(parts.map(p=>p.i))].reverse()
  const duration=movieDuration,opening=2,time=duration-4.3
- const cues=[]
- for(const i of order){
-  const items=parts.filter(p=>p.i===i)
-  // Keep large ties and tiers legible without changing their rank.
-  const pages=Math.ceil(items.length/6)
-  for(let page=0;page<pages;page++){
-   const group=items.slice(Math.floor(page*items.length/pages),Math.floor((page+1)*items.length/pages))
-   const weight=tier?1+group.length*.12:([2.6,1.95,1.75][i]||1)
-   cues.push({i,weight,faces:group.map(p=>p.id),items:group})
-  }
- }
- // Leave room for the medal entrance even with a full roster.
  const podium=cue=>!tier&&cue.i<3
- const budget=time-opening,totalWeight=cues.reduce((n,cue)=>n+cue.weight,0)
- const bonus=cues.reduce((n,cue)=>n+(podium(cue)?cue.weight:0),0)
- const base=bonus&&budget/totalWeight<.86?Math.min(.5,budget*.35/bonus):0
- const unit=(budget-base*bonus)/totalWeight
- let cursor=opening
- for(const cue of cues){
-  cue.start=cursor
-  cue.length=cue.weight*(unit+(podium(cue)?base:0))
-  cursor+=cue.length
+ const paged=parts.length>100,grouped=parts.length>48&&!paged
+ const pages=paged?revealPages(parts,tier,time):[]
+ const deck=paged?pageScene(v,board,parts,format,pages):null
+ const cues=pages.filter(podium)
+ if(deck&&!cues.length)return deck
+ if(!paged){
+  const limit=grouped?Math.ceil(parts.length/18):1
+  for(const i of order){
+   const items=parts.filter(p=>p.i===i)
+   const prev=cues.at(-1)
+   if(grouped&&!tier&&i>=3&&prev&&prev.items.length+items.length<=limit){
+    prev.items.push(...items)
+    continue
+   }
+   // Split only oversized ties and tiers. A podium never shares another rank's cue.
+   const count=Math.ceil(items.length/6)
+   for(let j=0;j<count;j++){
+    const group=items.slice(Math.floor(j*items.length/count),Math.floor((j+1)*items.length/count))
+    const weight=tier?1+group.length*.12:([2.6,1.95,1.75][i]||1)
+    cues.push({i,weight,items:group})
+   }
+  }
+  const budget=time-opening,totalWeight=cues.reduce((n,q)=>n+q.weight,0)
+  const bonus=cues.reduce((n,q)=>n+(podium(q)?q.weight:0),0)
+  const base=bonus&&budget/totalWeight<.86?Math.min(.5,budget*.35/bonus):0
+  const unit=(budget-base*bonus)/totalWeight
+  let cursor=opening
+  for(const cue of cues){
+   cue.start=cursor
+   cue.length=cue.weight*(unit+(podium(cue)?base:0))
+   cursor+=cue.length
+  }
  }
  const width=board.width+(board.width%2),height=board.height+(board.height%2)
  const w=board.width/parts.scale,h=board.height/parts.scale,u=Math.min(w,h*1.22)
@@ -1914,6 +1924,8 @@ function revealScene(v,board,parts,format){
  function draw(c,t){
   c.setTransform(1,0,0,1,0,0)
   c.fillStyle='#21182c';c.fillRect(0,0,width,height)
+  if(deck&&t<cues[0].start)return deck.draw(c,t)
+  deck?.release()
   if(t>=time+1.3){c.drawImage(board,0,0);return}
   c.save();c.scale(parts.scale,parts.scale)
   function label(text,x,y,size,color,max=w*.87){
@@ -1926,7 +1938,8 @@ function revealScene(v,board,parts,format){
   }
   if(t>=opening-.35){
    c.save();c.globalAlpha=ease((t-opening+.35)/.4)
-   c.drawImage(board,0,0,board.width,parts.top*parts.scale,0,0,w,parts.top)
+   if(deck)c.drawImage(board,0,0,w,h)
+   else c.drawImage(board,0,0,board.width,parts.top*parts.scale,0,0,w,parts.top)
    // Keep the tier labels visible while each member travels to their own slot.
    for(const row of parts.rows||[]){
     c.fillStyle='#31273e'
@@ -1935,6 +1948,7 @@ function revealScene(v,board,parts,format){
    }
    c.fillStyle=tier?'#42364f':'#32273e'
    for(const p of parts){
+    if(deck&&p.i>=3)continue
     c.beginPath();c.roundRect(p.x,p.y,p.w,p.h,14);c.fill()
    }
    c.restore()
@@ -1950,7 +1964,7 @@ function revealScene(v,board,parts,format){
      continue
     }
     // The spotlight uses the whole frame independently of the filled rows.
-    const faces=cue.faces,cols=Math.min(3,faces.length),rows=Math.ceil(faces.length/cols)
+    const mixed=items[0].i!==items.at(-1).i,cols=Math.min(3,items.length),rows=Math.ceil(items.length/cols)
     const gap=u*.023,rowGap=u*.11
     const medal=podium(cue),hold=length-rest-travel
     const side=Math.min(w*.65,(w*.9-gap*(cols-1))/cols,(h*.85-u*(medal?.46:.28)-rowGap*(rows-1))/(1.2*rows))
@@ -1960,9 +1974,9 @@ function revealScene(v,board,parts,format){
     c.save();c.globalAlpha=.92*a*(1-move);c.fillStyle='#21182c';c.fillRect(0,0,w,h)
     c.globalAlpha=a*(1-ease(move));c.translate(0,(1-a)*u*.035)
     if(medal)drawMedal(c,i,top,color,age,hold,a*(1-ease(move)))
-    else label(tier?'Tier '+v.labels[i][0]:'#'+(i+1),w/2,top-u*.1,u*.099,tier?'#ffabc6':color)
-    faces.forEach((id,j)=>{
-     const row=Math.floor(j/cols),count=Math.min(cols,faces.length-row*cols)
+    else label(tier?'Tier '+v.labels[i][0]:'#'+(i+1)+(mixed?' – #'+(items.at(-1).i+1):''),w/2,top-u*.1,u*.099,tier?'#ffabc6':color)
+    items.forEach(({id},j)=>{
+     const row=Math.floor(j/cols),count=Math.min(cols,items.length-row*cols)
      const startX=w/2+(j%cols-(count-1)/2)*(side+gap)-side/2
      const startY=top+row*(side*1.2+rowGap)
      const dest=items[j],mix=(from,to)=>from+(to-from)*move
@@ -1975,7 +1989,9 @@ function revealScene(v,board,parts,format){
      }
      c.globalAlpha=a
      c.save();c.beginPath();c.roundRect(x,y,fw,fh,mix(side*.055,14));c.clip()
-     c.drawImage(parts.images.get(id),x,y,fw,fh);c.restore()
+     const img=parts.images.get(id)
+     const sw=Math.min(img.naturalWidth,img.naturalHeight*fw/fh),sh=sw*fh/fw
+     c.drawImage(img,(img.naturalWidth-sw)/2,(img.naturalHeight-sh)/2,sw,sh,x,y,fw,fh);c.restore()
      c.globalAlpha=a*(1-move);c.strokeStyle=color;c.lineWidth=medal?6:4;c.stroke()
      if(medal){
       const sweep=clamp((age/hold-.17)/.75)
@@ -1985,7 +2001,7 @@ function revealScene(v,board,parts,format){
       c.strokeStyle=shine;c.stroke()
      }
      c.globalAlpha=a*(1-ease(move))
-     label(nickname(id),x+fw/2,y+fh+u*.05,Math.min(u*.06,fw*.17),'#fff',fw)
+     label((mixed?'#'+(dest.i+1)+'  ':'')+nickname(id),x+fw/2,y+fh+u*.05,Math.min(u*.06,fw*.17),'#fff',fw)
      // Bring in the badge and name on the moving photo, at the exact board scale on landing.
      if(move>.68){
       c.globalAlpha=ease((move-.68)/.32)
@@ -2023,7 +2039,7 @@ function revealScene(v,board,parts,format){
   }
   c.restore()
  }
- return {width,height,duration,draw,format}
+ return {width,height,duration,draw,format,pages:paged?pages:null,cues,mode:paged?'pages':grouped?'groups':parts.length>30?'fast':'classic'}
 }
 
 // Fetch only for a sound-enabled preview. Download overlaps frame encoding.
@@ -2251,7 +2267,8 @@ function movieDetails(v,canvas,mixed){
 }
 function setupMovie(v,canvas,parts){
  scene=revealScene(v,canvas,parts,imageFormat)
- if(scene.pages)$('movieInfo').textContent+=' · '+scene.pages.length+' halaman'
+ const detail=scene.pages?scene.pages.length+' halaman':scene.mode==='groups'?'Berkelompok':scene.mode==='fast'?'Klasik cepat':'Klasik'
+ $('movieInfo').textContent+=' · '+detail
  const ok=!!(window.VideoEncoder&&window.VideoFrame||window.MediaRecorder&&canvas.captureStream)
  $('makeMovie').disabled=!ok
  if(!ok)$('movieStatus').textContent='Browser ini belum mendukung ekspor video. Buka HTML di Chrome atau Edge.'
