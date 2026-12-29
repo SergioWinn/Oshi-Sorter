@@ -303,7 +303,7 @@ body ::selection{background:var(--accent);color:white}
 #moviePanel strong{display:block}
 #moviePanel p{margin:5px 0 10px;line-height:1.45}
 #moviePanel progress{width:100%;accent-color:var(--accent);height:10px;display:block;margin-bottom:10px}
-#transport{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;gap:6px}
+#transport{contain:layout paint;display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;gap:6px}
 #transport button{padding:8px 10px;min-width:58px}
 #transport input{accent-color:var(--accent);padding:0;cursor:pointer;margin:0}
 #transport output{font-variant-numeric:tabular-nums;font-size:14px}
@@ -366,8 +366,8 @@ img[data-photo]{background:var(--pale);color:transparent}
 <div id=home inert>
 <div class=head><div><small>JKT48　/　OSHI SORTER</small><h1>Susun favoritmu</h1></div><div class="themeTools"><div id=faces></div><button type=button class=themeToggle aria-label="Mode gelap" aria-pressed=false><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class=moon d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z"/><g class=sun><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g></svg></button></div></div>
 <div id=drafts role=group aria-label="Draf tersimpan" hidden>
-<button id=resume hidden><b>Lanjutkan ranking</b><span></span><svg aria-hidden=true viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
 <button id=resumeTier hidden><b>Lanjutkan tier list</b><span></span><svg aria-hidden=true viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+<button id=resume hidden><b>Lanjutkan ranking</b><span></span><svg aria-hidden=true viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
 </div>
 <article><h2>Pilih format</h2><div id=mode>
 <button id=tiers aria-pressed=true><i aria-hidden=true><em></em><em></em><em></em></i><div><b>Tier list</b><span>Kelompokkan per baris</span></div></button>
@@ -420,7 +420,7 @@ img[data-photo]{background:var(--pale);color:transparent}
 <label><input type=checkbox id=musicOn checked>Musik latar</label>
 <div id=songTools><select aria-label="Pilih musik latar" id=song><option value=Bintang>Bintang · Idol pop</option><option value=Pijar>Pijar · Elektro pop</option><option value=Senja>Senja · Sinematik</option></select><button type=button id=listenSong>Dengar</button></div>
 <audio id=audition preload=none hidden></audio>
-<video id=moviePlayer playsinline controls preload=auto hidden aria-label="Pratinjau video" aria-describedby=exportList></video>
+<video id=moviePlayer playsinline preload=auto hidden aria-label="Pratinjau video" aria-describedby=exportList></video>
 <div id=previewControls hidden>
 <div id=transport><button type=button id=togglePlayback>Putar</button>
 <input type=range id=playhead min=0 max=30 step=0.1 value=0 aria-label="Posisi video">
@@ -980,7 +980,7 @@ const draftType=tier=>tier?'tier':'ranking'
 const isTierDraft=v=>!!(v.labels??parse(v.raw).d[5]?.tiers)
 function showDrafts(){
  $('drafts').hidden=!drafts.size
- for(const [type,id] of [['ranking','resume'],['tier','resumeTier']]){
+ for(const [type,id] of [['tier','resumeTier'],['ranking','resume']]){
   const v=drafts.get(type),button=$(id)
   button.hidden=!v
   if(v)button.querySelector('span').textContent=v.name+' · '+v.groups.flat().filter(onRoster).length+' member'
@@ -2196,8 +2196,10 @@ for(const id of ['asImage','asMovie'])$(id).onclick=()=>{
 // Keep playback controls outside the video layer to avoid animated overlays.
 const playhead=$('playhead'),togglePlayback=$('togglePlayback')
 function syncTransport(){
- const time=Math.floor(player.currentTime||0)
- playhead.value=player.currentTime||0
+ if($('transport').hidden)return
+ const time=Math.floor(player.currentTime||0),position=Math.round(player.currentTime*10)/10
+ if(playhead.valueAsNumber!==position)playhead.value=position
+ if(playhead.getAttribute('aria-valuetext')===time+' detik')return
  $('playTime').textContent=Math.floor(time/60)+':'+String(time%60).padStart(2,'0')
  playhead.setAttribute('aria-valuetext',time+' detik')
 }
@@ -2232,8 +2234,11 @@ togglePlayback.onclick=()=>{
  player.play().catch(e=>{if(e.name!=='AbortError')$('movieStatus').textContent='Video belum bisa diputar. Coba kontrol bawaan browser.'})
 }
 player.onclick=()=>{if(!player.controls)togglePlayback.click()}
-let previewTimer
+let previewTimer,firstFrame
 function clearPreviewWait(){
+ if(firstFrame!=null)player.cancelVideoFrameCallback(firstFrame)
+ firstFrame=null
+ player.inert=false
  clearTimeout(previewTimer)
  player.oncanplaythrough=player.onloadeddata=null
 }
@@ -2243,7 +2248,7 @@ function resetPlayer(){
  player.onerror=null
  player.pause()
  if(player.hasAttribute('src')){player.removeAttribute('src');player.load()}
- player.hidden=true;$('previewControls').hidden=true
+ player.controls=false;player.hidden=true;$('previewControls').hidden=true
  if(movieURL)URL.revokeObjectURL(movieURL)
  movieURL=null;$('downloadMovie').hidden=true
 }
@@ -2345,8 +2350,10 @@ $('makeMovie').onclick=async()=>{
   const ext=blob.type.includes('mp4')?'mp4':'webm'
   const url=movieURL=URL.createObjectURL(blob)
   player.onerror=()=>failed('Video gagal diputar. Coba ukuran X atau Story IG.')
+  let buffered=false,presented=false,shown=false
   function ready(){
-   if(job!==movieJob||signal.aborted)return
+   if(shown||job!==movieJob||signal.aborted||!buffered||!presented)return
+   shown=true
    lockMovieSettings(false)
    const focusPlayer=document.activeElement===$('stopMovie')
    bar.hidden=$('stopMovie').hidden=true
@@ -2363,13 +2370,20 @@ $('makeMovie').onclick=async()=>{
    if(focusPlayer)(player.controls?player:togglePlayback).focus()
   }
   signal.addEventListener('abort',()=>failed('Pembuatan video dibatalkan.'),{once:true})
-  // Wait for buffered playback, with a first-frame fallback for native recorders.
-  player.oncanplaythrough=ready
+  // Present the paused first frame before enabling playback. Never autoplay or seek.
+  player.inert=true
+  player.oncanplaythrough=()=>{buffered=true;ready()}
   player.onloadeddata=()=>{
-   if(job!==movieJob||signal.aborted)return
-   if(player.readyState===4)ready()
-   else previewTimer=setTimeout(ready,600)
+   if(job!==movieJob||signal.aborted||shown)return
+   $('proof').hidden=true;player.hidden=false
+   buffered=player.readyState>=4
+   // Some browsers only deliver video callbacks after play.
+   previewTimer=setTimeout(()=>{presented=buffered=true;ready()},600)
+   ready()
   }
+  if(player.requestVideoFrameCallback){
+   firstFrame=player.requestVideoFrameCallback(()=>{presented=true;ready()})
+  }else presented=true
   player.src=url;player.load()
  }catch(err){
   failed(signal.aborted?'Pembuatan video dibatalkan.':err.message==='Audio'?'Musik gagal dimuat. Coba lagi atau nonaktifkan musik latar.':$('musicOn').checked?'Video gagal dibuat. Coba lagi atau nonaktifkan musik latar.':'Video gagal dibuat. Coba lebih sedikit kartu atau gunakan ukuran X.')
