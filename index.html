@@ -1064,13 +1064,39 @@ let lastResultKey=''
 if('scrollRestoration' in history)history.scrollRestoration='manual'
 // Keep the first visit light. A classic script shares the editor state with video export.
 let editorRequest,editorReady=false,actionId=0
+// Abort stalled transfers before retrying. Only a complete response can register handlers.
+async function fetchEditor(){
+ for(let attempt=0;attempt<2;attempt++){
+  const controller=new AbortController()
+  const timer=setTimeout(()=>controller.abort(),6000)
+  try{
+   const res=await fetch('./assets/editor.2920f5d311865ac1.js'+(attempt?'?retry=1':''),{
+    signal:controller.signal,mode:'same-origin',redirect:'error'
+   })
+   if(res.ok&&/javascript/i.test(res.headers.get('content-type')))return await res.blob()
+   if(res.status>=400&&res.status<500)break
+  }catch{
+   if(!navigator.onLine)break
+  }finally{clearTimeout(timer)}
+ }
+}
+async function installEditor(){
+ const blob=await fetchEditor()
+ if(!blob)return false
+ const url=URL.createObjectURL(blob)
+ try{
+  return await new Promise(resolve=>{
+   const script=document.createElement('script')
+   script.src=url
+   script.onload=script.onerror=()=>{script.remove();resolve(editorReady)}
+   document.head.append(script)
+  })
+ }finally{URL.revokeObjectURL(url)}
+}
 function loadEditor(){
- if(!editorRequest)editorRequest=new Promise(resolve=>{
-  const script=document.createElement('script')
-  script.src='./assets/editor.1d46d6777f4a2421.js'
-  script.onload=()=>{editorReady=true;resolve(true)}
-  script.onerror=()=>{script.remove();editorRequest=null;resolve(false)}
-  document.head.append(script)
+ if(!editorRequest)editorRequest=installEditor().catch(()=>false).then(ok=>{
+  if(!ok)editorRequest=null
+  return ok
  })
  return editorRequest
 }
