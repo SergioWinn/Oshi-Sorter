@@ -396,6 +396,7 @@ img[data-photo]{background:var(--pale);color:transparent}
 .tieRow small{display:block;color:var(--muted);letter-spacing:0;font-weight:400;font-size:13px;margin-top:3px}
 .tieRow b{color:var(--accent);font-size:15px}
 #editorStatus{position:fixed;z-index:10;bottom:16px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--paper);border-radius:12px;padding:12px 16px;max-width:90%;width:max-content}
+#editorStatus button{margin-left:4px}
 #editorStatus:empty{display:none}
 </style><noscript>Buka file HTML ini di browser yang mengizinkan JavaScript.</noscript>
 <div id=home inert>
@@ -1063,10 +1064,10 @@ function toHome(){
 let lastResultKey=''
 if('scrollRestoration' in history)history.scrollRestoration='manual'
 // Keep the first visit light. A classic script shares the editor state with video export.
-let editorRequest,editorReady=false,actionId=0
+let editorRequest,editorReady=false,pendingEditor,retryAfter=0,editorBlocked=false
 // Abort stalled transfers before retrying. Only a complete response can register handlers.
 async function fetchEditor(){
- for(let attempt=0;attempt<2;attempt++){
+ for(let attempt=0;attempt<2&&navigator.onLine;attempt++){
   const controller=new AbortController()
   const timer=setTimeout(()=>controller.abort(),6000)
   try{
@@ -1074,7 +1075,15 @@ async function fetchEditor(){
     signal:controller.signal,mode:'same-origin',redirect:'error'
    })
    if(res.ok&&/javascript/i.test(res.headers.get('content-type')))return await res.blob()
-   if(res.status>=400&&res.status<500)break
+   const wait=res.headers.get('Retry-After')
+   if(wait){
+    retryAfter=/^\d+$/.test(wait)?Date.now()+Number(wait)*1000:Date.parse(wait)||0
+    if(retryAfter>Date.now())break
+   }
+   if(res.status>=400&&res.status<500&&![408,425,429].includes(res.status)){
+    editorBlocked=true
+    break
+   }
   }catch{
    if(!navigator.onLine)break
   }finally{clearTimeout(timer)}
@@ -1088,7 +1097,7 @@ async function installEditor(){
   return await new Promise(resolve=>{
    const script=document.createElement('script')
    script.src=url
-   script.onload=script.onerror=()=>{script.remove();resolve(editorReady)}
+   script.onload=script.onerror=()=>{script.remove();editorBlocked=!editorReady;resolve(editorReady)}
    document.head.append(script)
   })
  }finally{URL.revokeObjectURL(url)}
@@ -1100,26 +1109,60 @@ function loadEditor(){
  })
  return editorRequest
 }
-async function enterEditor(action){
- const ticket=++actionId,status=$('editorStatus')
- status.textContent=''
- if(!editorReady){
-  const timer=setTimeout(()=>{if(ticket===actionId)status.textContent='Menyiapkan editor…'},180)
-  const loaded=await loadEditor()
-  clearTimeout(timer)
-  if(ticket!==actionId)return
-  status.textContent=''
-  if(!loaded){
-   status.textContent='Editor gagal dimuat. '
-   const retry=document.createElement('button')
-   retry.textContent='Coba lagi'
-   retry.onclick=()=>enterEditor(action)
-   status.append(retry)
-   retry.focus({preventScroll:true})
-   return
+function cancelEditor(){
+ pendingEditor?.abort()
+ pendingEditor=null
+ $('editorStatus').replaceChildren()
+}
+// The active action owns the only retry timer. A reconnect wakes it immediately.
+function pauseEditor(signal,delay){
+ return new Promise(resolve=>{
+  function wake(){
+   clearTimeout(timer)
+   window.removeEventListener('online',wake)
+   document.removeEventListener('visibilitychange',wake)
+   signal.removeEventListener('abort',wake)
+   resolve()
   }
+  const timer=setTimeout(wake,Math.min(delay,60000))
+  window.addEventListener('online',wake)
+  document.addEventListener('visibilitychange',wake)
+  signal.addEventListener('abort',wake)
+ })
+}
+async function enterEditor(action){
+ cancelEditor()
+ if(editorReady)return action()
+ pendingEditor=new AbortController()
+ const {signal}=pendingEditor,status=$('editorStatus')
+ const text=document.createElement('span'),stop=document.createElement('button')
+ stop.textContent='Batal'
+ stop.onclick=cancelEditor
+ function show(message){
+  if(signal.aborted)return
+  if(!status.contains(text))status.append(text,stop)
+  if(text.textContent!==message)text.textContent=message
  }
- return action()
+ const timer=setTimeout(()=>show('Menyiapkan editor… '),180)
+ let delay=500
+ while(!signal.aborted){
+  const offline=!navigator.onLine,wait=retryAfter-Date.now()
+  if(!offline&&!document.hidden&&wait<=0){
+   const ok=await loadEditor()
+   clearTimeout(timer)
+   if(signal.aborted)return
+   if(ok){cancelEditor();return action()}
+   if(editorBlocked){
+    editorBlocked=false
+    show('Editor tidak tersedia. Muat ulang halaman. ')
+    return
+   }
+  }
+  clearTimeout(timer)
+  show(navigator.onLine?'Editor akan dimuat ulang otomatis. ':'Menunggu koneksi internet… ')
+  await pauseEditor(signal,!navigator.onLine||document.hidden?60000:Math.max(delay,retryAfter-Date.now()))
+  delay=Math.min(30000,delay*2)
+ }
 }
 for(const id of ['go','resume','resumeTier','restore','loadLink']){
  const button=$(id),run=button.onclick
@@ -1127,7 +1170,7 @@ for(const id of ['go','resume','resumeTier','restore','loadLink']){
 }
 // Warm on intent only. Keep idle visits and data-saver sessions free of speculative requests.
 function warmEditor(){
- if(!editorReady&&!navigator.connection?.saveData&&!document.hidden)loadEditor()
+ if(!pendingEditor&&navigator.onLine&&Date.now()>=retryAfter&&!editorReady&&!navigator.connection?.saveData&&!document.hidden)loadEditor()
 }
 window.addEventListener('scroll',warmEditor,{once:true,passive:true})
 for(const event of ['pointerdown','focusin','pointerover']){
@@ -1136,7 +1179,7 @@ for(const event of ['pointerdown','focusin','pointerover']){
  })
 }
 function navigate(){
- if(!location.hash&&!editorReady){actionId++;$('editorStatus').textContent='';return toHome()}
+ if(!location.hash&&!editorReady){cancelEditor();return toHome()}
  enterEditor(restorePage)
 }
 window.addEventListener('popstate',navigate)
