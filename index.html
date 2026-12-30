@@ -362,6 +362,38 @@ img[data-photo]{background:var(--pale);color:transparent}
 .scopeLabel{font-weight:600;color:var(--muted)}
 #rosterNote,#photoTip{line-height:1.45}
 #photoTip{margin:0 0 16px;color:var(--muted)}
+#box{padding:clamp(15px,4vw,22px)}
+#box .dialogHead{gap:10px}
+#box h2{margin:0}
+#rankFace{width:48px;height:56px;object-fit:cover;border-radius:10px}
+#rankIdentity{flex:1;min-width:0}
+#box #info{margin:3px 0 0}
+#box #tie{display:flex;align-items:center;gap:12px;text-align:left;padding:14px;width:100%;background:var(--pale);border-color:var(--accent);color:var(--accent);margin-top:18px}
+#tie svg{flex:none}
+#tie span{flex:1}
+#tie b{font-size:16px}
+#tie .tieNote{display:block;color:var(--ink);font-size:14px;font-weight:400;margin-top:4px;line-height:1.4}
+#box #tie:disabled{opacity:1;border-color:var(--line);cursor:default}
+#tie:disabled svg:last-child{display:none}
+#rankActions form{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;margin:18px 0}
+#rankActions label{grid-column:1/-1;font-weight:650;font-size:14px}
+#rankActions #pos{width:100%;text-align:center}
+#rankActions form button{padding-inline:16px}
+#box #splitRank{width:100%;margin-top:8px}
+#rankExtras{border-top:1px solid var(--line);padding-top:12px;display:grid;gap:6px}
+#box #remove{background:transparent;border-color:transparent;color:var(--danger)}
+#box #remove:hover{border-color:currentColor}
+#box #tieBack{margin-top:14px;color:var(--accent);background:transparent;border:0;padding:0}
+#tiePanel h3{margin:6px 0}
+#tiePanel p{margin:5px 0 12px}
+#tieList{margin-top:8px;max-height:min(36dvh,320px);overflow:auto;overscroll-behavior:contain;padding:5px;scroll-padding:5px}
+#box .tieRow{display:flex;align-items:center;gap:10px;text-align:left;padding:8px;width:100%;border:0;background:transparent;border-radius:10px}
+#box .tieRow:hover,#box .tieRow:focus-visible{background:var(--pale)}
+.tieRow img{width:36px;height:43px;border-radius:7px;object-fit:cover}
+.tieRow span{min-width:0;flex:1}
+.tieRow strong{display:block;font-size:15px}
+.tieRow small{display:block;color:var(--muted);letter-spacing:0;font-weight:400;font-size:13px;margin-top:3px}
+.tieRow b{color:var(--accent);font-size:15px}
 </style><noscript>Buka file HTML ini di browser yang mengizinkan JavaScript.</noscript>
 <div id=home inert>
 <div class=head><div><small>JKT48　/　OSHI SORTER</small><h1>Susun favoritmu</h1></div><div class="themeTools"><div id=faces></div><button type=button class=themeToggle aria-label="Mode gelap" aria-pressed=false><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class=moon d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z"/><g class=sun><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g></svg></button></div></div>
@@ -454,7 +486,7 @@ img[data-photo]{background:var(--pale);color:transparent}
 </aside>
 <div id=ranking>
 <div class="line rowTitle"><h2 id=boardTitle>Ranking kamu</h2><strong id=progress aria-live=polite></strong></div>
-<p class=help id=instructions>Tarik ⠿ untuk menggeser. Ketuk foto untuk pindah nomor, seri, atau keluarkan.<span id=relative> Panah dibandingkan dengan <strong id=source></strong>.</span></p>
+<p class=help id=instructions>Tarik ⠿ untuk menggeser. Pilih foto untuk memindahkan member atau membuat peringkat bersama.<span id=relative> Panah dibandingkan dengan <strong id=source></strong>.</span></p>
 <p id=tierHelp>Seret foto ke baris, atau pilih tier lalu ketuk foto. Ketuk label tier untuk mengganti nama, warna, dan urutan.</p><div class=line id=tierTools><button id=addTier><svg class="uiIcon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg> Tambah tier</button></div><div id=empty><div class=sample>#1</div><h3>Ranking masih kosong</h3><p>Ketuk foto di daftar member untuk menambahkannya. Nomor bisa diubah kapan saja.</p></div>
 <section id=grid></section></div></div><footer><button id=reset>Reset urutan</button><span id=save></span></footer>
 <dialog id=titleBox aria-labelledby=titleAction><div class=dialogHead><h2 id=titleAction>Ubah judul</h2><button type=button class=dialogClose id=closeTitle aria-label="Tutup pengaturan judul" title="Tutup"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
@@ -465,7 +497,23 @@ img[data-photo]{background:var(--pale);color:transparent}
 <div class=fields><label>Judul<input id=label maxlength=100 dir=auto placeholder="Misalnya, Favorit di panggung"></label></div>
 <p id=partial></p>
 <hr><div class=line><button class=main id=exportPic>Gambar / video</button><button id=download>Simpan draf JSON</button></div></dialog>
-<dialog id=box aria-labelledby=who><div class=dialogHead><h2 id=who></h2><button type=button class=dialogClose id=cancel aria-label="Tutup pengaturan ranking" title="Tutup"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><p id=info></p><form class=line><label>Ranking <input type=number inputmode=numeric required min=1 autofocus id=pos></label><button class=main>Pindahkan</button><button type=button id=tie>Seri dengan</button></form><p id=preview></p><div class=line><button id=insertHere>Sisipkan sebelum ini</button><button id=remove>Keluarkan</button></div></dialog>
+<dialog id=box aria-labelledby=who><div class=dialogHead><img alt="" id=rankFace><div id=rankIdentity><h2 id=who></h2><p id=info></p></div><button type=button class=dialogClose id=cancel aria-label="Tutup pengaturan ranking" title="Tutup"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div id=rankActions>
+<button type=button id=tie aria-controls=tiePanel>
+<svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2 20v-1a7 6 0 0 1 14 0v1M16 5a3.5 3.5 0 0 1 0 6.5M18 14q4 1 4 6"/></svg>
+<span><b>Peringkat bersama</b><span class=tieNote id=tieNote></span></span>
+<svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m7 4 6 6-6 6"/></svg>
+</button>
+<button type=button id=splitRank>Pisahkan ke peringkat berikutnya</button>
+<form><label for=pos>Pindah ke peringkat</label><input type=number inputmode=numeric required min=1 step=1 id=pos><button class=main>Pindahkan</button></form>
+<div id=rankExtras><button id=insertHere>Sisipkan member sebelum ini</button><button id=remove>Keluarkan dari ranking</button></div>
+</div>
+<div id=tiePanel hidden>
+<button type=button id=tieBack>← Kembali</button>
+<h3>Peringkat bersama</h3>
+<p id=tieHelp></p>
+<input type=search id=tieSearch placeholder="Cari nama atau nomor" aria-label="Cari nama atau nomor peringkat" autocomplete=off>
+<div id=tieList></div><p id=tieEmpty role=status hidden>Member tidak ditemukan.</p>
+</div></dialog>
 </main>
 <footer id=credits lang=en>
 <p>Developed by <a href="https://x.com/estrellawin19" target="_blank" rel="noopener noreferrer">@estrellawin19</a></p>
@@ -836,12 +884,71 @@ function openRankCard(id){
 selected=id;$('who').textContent=members[selected]?.[4]||nickname(selected)
 $('info').textContent=(members[selected]?.[3]||'')+(baseline&&rank(selected,start)?' · '+$('source').textContent+' #'+rank(selected,start):'')+' · Sekarang #'+rank(selected)
 $('insertHere').hidden=groups.flat().length===roster.length
-pos.max=without(selected).length+1;pos.value=rank(selected);pos.oninput();showPanel('box',selected);pos.select()
+const here=rank(id),peers=groups[here-1].filter(x=>x!==id)
+attachPhoto($('rankFace'),id)
+$('rankActions').hidden=false
+$('tiePanel').hidden=true
+$('tieList').replaceChildren()
+$('tie').disabled=groups.length<2
+$('tieNote').textContent=groups.length>1?'Pilih member untuk berbagi peringkat.':peers.length?'Semua member sudah satu peringkat.':'Tambahkan satu member lagi ke ranking.'
+$('splitRank').hidden=!peers.length
+if(peers.length)$('info').textContent+=' bersama '+peers.slice(0,2).map(nickname).join(', ')+(peers.length>2?' dan '+(peers.length-2)+' lainnya':'')
+pos.max=without(id).length+1
+pos.value=here
+showPanel('box',id)
+box.scrollTop=0
 }
-pos.oninput=()=>{let others=groups[pos.value-1]?.filter(x=>x!==selected)
-$('tie').disabled=!others?.length;$('preview').textContent=others?.length?'Di posisi ini sekarang ada '+others.map(x=>nickname(x)).join(', ')+'.':'Pindahkan untuk membuat peringkat sendiri.'}
-box.querySelector('form').onsubmit=e=>{e.preventDefault();let g=without(selected);g.splice(+pos.value-1,0,[selected]);box.close();commit(g,selected)}
-$('tie').onclick=()=>{let target=groups[pos.value-1].find(x=>x!==selected),g=without(selected);g[rank(target,g)-1].push(selected);box.close();commit(g,selected)}
+function moveRank(number){
+ const g=without(selected)
+ g.splice(number-1,0,[selected])
+ box.close();commit(g,selected)
+}
+box.querySelector('form').onsubmit=e=>{e.preventDefault();moveRank(pos.valueAsNumber)}
+$('splitRank').onclick=()=>moveRank(rank(selected)+1)
+$('tie').onclick=()=>{
+ $('rankActions').hidden=true
+ $('tiePanel').hidden=false
+ $('tieSearch').value=''
+ $('tieHelp').textContent='Pilih teman satu peringkat untuk '+nickname(selected)+'.'
+ showTieOptions()
+ box.scrollTop=0
+ $('tieBack').focus({preventScroll:true})
+}
+$('tieBack').onclick=()=>{
+ $('tiePanel').hidden=true
+ $('rankActions').hidden=false
+ $('tie').focus()
+}
+$('tieSearch').oninput=showTieOptions
+function showTieOptions(){
+ const list=$('tieList'),q=$('tieSearch').value.trim().toLowerCase()
+ const here=rank(selected),alone=groups[here-1].length===1
+ const fragment=document.createDocumentFragment()
+ groups.forEach((row,i)=>{
+  if(i+1===here)return
+  const number=i+1-(alone&&i+1>here?1:0)
+  for(const id of row){
+   if(q&&q!==String(i+1)&&q!=='#'+(i+1)&&!matches(id,q))continue
+   const button=document.createElement('button'),img=new Image()
+   button.className='tieRow';button.type='button';button.dataset.partner=id
+   img.alt='';attachPhoto(img,id)
+   const name=document.createElement('span'),title=document.createElement('strong'),desc=document.createElement('small'),badge=document.createElement('b')
+   title.textContent=nickname(id)
+   desc.textContent=number===i+1?(members[id]?.[4]||members[id]?.[3]||''):'Setelah digabung jadi #'+number
+   badge.textContent='#'+(i+1)
+   name.append(title,desc);button.append(img,name,badge);fragment.append(button)
+  }
+ })
+ list.replaceChildren(fragment);list.scrollTop=0
+ $('tieEmpty').hidden=!!list.childElementCount
+}
+$('tieList').onclick=e=>{
+ const target=e.target.closest('[data-partner]')?.dataset.partner
+ if(!target)return
+ const g=without(selected),row=g[rank(target,g)-1]
+ if(!row)return
+ row.push(selected);box.close();commit(g,selected)
+}
 grid.onpointerdown=e=>{
 if(labels||drag||!e.isPrimary)return
 skip=false;let c=e.target.closest('.card')
