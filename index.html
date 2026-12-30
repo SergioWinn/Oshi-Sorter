@@ -1067,7 +1067,7 @@ let editorRequest,editorReady=false,actionId=0
 function loadEditor(){
  if(!editorRequest)editorRequest=new Promise(resolve=>{
   const script=document.createElement('script')
-  script.src='./assets/editor.d790a81d88628d39.js'
+  script.src='./assets/editor.1d46d6777f4a2421.js'
   script.onload=()=>{editorReady=true;resolve(true)}
   script.onerror=()=>{script.remove();editorRequest=null;resolve(false)}
   document.head.append(script)
@@ -1099,9 +1099,15 @@ for(const id of ['go','resume','resumeTier','restore','loadLink']){
  const button=$(id),run=button.onclick
  button.onclick=()=>enterEditor(run)
 }
-for(const id of ['tiers','numbers','scope','gens','name','imports','go','resume','resumeTier']){
- const el=$(id)
- for(const event of ['pointerdown','focusin'])el.addEventListener(event,loadEditor,{once:true})
+// Warm on intent only. Keep idle visits and data-saver sessions free of speculative requests.
+function warmEditor(){
+ if(!editorReady&&!navigator.connection?.saveData&&!document.hidden)loadEditor()
+}
+window.addEventListener('scroll',warmEditor,{once:true,passive:true})
+for(const event of ['pointerdown','focusin','pointerover']){
+ $('home').addEventListener(event,e=>{
+  if(!editorRequest&&e.target.closest('#go,#drafts,#imports,#name,#tiers,#numbers,#gens,#filters,#scope,#photoThemes'))warmEditor()
+ })
 }
 function navigate(){
  if(!location.hash&&!editorReady){actionId++;$('editorStatus').textContent='';return toHome()}
