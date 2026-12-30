@@ -963,13 +963,16 @@ window.addEventListener('storage',e=>{
 
 $('loadLink').onclick=()=>useLink($('paste').value)
 $('loadFile').onclick=()=>$('file').click()
+function importDraft(v){
+ return enterEditor(()=>{if(proceed(isTierDraft(v))){loadRank(v.raw,v);openEditor()}},'file',v)
+}
 $('file').onchange=async e=>{
  try{
  let f=e.target.files[0];if(!f)return
  if(f.size>200000)throw Error()
  let v=JSON.parse(await f.text())
  if(!readable(v))throw Error()
- await enterEditor(()=>{if(proceed(isTierDraft(v))){loadRank(v.raw,v);openEditor()}})
+ await importDraft(v)
  }catch(err){$('notice').textContent=err.message==='inactive'?'File ini tidak memuat peserta yang dikenali.':'File tidak valid. Gunakan JSON dari tombol Simpan draf JSON.'}
  finally{e.target.value=''}
 }
@@ -1064,44 +1067,81 @@ function toHome(){
 let lastResultKey=''
 if('scrollRestoration' in history)history.scrollRestoration='manual'
 // Keep the first visit light. A classic script shares the editor state with video export.
-let editorRequest,editorReady=false,pendingEditor,retryAfter=0,editorBlocked=false
-// Abort stalled transfers before retrying. Only a complete response can register handlers.
-async function fetchEditor(){
- for(let attempt=0;attempt<2&&navigator.onLine;attempt++){
-  const controller=new AbortController()
-  const timer=setTimeout(()=>controller.abort(),6000)
-  try{
-   const res=await fetch('./assets/editor.2920f5d311865ac1.js'+(attempt?'?retry=1':''),{
-    signal:controller.signal,mode:'same-origin',redirect:'error'
-   })
-   if(res.ok&&/javascript/i.test(res.headers.get('content-type')))return await res.blob()
-   const wait=res.headers.get('Retry-After')
-   if(wait){
-    retryAfter=/^\d+$/.test(wait)?Date.now()+Number(wait)*1000:Date.parse(wait)||0
-    if(retryAfter>Date.now())break
-   }
-   if(res.status>=400&&res.status<500&&![408,425,429].includes(res.status)){
-    editorBlocked=true
-    break
-   }
-  }catch{
-   if(!navigator.onLine)break
-  }finally{clearTimeout(timer)}
+// Bump the interface number when the editor needs different markup or draft semantics.
+const editorBuild='1:235b207d807a56b8e0a57c0e22a5e2585ec7ca91c74e338b08947c828db28070'
+const [api,release]=editorBuild.split(':'),previous='2920f5d311865ac1b2ae086dbe46bb44d806e8fa21e85443e52b9aac88f635f7'
+const recovery=()=>import('./assets/recovery.9f1f095645a56b36.js')
+let editorRequest,editorReady=false,pendingEditor,retryAfter=0,editorBlocked=false,reloaded=false,warmed=false
+const editorURL=hash=>'./assets/editor.'+hash.slice(0,16)+'.js'
+async function verified(res,hash){
+ if(!res?.ok||!/javascript/i.test(res.headers.get('content-type')))return
+ const bytes=await res.arrayBuffer()
+ const sum=await crypto.subtle.digest('SHA-256',bytes)
+ if(Array.from(new Uint8Array(sum),x=>x.toString(16).padStart(2,'0')).join('')===hash)
+  return new Blob([bytes],{type:'text/javascript'})
+}
+async function transfer(hash,fresh=false){
+ const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),6000)
+ try{
+  const url=hash?editorURL(hash):'./'
+  const res=await fetch(url,{cache:fresh?'reload':'default',signal:controller.signal,mode:'same-origin',redirect:'error'})
+  const wait=res.headers.get('Retry-After')
+  if(wait)retryAfter=/^\d+$/.test(wait)?Date.now()+Number(wait)*1000:Date.parse(wait)||0
+  if(!hash)return res.ok&&(await res.text()).match(/const editorBuild='(\d+):([a-f0-9]{64})'/)
+  return await verified(res,hash)
+ }catch{}finally{clearTimeout(timer)}
+}
+async function savedEditor(){
+ try{
+  const cache=await caches.open('oshi-editor-'+api)
+  for(const hash of [release,previous]){
+   const res=await cache.match(editorURL(hash))
+   if(!res)continue
+   const blob=await verified(res,hash)
+   if(blob)return {blob,hash}
+   await cache.delete(editorURL(hash))
+  }
+ }catch{}
+}
+async function findEditor(){
+ let blob=navigator.onLine&&await transfer(release)
+ if(blob)return {blob,hash:release}
+ if(!pendingEditor)return
+ const saved=await savedEditor()
+ if(saved||!navigator.onLine||retryAfter>Date.now())return saved
+ blob=await transfer(release,true)
+ if(blob)return {blob,hash:release}
+ if(!pendingEditor||retryAfter>Date.now())return
+ const latest=await transfer(null,true)
+ if(latest&&latest[2]!==release){
+  if(!pendingEditor)return
+  blob=await transfer(latest[2],true)
+  if(blob){
+   if(latest[1]===api)return {blob,hash:latest[2]}
+   if(!reloaded)editorBlocked='restart'
+  }
+ }
+ if(pendingEditor&&!editorBlocked&&retryAfter<=Date.now()){
+  blob=await transfer(previous,true)
+  if(blob)return {blob,hash:previous}
  }
 }
 async function installEditor(){
- const blob=await fetchEditor()
- if(!blob)return false
- const url=URL.createObjectURL(blob)
+ const source=await findEditor()
+ if(!source)return false
+ const {blob,hash}=source,url=URL.createObjectURL(blob)
  try{
-  return await new Promise(resolve=>{
+  const ok=await new Promise(resolve=>{
    const script=document.createElement('script')
    script.src=url
    script.onload=script.onerror=()=>{script.remove();editorBlocked=!editorReady;resolve(editorReady)}
    document.head.append(script)
   })
+  if(ok&&window.caches)caches.open('oshi-editor-'+api).then(c=>c.put(editorURL(hash),new Response(blob))).catch(()=>{})
+  return ok
  }finally{URL.revokeObjectURL(url)}
 }
+
 function loadEditor(){
  if(!editorRequest)editorRequest=installEditor().catch(()=>false).then(ok=>{
   if(!ok)editorRequest=null
@@ -1130,7 +1170,7 @@ function pauseEditor(signal,delay){
   signal.addEventListener('abort',wake)
  })
 }
-async function enterEditor(action){
+async function enterEditor(action,id,file){
  cancelEditor()
  if(editorReady)return action()
  pendingEditor=new AbortController()
@@ -1144,15 +1184,20 @@ async function enterEditor(action){
   if(text.textContent!==message)text.textContent=message
  }
  const timer=setTimeout(()=>show('Menyiapkan editor… '),180)
- let delay=500
+ let delay=500,first=true
  while(!signal.aborted){
   const offline=!navigator.onLine,wait=retryAfter-Date.now()
-  if(!offline&&!document.hidden&&wait<=0){
+  if((!offline||first)&&!document.hidden&&wait<=0){
+   first=false
    const ok=await loadEditor()
    clearTimeout(timer)
    if(signal.aborted)return
    if(ok){cancelEditor();return action()}
    if(editorBlocked){
+    if(editorBlocked==='restart'){
+     try{if((await recovery()).restart(id,file,signal))return}catch{}
+     if(signal.aborted)return
+    }
     editorBlocked=false
     show('Editor tidak tersedia. Muat ulang halaman. ')
     return
@@ -1166,11 +1211,14 @@ async function enterEditor(action){
 }
 for(const id of ['go','resume','resumeTier','restore','loadLink']){
  const button=$(id),run=button.onclick
- button.onclick=()=>enterEditor(run)
+ button.onclick=()=>enterEditor(run,id)
 }
 // Warm on intent only. Keep idle visits and data-saver sessions free of speculative requests.
 function warmEditor(){
- if(!pendingEditor&&navigator.onLine&&Date.now()>=retryAfter&&!editorReady&&!navigator.connection?.saveData&&!document.hidden)loadEditor()
+ if(!warmed&&!pendingEditor&&navigator.onLine&&!editorReady&&!navigator.connection?.saveData&&!document.hidden){
+  warmed=true
+  loadEditor()
+ }
 }
 window.addEventListener('scroll',warmEditor,{once:true,passive:true})
 for(const event of ['pointerdown','focusin','pointerover']){
@@ -1180,7 +1228,7 @@ for(const event of ['pointerdown','focusin','pointerover']){
 }
 function navigate(){
  if(!location.hash&&!editorReady){cancelEditor();return toHome()}
- enterEditor(restorePage)
+ enterEditor(restorePage,'route')
 }
 window.addEventListener('popstate',navigate)
 function choosePhotoStyle(style){
@@ -1194,6 +1242,8 @@ setPhotoStyle(photoStyle)
 readDrafts()
 update()
 $('home').removeAttribute('inert')
-if(location.hash)navigate()
+try{reloaded=!!sessionStorage.getItem('oshi-recovery-v1')}catch{}
+if(reloaded)recovery().then(m=>{if(!m.resume()&&location.hash)navigate()}).catch(()=>{if(location.hash)navigate()})
+else if(location.hash)navigate()
 </script>
 </html>
