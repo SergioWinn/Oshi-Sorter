@@ -1,0 +1,1072 @@
+// Static editor markup is included in this integrity-checked script, never read from a draft.
+$('credits').insertAdjacentHTML('beforebegin',`
+<dialog id=exportBox aria-labelledby=exportTitle>
+<div class="line expHead"><h2 id=exportTitle>Ekspor gambar</h2><button type=button class=dialogClose id=expClose aria-label="Tutup ekspor" title="Tutup"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+<div id=mediaMode role=group aria-label="Jenis ekspor">
+<button id=asImage aria-pressed=true><svg aria-hidden=true viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8" cy="8" r="1.5"/><path d="m3 18 6-6 4 4 3-3 5 5"/></svg>Gambar</button>
+<button id=asMovie aria-pressed=false><svg aria-hidden=true viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="5" width="14" height="14" rx="3"/><path d="m16 10 6-4v12l-6-4z"/></svg>Video</button>
+</div>
+<div id=exportOptions>
+<div id=imageFormat role=group aria-label="Ukuran ekspor">
+<button data-format="auto" aria-pressed=true>Otomatis<span>Ikuti isi</span></button>
+<button data-format="x" aria-pressed=false>X<span>1200 × 1600</span></button>
+<button data-format="story" aria-pressed=false>Story IG<span>1080 × 1920</span></button>
+</div>
+<div class=line id=presets></div>
+<label id=countLabel>Jumlah kartu<input id=cardCount type=number min=1 step=1 inputmode=numeric required aria-describedby=rangeHelp></label>
+<label id=rangeLabel>Peringkat pilihan<input id=rangeText placeholder="1-5, 8, 11" autocomplete=off></label>
+<p id=rangeHelp></p>
+<div id=rowChecks></div></div>
+<div class="line expHead"><strong id=exportSummary role=status></strong><div class=pngActions><button class=main id=copyImage disabled>Salin gambar</button><button id=confirmPng disabled>Unduh PNG</button></div></div><p id=copyFeedback role=status aria-live=polite></p>
+<div id=moviePanel hidden>
+<strong id=movieTitle></strong><p id=movieInfo></p>
+<fieldset id=musicControls disabled aria-label="Musik video"><label><input type=checkbox id=musicOn checked>Musik latar</label>
+<div id=songTools><select aria-label="Pilih musik latar" id=song><option value=Bintang>Bintang · Idol pop</option><option value=Pijar>Pijar · Elektro pop</option><option value=Senja>Senja · Sinematik</option></select><button type=button id=listenSong>Dengar</button></div>
+</fieldset><audio id=audition preload=none hidden></audio>
+<video id=moviePlayer playsinline preload=auto hidden aria-label="Pratinjau video" aria-describedby=exportList></video>
+<div id=previewControls hidden>
+<div id=transport><button type=button id=togglePlayback>Putar</button>
+<input type=range id=playhead min=0 max=30 step=0.1 value=0 aria-label="Posisi video">
+<output id=playTime aria-hidden=true>0:00</output><button type=button id=expandMovie aria-label="Layar penuh">Penuh</button></div>
+<label class=nativeChoice><input type=checkbox id=nativeControls>Kontrol bawaan browser (volume, kecepatan)</label>
+</div>
+<p id=movieStatus role=status></p><progress id=movieBar max=100 value=0 hidden aria-label="Proses pembuatan video"></progress>
+<div class=line><button class=main id=makeMovie disabled>Buat pratinjau video</button><button id=stopMovie hidden>Batal</button><button class=main id=downloadMovie hidden>Unduh video</button></div>
+</div>
+<details id=exportNames hidden><summary id=exportNamesTitle>Daftar member dalam gambar</summary><ul id=exportList tabindex=0 aria-labelledby=exportNamesTitle></ul></details>
+<div id=previewFrame>
+<div id=proof role=region aria-label="Pratinjau gambar"></div>
+<div id=photoState hidden><p role=status id=photoMessage></p><button type=button id=retryPhotos hidden>Coba lagi</button></div>
+</div></dialog>
+<main id=result hidden><header><div><small>JKT48 / OSHI SORTER</small><h1 id=resultTitle></h1></div><div class="themeTools"><button id=createOwn>Susun sendiri</button><button type=button class=themeToggle aria-label="Mode gelap" aria-pressed=false><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class=moon d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z"/><g class=sun><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g></svg></button></div></header>
+<p id=resultInfo></p><div class=photoBar><label>Tema foto<select class=photoChoice><option value=kabesha>Kabesha</option><option value=carnival>Smile Carnival</option></select></label></div><section id=resultGrid style="margin-top:18px"></section>
+<label id=extraRoster hidden><input type=checkbox id=includeActive><span id=extraText></span></label>
+<footer><button class=main id=saveImage>Gambar / video</button><button id=useResult>Gunakan sebagai acuan</button></footer></main>
+<dialog id=moveBox aria-labelledby=moveWho><div class=dialogHead><h2 id=moveWho></h2><button type=button class=dialogClose id=stay aria-label="Tutup pilihan tier" title="Tutup"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><p>Pilih tier tujuan</p><select autofocus id=moveDest aria-label="Pilih tier"></select><div class=line style="margin-top:12px"><button class=main id=moveTo>Pindahkan</button><button id=unplace>Keluarkan</button></div></dialog><dialog id=tierEdit aria-labelledby=tierTitle><div class=dialogHead><h2 id=tierTitle>Atur tier</h2><button type=button class=dialogClose id=cancelTier aria-label="Tutup pengaturan tier" title="Tutup"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><label>Nama tier<input autofocus id=tierName maxlength=24></label><div class=tierColorTitle><span id=paletteTitle>Warna tier</span><span id=colorName role=status></span></div>
+<div id=tierPalette role=group aria-labelledby=paletteTitle></div>
+<label id=customTierColor><span id=colorSample aria-hidden=true></span>Warna kustom<input id=tierColor type=color></label><div class=line><button id=up>Naik</button><button id=down>Turun</button><button id=deleteTier>Hapus tier</button></div><div class=line><button id=saveTier class=main>Simpan</button></div></dialog><main id=edit hidden><header><div><small id=editorMode></small><div class=titleRow><h1 id=heading dir=auto>Oshi Sorter</h1><button id=rename aria-label="Ubah judul" title="Ubah judul"><svg width="18" height="18" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 16 16 4a2.83 2.83 0 0 1 4 4L8 20l-5 1zM14 6l4 4"/></svg></button></div></div><button type=button class=themeToggle aria-label="Mode gelap" aria-pressed=false><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class=moon d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z"/><g class=sun><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g></svg></button><div class=line><button id=setup><svg class="uiIcon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg> Beranda</button><button id=keep>Arsipkan</button><button id=next>Buat salinan <svg class="uiIcon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button></div></header>
+<div class=photoBar><label>Tema foto<select class=photoChoice><option value=kabesha>Kabesha</option><option value=carnival>Smile Carnival</option></select></label><button type=button id=openOlder>Buka link, file, atau arsip</button></div>
+<p id=message role=status></p><nav><input type=search id=find placeholder="Cari" aria-label="Cari member"><button id=jump aria-label="Ke daftar member">Member</button><button id=undo aria-label="Urungkan perubahan terakhir" title="Urungkan"><svg class="uiIcon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5 3 11l6 6M3 11h12a6 6 0 0 1 6 6v2"/></svg><span>Urungkan</span></button><span id=status></span><button class=main id=openShare>Bagikan <svg class="uiIcon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3m-5 5 5-5 5 5M4 13v6a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-6"/></svg></button><p id=noMatch role=status aria-atomic=true></p></nav>
+<div id=board>
+<aside id=bank>
+<div class="line rowTitle"><h2>Belum masuk</h2><span id=remaining></span></div>
+<label id=insertLine class="line insert">Nomor tujuan <input id=slot type=number min=1 inputmode=numeric aria-describedby=placeNote placeholder="Terakhir"></label>
+<label id=tierChoice hidden>Masukkan ke tier<select id=dest></select></label><p id=placeNote></p>
+<section id=pool aria-label="Member yang belum masuk ranking"></section>
+
+</aside>
+<div id=ranking>
+<div class="line rowTitle"><h2 id=boardTitle>Ranking kamu</h2><strong id=progress aria-live=polite></strong></div>
+<p class=help id=instructions>Tarik ⠿ untuk menggeser. Pilih foto untuk memindahkan member atau membuat peringkat bersama.<span id=relative> Panah dibandingkan dengan <strong id=source></strong>.</span></p>
+<p id=tierHelp>Seret foto ke baris, atau pilih tier lalu ketuk foto. Ketuk label tier untuk mengganti nama, warna, dan urutan.</p><div class=line id=tierTools><button id=addTier><svg class="uiIcon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg> Tambah tier</button></div><div id=empty><div class=sample>#1</div><h3>Ranking masih kosong</h3><p>Ketuk foto di daftar member untuk menambahkannya. Nomor bisa diubah kapan saja.</p></div>
+<section id=grid></section></div></div><footer><button id=reset>Reset urutan</button><span id=save></span></footer>
+<dialog id=titleBox aria-labelledby=titleAction><div class=dialogHead><h2 id=titleAction>Ubah judul</h2><button type=button class=dialogClose id=closeTitle aria-label="Tutup pengaturan judul" title="Tutup"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+<form id=titleForm><label>Judul<input id=newTitle dir=auto maxlength=100 required autofocus></label>
+<p id=copyNote hidden>Susunan asli akan diarsipkan. Salinan menjadi draf aktif dengan urutan yang sama.</p>
+<p id=titleError role=alert></p><button class=main id=applyTitle>Simpan</button></form></dialog>
+<dialog id=shareBox aria-labelledby=shareTitle><div class=line><h2 id=shareTitle>Bagikan ranking</h2><button type=button class=dialogClose id=closeShare aria-label="Tutup menu bagikan" title="Tutup"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+<div class=fields><label>Judul<input id=label maxlength=100 dir=auto placeholder="Misalnya, Favorit di panggung"></label></div>
+<p id=partial></p>
+<hr><div class=line><button class=main id=exportPic>Gambar / video</button><button id=download>Simpan draf JSON</button></div></dialog>
+<dialog id=box aria-labelledby=who><div class=dialogHead><img alt="" id=rankFace><div id=rankIdentity><h2 id=who></h2><p id=info></p></div><button type=button class=dialogClose id=cancel aria-label="Tutup pengaturan ranking" title="Tutup"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div id=rankActions>
+<button type=button id=tie aria-controls=tiePanel>
+<svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2 20v-1a7 6 0 0 1 14 0v1M16 5a3.5 3.5 0 0 1 0 6.5M18 14q4 1 4 6"/></svg>
+<span><b>Peringkat bersama</b><span class=tieNote id=tieNote></span></span>
+<svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m7 4 6 6-6 6"/></svg>
+</button>
+<button type=button id=splitRank>Pisahkan ke peringkat berikutnya</button>
+<form><label for=pos>Pindah ke peringkat</label><input type=number inputmode=numeric required min=1 step=1 id=pos><button class=main>Pindahkan</button></form>
+<div id=rankExtras><button id=insertHere>Sisipkan member sebelum ini</button><button id=remove>Keluarkan dari ranking</button></div>
+</div>
+<div id=tiePanel hidden>
+<button type=button id=tieBack>← Kembali</button>
+<h3>Peringkat bersama</h3>
+<p id=tieHelp></p>
+<input type=search id=tieSearch placeholder="Cari nama atau nomor" aria-label="Cari nama atau nomor peringkat" autocomplete=off>
+<div id=tieList></div><p id=tieEmpty role=status hidden>Member tidak ditemukan.</p>
+</div></dialog>
+</main>
+`)
+const grid=$('grid'),titleInput=$('label')
+for(const btn of document.querySelectorAll('main .themeToggle'))btn.onclick=toggleTheme
+applyTheme()
+setPhotoStyle(photoStyle)
+function headingText(){
+ $('heading').textContent=resultName()
+}
+function loadRank(r,v){
+ let {d,g}=parse(r)
+ const original=available(d,g),nextLabels=v?.labels??d[5]?.tiers??null
+ if(nextLabels!==null&&!validLabels(nextLabels))throw Error()
+ if(!original.some(onRoster))throw Error('inactive')
+ roster=original.filter(onRoster)
+ labels=nextLabels;active=0
+ baseline=d[3]!=='local'&&!labels
+ raw=r;data=d;start=labels?(validGroups(d[5]?.previous,original,labels)?onlyActive(d[5].previous,labels):labels.map(()=>[])):baseline?onlyActive(g,null):[];groups=start
+ setTitle(d[2].slice(0,100))
+ if(v&&validGroups(v.groups,original,labels)){groups=onlyActive(v.groups,labels);setTitle(v.name)}
+ $('slot').value='';$('pool').scrollTop=0
+ $('source').textContent=d[2]||'hasil awal'
+
+ $('find').value='';historyList.length=0
+ let unknown=original.length-roster.length
+ $('message').textContent=unknown?unknown+' ID tidak dikenali atau ambigu dan tidak ditampilkan.':''
+}
+function useLink(link){
+ try{
+ let value=link.trim()
+ if(value.includes('#oshi='))value=value.split('#oshi=')[1]
+ if(value.startsWith('OS1.'))return preview(unpack(value),value)
+ let r=new URL(value).searchParams.get('r').replaceAll(' ','+')
+ const {d}=parse(r)
+ if(proceed(!!d[5]?.tiers)){loadRank(r);openEditor()}
+ }catch(e){$('notice').textContent=e.message==='inactive'?'Hasil ini tidak memuat peserta yang dikenali.':'Link atau kode hasil tidak terbaca. Salin ulang seluruh teks.'}
+}
+$('openShare').onclick=()=>{sync();showPanel('shareBox')}
+function keep(){
+ const a=archived(),name=resultName()
+ const mode=modeName(labels),scoped=JSON.stringify([mode,name])
+ const slot=a&&Object.hasOwn(a,name)&&readable(a[name])&&!!a[name].labels===!!labels?name:scoped
+ if(!a||(Object.hasOwn(a,slot)&&!readable(a[slot]))){
+  $('message').textContent='Arsip tidak bisa dibaca. Simpan draf lewat Bagikan → Simpan draf JSON.';return false
+ }
+ if(a[slot]&&(a[slot].raw!==raw||JSON.stringify(a[slot].groups)!==JSON.stringify(groups)||JSON.stringify(a[slot].labels)!==JSON.stringify(labels))&&!confirm('Perbarui arsip '+mode+' '+name+' dengan urutan sekarang?'))return false
+ a[slot]={name,groups,labels,raw,time:Date.now()}
+ try{localStorage.setItem(archiveKey,JSON.stringify(a));$('message').textContent=name+' sudah tersimpan. Buka lewat Beranda → Buka dari link, file, atau arsip.';return true}
+ catch{$('message').textContent='Arsip tidak dapat disimpan. Gunakan Simpan draf JSON untuk mencadangkan ranking.';return false}
+}
+$('keep').onclick=keep
+let copying=false
+function editTitle(copy){
+ copying=copy
+ const input=$('newTitle')
+ $('titleAction').textContent=copy?'Buat salinan':'Ubah judul'
+ $('applyTitle').textContent=copy?'Buat salinan':'Simpan'
+ $('copyNote').hidden=!copy
+ $('titleError').textContent=''
+ input.value=copy?('Salinan '+resultName()).slice(0,100):resultName()
+ showPanel('titleBox',copy)
+ input.select()
+}
+$('next').onclick=()=>editTitle(true)
+$('rename').onclick=()=>editTitle(false)
+$('titleForm').onsubmit=e=>{
+ e.preventDefault()
+ const name=$('newTitle').value.trim()
+ if(!name||copying&&name===resultName()){
+  $('titleError').textContent=name?'Gunakan judul lain untuk salinan.':'Masukkan judul.'
+  $('newTitle').focus();return
+ }
+ if(copying&&!keep()){$('titleError').textContent='Salinan belum dibuat karena susunan asli belum diarsipkan.';return}
+ $('titleBox').close()
+ if(copying)nextFrom(snapshot(),name)
+ else{setTitle(name);sync()}
+}
+function nextFrom(v,name=v.name){
+ const d=v.labels?[3,v.roster,v.name,'local','',{tiers:v.labels,previous:v.groups}]:[3,v.groups,v.name,'previous','',{waiting:v.roster.filter(id=>!v.groups.flat().includes(id))}]
+ loadRank(encode(d));setTitle(name);openEditor()
+}
+function sync(){
+headingText()
+
+let name=resultName()
+$('shareTitle').textContent=labels?'Bagikan tier list':'Bagikan ranking'
+let count=groups.flat().length
+$('next').disabled=$('keep').disabled=!count
+$('partial').textContent=count===0?'Tambahkan member untuk membagikan hasil.':count<roster.length?'Hanya '+count+' member yang sudah disusun akan dibagikan. Draf JSON menyimpan semua peserta.':''
+$('exportPic').disabled=!count
+const type=draftType(labels)
+currentDraft={groups,name,labels,raw}
+drafts.set(type,currentDraft)
+try{
+ localStorage.setItem(draftKeys[type],JSON.stringify(currentDraft))
+ $('save').textContent='Draf '+modeName(labels)+' tersimpan otomatis di browser ini.'
+}catch{$('save').textContent='Draf hanya tersimpan sementara. Pilih Bagikan → Simpan draf JSON sebelum menutup halaman.'}
+
+}
+function resultName(){return titleInput.value.trim()||modeName(labels)+' saya'}
+function setTitle(name){titleInput.value=name.trim()}
+function fileTitle(name){
+ const safe=name.replace(/[<>:"/\\|?*\x00-\x1f]/g,'_').replace(/[. ]+$/,'')
+ let result='',bytes=0
+ const encoder=new TextEncoder()
+ for(const ch of safe){
+  bytes+=encoder.encode(ch).length
+  if(bytes>120)break
+  result+=ch
+ }
+ return result||'Oshi Sorter'
+}
+let restoring=false
+function screen(id,state=null){
+ const people=id==='edit'?roster:id==='result'?shared?.roster:null
+ if(people){
+  const panel=$(id).querySelector('.photoBar')
+  panel.querySelector('label').hidden=people.every(isAlum)
+  let note=panel.querySelector('.alumniNote')
+  if(!note){
+   note=document.createElement('span');note.className='alumniNote'
+   note.textContent='Alumni memakai foto profil.'
+   panel.append(note)
+  }
+  note.hidden=!people.some(isAlum)
+ }
+ const section=id==='edit'?modeName(labels):id==='result'?'Hasil':'Beranda'
+ const hash=id==='edit'?(labels?'#tierlist':'#ranking'):id==='result'?(location.hash.startsWith('#oshi=')?location.hash:'#hasil'):''
+ if(!restoring&&hash!==location.hash){
+  try{history.pushState(state,'',hash||location.href.split('#')[0])}catch{}
+ }
+ document.title=section+' · Oshi Sorter'
+ if(id==='edit')$('editorMode').textContent='OSHI SORTER　/　'+section.toUpperCase()
+ for(let k of ['home','edit','result'])$(k).hidden=id!==k
+ const heading=$(id).querySelector('h1')
+ heading.tabIndex=-1;heading.focus({preventScroll:true})
+ window.scrollTo(0,0)
+}
+function resumeDraft(type){
+ const v=drafts.get(type)
+ if(!v)return
+ try{
+  if(v!==currentDraft)loadRank(v.raw,v)
+  openEditor()
+ }catch{
+  $('imports').open=true
+  $('notice').textContent='Draf ini tidak dapat dibuka. Periksa daftar peserta atau buka cadangan JSON.'
+ }
+}
+function proceed(tier){
+ const v=drafts.get(draftType(tier))
+ return !v||confirm('Ganti draf '+modeName(tier)+' “'+v.name+'”? Draf '+modeName(!tier)+' tetap tersimpan. Untuk mencadangkan draf ini, pilih Batal lalu buka draf dan pilih Bagikan → Simpan draf JSON.')
+}
+function openEditor(){
+ tierMode=!!labels
+ $('tiers').setAttribute('aria-pressed',tierMode)
+ $('numbers').setAttribute('aria-pressed',!tierMode)
+ render();screen('edit')
+}
+function fresh(order){
+ if(!proceed(tierMode))return
+ let name=$('name').value.trim()
+ loadRank(encode([3,order,'urutan awal','local','',tierMode?{tiers:defaults}:{}]))
+ setTitle(name);openEditor()
+}
+$('openOlder').onclick=()=>{
+ update();screen('home')
+ $('imports').open=true
+ $('imports').querySelector('summary').focus({preventScroll:true})
+ $('imports').scrollIntoView({block:'center'})
+}
+$('download').onclick=()=>{
+ const name=resultName()
+ const a=document.createElement('a')
+ a.download=fileTitle(name)+(labels?'-tier-list':'-ranking')+'.json'
+ a.href=URL.createObjectURL(new Blob([JSON.stringify({name,groups,labels,raw})],{type:'application/json'}))
+ a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+}
+const defaults=[['S','#ff8999'],['A','#ffb482'],['B','#ffda7e'],['C','#91dfbf'],['D','#9abef9']]
+function showPanel(id,target=null){
+ if(!restoring){
+  try{history.pushState({...history.state,panel:id,target},'')}catch{}
+ }
+ $(id).showModal()
+}
+for(const dialog of document.querySelectorAll('dialog')){
+ // Let navigation dismiss the dialog, so a second action cannot race a pending Back.
+ function dismiss(event){
+  event.preventDefault()
+  if(history.state?.panel!==dialog.id){dialog.close();return}
+  if(dialog.dataset.leaving)return
+  dialog.dataset.leaving='true'
+  history.back()
+ }
+ dialog.querySelector('.dialogClose').onclick=dismiss
+ dialog.addEventListener('cancel',dismiss)
+ dialog.addEventListener('close',()=>{
+  delete dialog.dataset.leaving
+  if(!dialog.open&&history.state?.panel===dialog.id)history.back()
+ })
+}
+function restoreEditorPanel(panel,target){
+ if(panel==='titleBox')return editTitle(target===true)
+ if(panel==='shareBox'||panel==='exportBox'){
+  if(!$('shareBox').open)$('shareBox').showModal()
+  if(panel==='exportBox'&&groups.flat().length)openExport(snapshot())
+  else $('exportPic').focus({preventScroll:true})
+  return
+ }
+ if(panel==='tierEdit'&&labels&&Number.isInteger(target)&&labels[target]){
+  choose(target);openTierSettings(target);return
+ }
+ const row=groups.findIndex(g=>g.includes(target))
+ if(row>=0){
+  if(panel==='box'&&!labels){openRankCard(target);return}
+  if(panel==='moveBox'&&labels){openTierMember(target,row);return}
+ }
+ // A member or tier may have been removed since this history entry was created.
+ if(panel)history.replaceState(null,'')
+}
+function restorePage(){
+ const hash=location.hash,{panel,target,resultCode}=history.state||{}
+ const type=hash==='#ranking'?'ranking':hash==='#tierlist'?'tier':null
+ const editingHere=type&&!$('edit').hidden&&draftType(labels)===type
+ const code=hash==='#hasil'?resultCode:null
+ const resultHere=!$('result').hidden&&(code||hash)===lastResultKey
+ const sharing=$('shareBox').open
+ restoring=true
+ try{
+  for(const el of document.querySelectorAll('dialog[open]')){
+   if(el.id==='shareBox'&&editingHere&&(panel==='shareBox'||panel==='exportBox'))continue
+   el.close()
+  }
+  if(type&&drafts.has(type)){
+   if(!editingHere)resumeDraft(type)
+   if($('edit').hidden||draftType(labels)!==type)return toHome()
+   if(panel)restoreEditorPanel(panel,target)
+   else if(editingHere&&sharing)$('openShare').focus({preventScroll:true})
+  }else if(hash.startsWith('#oshi=')||hash==='#hasil'){
+   try{
+    if(!resultHere)preview(unpack(code||hash.slice(6)),code)
+    if(panel==='exportBox'&&shared.groups.flat().length)openExport(shared)
+    else if(resultHere)$('saveImage').focus({preventScroll:true})
+   }catch{
+    toHome();$('imports').open=true
+    $('notice').textContent=hash==='#hasil'?'Hasil tidak tersedia di tab ini. Buka kembali kode atau file aslinya.':'Link rusak atau versinya tidak didukung.'
+   }
+  }else toHome()
+ }finally{restoring=false}
+}
+function toHome(){
+ if(location.hash)try{history.replaceState(null,'',location.href.split('#')[0])}catch{}
+ update();screen('home')
+}
+let lastResultKey=''
+for(const select of document.querySelectorAll('.photoChoice'))select.onchange=()=>choosePhotoStyle(select.value)
+function rank(id,g=groups){return g.findIndex(a=>a.includes(id))+1}
+// Keep existing portrait nodes attached when only their position changes.
+function arrange(parent,nodes){
+ const wanted=new Set(nodes)
+ for(const el of [...parent.children])if(!wanted.has(el))el.remove()
+ nodes.forEach((el,i)=>{
+  const here=parent.children[i]
+  if(here!==el)parent.insertBefore(el,here||null)
+ })
+}
+const medals=['#ffda65','#d7e0ec','#e79c65'],medalInk='#281d24'
+function setRankBadge(badge,i,tied){
+ const text='#'+(i+1)
+ if(badge.textContent!==text){
+  badge.textContent=text
+  badge.style.backgroundColor=medals[i]||''
+  badge.style.color=medals[i]?medalInk:''
+ }
+ if(tied)badge.setAttribute('aria-label','Peringkat '+(i+1)+' seri')
+ else badge.removeAttribute('aria-label')
+}
+function renderRanks(){
+ const cards=new Map([...grid.querySelectorAll('.card')].map(el=>[el.dataset.id,el]))
+ const previous=new Map()
+ if(baseline)start.forEach((a,i)=>a.forEach(id=>previous.set(id,i+1)))
+ const ordered=[]
+ groups.forEach((a,i)=>a.forEach(id=>{
+  let card=cards.get(id)
+  if(!card){
+   const [name,,gen,status]=members[id]
+   card=document.createElement('button')
+   card.className='card';card.dataset.id=id;card.title=name+' · '+status
+   card.innerHTML='<span class=pic><img alt="" draggable=false></span><span class=rank></span><b></b><span class=sub></span><span class=grip aria-hidden=true>⠿</span>'
+   attachPhoto(card.querySelector('img'),id)
+   card.querySelector('.pic').prepend(name[0])
+   card.querySelector('b').textContent=name
+   card.querySelector('.sub').textContent=labelGen(gen)
+  }
+  setRankBadge(card.querySelector('.rank'),i,a.length>1)
+  const delta=(previous.get(id)??(i+1))-i-1
+  let diff=card.querySelector('.diff')
+  if(!delta)diff?.remove()
+  else{
+   if(!diff){diff=document.createElement('span');badge.after(diff)}
+   const value=(delta>0?'↑':'↓')+Math.abs(delta)
+   if(diff.textContent!==value){
+    diff.className=delta<0?'diff down':'diff'
+    diff.textContent=value
+   }
+  }
+  ordered.push(card)
+ }))
+ arrange(grid,ordered)
+}
+function render(){
+for(const hit of grid.querySelectorAll('.hit'))hit.classList.remove('hit')
+grid.classList.toggle('tiers',!!labels)
+$('boardTitle').textContent=labels?'Tier list kamu':'Ranking kamu'
+$('insertLine').hidden=$('placeNote').hidden=!!labels
+$('tierChoice').hidden=$('tierHelp').hidden=$('tierTools').hidden=!labels
+$('addTier').disabled=labels?.length>=16
+$('dest').replaceChildren(...(labels||[]).map(([n],i)=>new Option(n,i)))
+$('dest').value=active
+if(labels)paint(grid,{labels,groups},true)
+else renderRanks()
+$('status').textContent=groups.flat().length+' member · '+groups.length+(labels?' tier':' peringkat')
+$('undo').disabled=!historyList.length
+$('relative').hidden=!baseline
+$('reset').textContent=baseline?'Reset urutan':labels?'Kosongkan tier list':'Kosongkan ranking'
+$('reset').disabled=!baseline&&!groups.flat().length
+$('progress').textContent=groups.flat().length+' dari '+roster.length+' member'
+$('empty').hidden=!!labels||!!groups.length
+$('instructions').hidden=!!labels||!groups.length
+$('slot').value=''
+$('find').value=''
+showPool();sync()
+}
+function commit(g,id){
+if(JSON.stringify(g)==JSON.stringify(groups))return
+historyList.push({groups,labels});groups=g;render();$('find').value=''
+if(id){let el=grid.querySelector('[data-id="'+id+'"]');el.scrollIntoView({block:'nearest'});el.focus({preventScroll:true})}
+}
+$('undo').onclick=()=>{({groups,labels}=historyList.pop());active=0;render()}
+$('reset').onclick=()=>{if(confirm(baseline?'Kembalikan urutan ke '+$('source').textContent+'?':'Kembalikan semua member ke daftar yang belum masuk?'))commit(labels?labels.map(()=>[]):start)}
+titleInput.oninput=sync
+$('find').oninput=()=>{
+ let q=$('find').value.trim().toLowerCase()
+ for(let c of grid.querySelectorAll('[data-id]'))c.classList.toggle('hit',!!q&&matches(c.dataset.id,q))
+ const found=filterPool(q)
+ if(q&&innerHeight>480){if(found)$('bank').scrollIntoView({block:'nearest'});else grid.querySelector('.hit')?.scrollIntoView({block:'center'})}
+}
+function without(id){return groups.map(a=>a.filter(x=>x!=id)).filter(a=>a.length)}
+let box=$('box'),pos=$('pos'),skip=false
+grid.onclick=e=>{
+if(labels)return tierTap(e)
+if(skip&&e.detail)return
+let c=e.target.closest('.card');if(!c)return
+openRankCard(c.dataset.id)
+}
+function openRankCard(id){
+selected=id;$('who').textContent=members[selected]?.[4]||nickname(selected)
+$('info').textContent=(members[selected]?.[3]||'')+(baseline&&rank(selected,start)?' · '+$('source').textContent+' #'+rank(selected,start):'')+' · Sekarang #'+rank(selected)
+$('insertHere').hidden=groups.flat().length===roster.length
+const here=rank(id),peers=groups[here-1].filter(x=>x!==id)
+attachPhoto($('rankFace'),id)
+$('rankActions').hidden=false
+$('tiePanel').hidden=true
+$('tieList').replaceChildren()
+$('tie').disabled=groups.length<2
+$('tieNote').textContent=groups.length>1?'Pilih member untuk berbagi peringkat.':peers.length?'Semua member sudah satu peringkat.':'Tambahkan satu member lagi ke ranking.'
+$('splitRank').hidden=!peers.length
+if(peers.length)$('info').textContent+=' bersama '+peers.slice(0,2).map(nickname).join(', ')+(peers.length>2?' dan '+(peers.length-2)+' lainnya':'')
+pos.max=without(id).length+1
+pos.value=here
+showPanel('box',id)
+box.scrollTop=0
+}
+function moveRank(number){
+ const g=without(selected)
+ g.splice(number-1,0,[selected])
+ box.close();commit(g,selected)
+}
+box.querySelector('form').onsubmit=e=>{e.preventDefault();moveRank(pos.valueAsNumber)}
+$('splitRank').onclick=()=>moveRank(rank(selected)+1)
+$('tie').onclick=()=>{
+ $('rankActions').hidden=true
+ $('tiePanel').hidden=false
+ $('tieSearch').value=''
+ $('tieHelp').textContent='Pilih teman satu peringkat untuk '+nickname(selected)+'.'
+ showTieOptions()
+ box.scrollTop=0
+ $('tieBack').focus({preventScroll:true})
+}
+$('tieBack').onclick=()=>{
+ $('tiePanel').hidden=true
+ $('rankActions').hidden=false
+ $('tie').focus()
+}
+$('tieSearch').oninput=showTieOptions
+function showTieOptions(){
+ const list=$('tieList'),q=$('tieSearch').value.trim().toLowerCase()
+ const here=rank(selected),alone=groups[here-1].length===1
+ const fragment=document.createDocumentFragment()
+ groups.forEach((row,i)=>{
+  if(i+1===here)return
+  const number=i+1-(alone&&i+1>here?1:0)
+  for(const id of row){
+   if(q&&q!==String(i+1)&&q!=='#'+(i+1)&&!matches(id,q))continue
+   const button=document.createElement('button'),img=new Image()
+   button.className='tieRow';button.type='button';button.dataset.partner=id
+   img.alt='';attachPhoto(img,id)
+   const name=document.createElement('span'),title=document.createElement('strong'),desc=document.createElement('small'),badge=document.createElement('b')
+   title.textContent=nickname(id)
+   desc.textContent=number===i+1?(members[id]?.[4]||members[id]?.[3]||''):'Setelah digabung jadi #'+number
+   badge.textContent='#'+(i+1)
+   name.append(title,desc);button.append(img,name,badge);fragment.append(button)
+  }
+ })
+ list.replaceChildren(fragment);list.scrollTop=0
+ $('tieEmpty').hidden=!!list.childElementCount
+}
+$('tieList').onclick=e=>{
+ const target=e.target.closest('[data-partner]')?.dataset.partner
+ if(!target)return
+ const g=without(selected),row=g[rank(target,g)-1]
+ if(!row)return
+ row.push(selected);box.close();commit(g,selected)
+}
+grid.onpointerdown=e=>{
+if(labels||drag||!e.isPrimary)return
+skip=false;let c=e.target.closest('.card')
+if(!c||e.button||!e.isPrimary||e.pointerType!='mouse'&&!e.target.closest('.grip'))return
+drag={c,id:c.dataset.id,x:e.clientX,y:e.clientY,p:e.pointerId};c.setPointerCapture(e.pointerId)
+}
+function aim(x,y){
+let d=drag;d.to?.classList.remove('target');d.to=document.elementFromPoint(x,y)?.closest('.card')
+if(!d.to||d.to===d.c)return
+let t=d.to.dataset.id,r=rank(t),src=rank(d.id)
+d.after=r>src||r===src&&x>d.to.getBoundingClientRect().left+d.to.offsetWidth/2
+d.to.dataset.tip=(d.after?'Sesudah #':'Sebelum #')+r;d.to.classList.add('target')
+}
+function scrollDrag(){
+if(!drag?.ghost)return
+let {x,y}=drag
+if(y<105||y>innerHeight-56){scrollBy(0,y<105?-12:12);aim(x,y)}
+requestAnimationFrame(scrollDrag)
+}
+grid.onpointermove=e=>{
+let d=drag;if(!d||e.pointerId!=d.p)return
+let x=e.clientX,y=e.clientY
+if(!d.ghost){
+if(Math.hypot(x-d.x,y-d.y)<6)return
+skip=true;d.ghost=document.createElement('div');d.ghost.className='ghost';d.ghost.textContent=nickname(d.id);document.body.append(d.ghost);d.c.classList.add('drag');requestAnimationFrame(scrollDrag)
+}
+d.x=x;d.y=y;d.ghost.style.left=x+'px';d.ghost.style.top=y+'px';aim(x,y)
+}
+function cancelDrag(){
+ const d=drag
+ if(!d)return
+ drag=null;skip=false
+ d.ghost?.remove();d.c.classList.remove('drag');d.to?.classList.remove('target')
+ if(d.c.hasPointerCapture(d.p))d.c.releasePointerCapture(d.p)
+}
+window.addEventListener('blur',()=>{cancelDrag();clearDrop();draggingId=null})
+grid.onlostpointercapture=grid.onpointercancel=e=>{if(drag?.p===e.pointerId)cancelDrag()}
+grid.onpointerup=e=>{
+let d=drag;if(!d||d.p!==e.pointerId)return
+drag=null;if(!d.ghost)return
+d.ghost.remove();d.c.classList.remove('drag');d.to?.classList.remove('target')
+if(!d.to||d.to===d.c)return
+let g=without(d.id);g.splice(rank(d.to.dataset.id,g)-1+Number(d.after),0,[d.id]);commit(g,d.id)
+}
+
+function matches(id,q){return (nickname(id)+' '+(members[id]?.[4]||'')).toLowerCase().includes(q)}
+function placeNote(){
+ let n=Number($('slot').value),a=groups[n-1]
+ $('placeNote').textContent=!$('slot').validity.valid?'Pilih nomor 1 sampai '+(groups.length+1)+'.':a?'Sebelum '+a.map(nickname).join(', ')+'. Ketuk foto untuk menyisipkan.':'Ketuk foto untuk mengisi posisi #'+(groups.length+1)+'.'
+}
+$('slot').oninput=placeNote
+// Keep off-screen choices out of the initial mobile download.
+const poolPhotos=window.IntersectionObserver?new IntersectionObserver(entries=>{
+ for(const {target,isIntersecting} of entries){
+  if(!isIntersecting||!target.isConnected)continue
+  poolPhotos.unobserve(target)
+  attachPhoto(target,target.parentElement.dataset.id)
+ }
+},{root:$('pool'),rootMargin:'120px 0px'}):null
+function showPool(){
+ const taken=new Set(groups.flat()),rest=roster.filter(id=>!taken.has(id)).sort((a,b)=>nickname(a).localeCompare(nickname(b),'id'))
+ $('remaining').textContent=rest.length+' member'
+ $('slot').max=groups.length+1
+ $('slot').placeholder='Terakhir'
+ $('bank').hidden=$('jump').hidden=!rest.length
+ $('board').classList.toggle('solo',!rest.length)
+ const pool=$('pool'),needed=new Set(rest)
+ for(const el of [...pool.children])if(!needed.has(el.dataset.id)){
+  poolPhotos?.unobserve(el.querySelector('img'))
+  el.remove()
+ }
+ rest.forEach((id,i)=>{
+  if(pool.children[i]?.dataset.id===id)return
+  const [n,,g]=members[id],button=document.createElement('button')
+  button.dataset.id=id
+  button.setAttribute('aria-label','Tambahkan '+n+' '+labelGen(g))
+  const image=new Image(),name=document.createElement('b'),gen=document.createElement('small')
+  image.alt='';image.draggable=false
+  name.textContent=n;gen.textContent=labelGen(g)
+  button.append(image,name,gen)
+  pool.insertBefore(button,pool.children[i]||null)
+  if(poolPhotos)poolPhotos.observe(image)
+  else attachPhoto(image,id)
+ })
+ filterPool($('find').value.trim().toLowerCase(),false)
+ enableDrag()
+ placeNote()
+}
+function filterPool(q,reset=true){
+ let found=0
+ for(const button of $('pool').children){
+  button.hidden=!!q&&!matches(button.dataset.id,q)
+  if(!button.hidden)found++
+ }
+ const placed=grid.querySelectorAll('.hit').length
+ $('noMatch').textContent=!q?'':found+placed===0?'Nama tidak ditemukan. Coba kata lain.':placed+' di papan · '+found+' belum masuk'
+ if(reset)$('pool').scrollTop=0
+ return found
+}
+$('pool').onclick=e=>{
+ let id=e.target.closest('button')?.dataset.id
+ if(!id||rank(id))return
+ if(labels)return put(id,active)
+ if(!$('slot').reportValidity())return
+ let n=Number($('slot').value)||groups.length+1,g=groups.slice()
+ g.splice(n-1,0,[id])
+ commit(g,id)
+}
+function jumpPool(){
+ $('bank').scrollIntoView({block:'start'})
+}
+$('jump').onclick=jumpPool
+$('insertHere').onclick=()=>{
+ box.close();$('slot').value=rank(selected);$('find').value='';showPool();jumpPool()
+}
+$('remove').onclick=()=>{
+ box.close();commit(without(selected));jumpPool()
+ let c=$('pool').querySelector('[data-id="'+selected+'"]')
+ if(c){c.scrollIntoView({block:'nearest'});c.focus({preventScroll:true})}
+}
+$('setup').onclick=()=>{update();screen('home')}
+
+function ink(c){
+ const [r,g,b]=c.slice(1).match(/../g).map(hex=>{
+  const x=parseInt(hex,16)/255
+  return x<=.04045?x/12.92:((x+.055)/1.055)**2.4
+ })
+ const light=.2126*r+.7152*g+.0722*b
+ return (light+.05)/.05>=1.05/(light+.05)?'#000000':'#ffffff'
+}
+function token(id,edit,i){
+ const el=document.createElement(edit?'button':'div')
+ el.className='token';el.dataset.id=id;el.title=nickname(id)
+ if(members[id]){let im=new Image();attachPhoto(im,id);im.alt='';im.draggable=false;el.append(im)}
+ el.append(nickname(id))
+ if(i!=null){let n=document.createElement('span');n.className='rank';setRankBadge(n,i,false);el.append(n)}
+ return el
+}
+function paint(parent,v,edit=false){
+ parent.classList.toggle('tiers',!!v.labels)
+ const tokens=new Map([...parent.querySelectorAll('.token')].map(el=>[el.dataset.id,el]))
+ const rows=[]
+ v.groups.forEach((a,i)=>{
+  if(!v.labels){for(let id of a)rows.push(token(id,false,i));return}
+  const [n,color]=v.labels[i]
+  let row=parent.children[i]
+  if(!row?.classList.contains('tierRow')){
+   row=document.createElement('div')
+   row.append(document.createElement(edit?'button':'div'),document.createElement('div'))
+   row.dataset.row=i
+   row.firstChild.className='tierTag'
+   row.lastChild.className='slots'
+  }
+  const [tag,slots]=row.children
+  row.className='tierRow'+(edit&&i===active?' active':'')
+  if(tag.textContent!==n){tag.textContent=n;if(edit)tag.title='Atur tier '+n}
+  if(tag.dataset.color!==color){
+   tag.dataset.color=color;tag.style.backgroundColor=color;tag.style.color=ink(color)
+  }
+  arrange(slots,a.map(id=>tokens.get(id)||token(id,edit)))
+  rows.push(row)
+ })
+ arrange(parent,rows)
+}
+function choose(i){
+ active=i;$('dest').value=i
+ for(let row of grid.children)row.classList.toggle('active',Number(row.dataset.row)===i)
+}
+$('dest').onchange=()=>choose(+$('dest').value)
+function put(id,to,before){
+ if(id===before)return
+ let g=groups.map(a=>a.filter(x=>x!==id))
+ if(to>=0){let k=g[to].indexOf(before);g[to].splice(k<0?g[to].length:k,0,id);active=to}
+ commit(g,to>=0?id:undefined)
+}
+function changeRows(t,g,i){
+ historyList.push({labels,groups});labels=t;groups=g;active=Math.min(i,t.length-1);render()
+ grid.querySelectorAll('.tierTag')[active]?.focus()
+}
+$('addTier').onclick=()=>changeRows([...labels,['Tier '+(labels.length+1),'#c8aaff']],[...groups,[]],labels.length)
+let editing=0
+function tierTap(e){
+ let row=e.target.closest('.tierRow');if(!row)return
+ let i=+row.dataset.row,id=e.target.closest('.token')?.dataset.id
+ if(id)return openTierMember(id,i)
+ choose(i)
+ if(e.target.closest('.tierTag'))openTierSettings(i)
+}
+function openTierMember(id,i){
+ selected=id;$('moveWho').textContent=nickname(id)
+ $('moveDest').replaceChildren(...labels.map(([name],j)=>new Option(name,j)))
+ $('moveDest').value=i;showPanel('moveBox',id)
+}
+function openTierSettings(i){
+ editing=i;$('tierName').value=labels[i][0];$('tierColor').value=labels[i][1]
+ $('up').disabled=i===0;$('down').disabled=i===labels.length-1;$('deleteTier').disabled=labels.length===1
+ syncTierColor();showPanel('tierEdit',i)
+}
+$('moveTo').onclick=()=>{$('moveBox').close();put(selected,+$('moveDest').value)}
+$('unplace').onclick=()=>{$('moveBox').close();put(selected,-1)}
+const tierPresets=[['Merah','#ff8999'],['Jingga','#ffb482'],['Kuning','#ffda7e'],['Hijau','#91dfbf'],['Biru','#9abef9'],['Nila','#6666cd'],['Ungu','#c8aaff'],['Putih','#ffffff']]
+function syncTierColor(){
+ const color=$('tierColor').value
+ let name='Kustom'
+ for(const button of $('tierPalette').children){
+  const selected=button.value===color
+  button.setAttribute('aria-pressed',selected)
+  if(selected)name=button.title
+ }
+ $('colorName').textContent=name
+ $('colorSample').style.backgroundColor=color
+}
+for(const [name,color] of tierPresets){
+ const button=document.createElement('button')
+ button.type='button';button.title=name;button.value=color
+ button.setAttribute('aria-label',name)
+ button.style.backgroundColor=color;button.style.color=ink(color)
+ button.onclick=()=>{$('tierColor').value=color;syncTierColor()}
+ $('tierPalette').append(button)
+}
+$('tierColor').oninput=$('tierColor').onchange=syncTierColor
+for(let action of ['up','down','deleteTier','saveTier'])$(action).onclick=()=>{
+ let t=labels.slice(),g=groups.slice(),i=editing,j=i+(action==='up'?-1:action==='down'?1:0)
+ t[i]=[$('tierName').value.trim()||labels[i][0],$('tierColor').value]
+ if(action==='deleteTier'){if(g[i].length&&!confirm('Kembalikan member di tier ini ke daftar?'))return;t.splice(i,1);g.splice(i,1)}
+ else if(j!==i){[t[i],t[j]]=[t[j],t[i]];[g[i],g[j]]=[g[j],g[i]]}
+ $('tierEdit').close();changeRows(t,g,j)
+}
+let draggingId=null
+function enableDrag(){
+ for(let el of document.querySelectorAll('#grid .token,#pool button'))if(el.draggable!==!!labels)el.draggable=!!labels
+}
+$('board').addEventListener('dragstart',e=>{
+ if(!labels)return
+ let item=e.target.closest('[data-id]');if(!item)return
+ draggingId=item.dataset.id;e.dataTransfer.setData('text/plain',draggingId);e.dataTransfer.effectAllowed='move'
+})
+function clearDrop(){document.querySelector('.dropOver')?.classList.remove('dropOver')}
+$('board').ondragover=e=>{
+ if(!labels||!draggingId)return
+ clearDrop();let dest=e.target.closest('.tierRow,#bank')
+ if(dest){e.preventDefault();dest.classList.add('dropOver')}
+}
+$('board').ondragend=()=>{clearDrop();draggingId=null}
+$('board').ondrop=e=>{
+ if(!labels||!draggingId)return
+ e.preventDefault();clearDrop()
+ let id=draggingId;draggingId=null
+ let row=e.target.closest('.tierRow')
+ if(row)put(id,Number(row.dataset.row),e.target.closest('.token')?.dataset.id)
+ else if(e.target.closest('#bank'))put(id,-1)
+}
+// OS1 uses permanent indices. Append new IDs without reordering this list.
+const dictionary=["1","2","3","4","5","6","7","9","10","11","12","13","14","15","17","18","19","20","21","22","23","25","26","27","28","30","31","32","33","34","35","36","38","39","40","42","43","44","45","46","47","48","49","50","51","52","53","54","55","56","57","58","59","60","62","63","64","65","67","68","69","70","71","72","73","74","75","76","78","81","82","83","84","85","86","87","88","89","90","91","92","93","94","95","96","97","98","99","100","101","102","103","104","105","106","107","108","109","110","111","112","114","115","116","117","118","119","120","121","122","123","124","125","127","128","129","130","131","133","142","143","144","145","146","147","148","149","151","152","153","154","155","157","158","159","160","161","162","163","166","167","168","169","170","171","172","174","175","176","177","178","179","180","181","182","183","184","185","186","187","189","190","192","193","194","195","196","197","198","199","200","201","202","203","204","205","206","207","208","209","210","212","213","214","215","216","217","218","220","221","222","223","224","225","226","227","228","229","230","231","232","233","234","236","237","238","239","240","241","242","243","244","245","246","247","248","249","250","251","252","312","65ce68e81dd7aa2c8c0ca660","65ce68e51dd7aa2c8c0ca57e","65ce68e91dd7aa2c8c0ca67a","65ce68ea1dd7aa2c8c0ca6d4","65ce68e51dd7aa2c8c0ca59a","65ce68e81dd7aa2c8c0ca65a","65ce68ea1dd7aa2c8c0ca6dc","65ce68e81dd7aa2c8c0ca64a","65ce68ec1dd7aa2c8c0ca73c","65ce68e81dd7aa2c8c0ca65c","65ce68e81dd7aa2c8c0ca664","65ce68ea1dd7aa2c8c0ca6e8","65ce68e51dd7aa2c8c0ca58e","65ce68e81dd7aa2c8c0ca66e","65ce68e61dd7aa2c8c0ca5d6","65ce68e71dd7aa2c8c0ca626","65ce68e91dd7aa2c8c0ca67c","65ce68e91dd7aa2c8c0ca686","65ce68e51dd7aa2c8c0ca5b0","65ce68ea1dd7aa2c8c0ca6d8","65ce68ea1dd7aa2c8c0ca6c2","6a0a2d3c6627cfdb3dfbdafb","65ce68eb1dd7aa2c8c0ca6fa","65ce68eb1dd7aa2c8c0ca6f8","65ce68e71dd7aa2c8c0ca60a","65ce68e81dd7aa2c8c0ca634","65ce68e81dd7aa2c8c0ca63c","65ce68eb1dd7aa2c8c0ca6fe","65ce68e71dd7aa2c8c0ca5f0","65ce68e91dd7aa2c8c0ca68a","65ce68e71dd7aa2c8c0ca624","65ce68e91dd7aa2c8c0ca694","65ce68ea1dd7aa2c8c0ca6b8","65ce68ea1dd7aa2c8c0ca6b2","65ce68e91dd7aa2c8c0ca6a4"]
+function snapshot(){return {name:resultName(),groups,labels,roster}}
+function unpack(code){
+ if(!code.startsWith('OS1.')||code.length>24000)throw Error()
+ let [name,t,g]=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(code.slice(4).replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))))
+ if(typeof name!=='string'||name.length>100||!Array.isArray(g)||g.length>512||(t!==null&&!validLabels(t)))throw Error()
+ g=g.map(a=>a.map(i=>Number.isInteger(i)?dictionary[i]:canonical(i)))
+ const all=g.flat()
+ if(!all.length||all.length>512||!validGroups(g,all,t))throw Error()
+ return {name,labels:t,groups:onlyActive(g,t),roster:all.filter(onRoster),fromCode:true}
+}
+let resultRender=0
+function renderResultBoard(v){
+ const seq=++resultRender
+ if(v.groups.flat().length){
+  if(v.groups.flat().some(id=>!portraits.has(photoStyle+id)))$('resultGrid').textContent='Menunggu foto member…'
+  buildCanvas(v,exportEntries(v,v.groups.map((_,i)=>i))).then(canvas=>{
+   if(shared!==v||seq!==resultRender)return
+   canvas.setAttribute('role','img')
+   canvas.setAttribute('aria-label',v.groups.map((a,i)=>(v.labels?.[i]?.[0]||'#'+(i+1))+' '+a.map(nickname).join(', ')).join('; '))
+   $('resultGrid').replaceChildren(canvas)
+  }).catch(()=>{if(shared===v&&seq===resultRender)paint($('resultGrid'),v)})
+ }else $('resultInfo').textContent='Hasil ini tidak memuat peserta yang dikenali.'
+}
+function preview(v,code=null){document.querySelectorAll("dialog[open]").forEach(dialog=>dialog.close())
+ shared=v;$('resultTitle').textContent=v.name
+ $('createOwn').textContent=v.fromCode?'Susun sendiri':'Kembali ke editor'
+ $('resultInfo').textContent=v.groups.flat().length+' member · '+v.groups.length+(v.labels?' tier':' peringkat')
+ $('resultGrid').replaceChildren()
+ const missing=activeIds.filter(id=>!v.roster.includes(id)).length
+ $('extraRoster').hidden=!v.fromCode||missing<=0||!v.roster.length
+ $('includeActive').checked=false
+ $('extraText').textContent='Tambahkan '+missing+' member aktif lainnya ke daftar pilihan'
+ $('saveImage').disabled=$('useResult').disabled=!v.groups.flat().length
+ renderResultBoard(v)
+ // Keep pasted codes in their own history entries, out of the address bar.
+ screen('result',code?{resultCode:code}:null)
+ lastResultKey=code||location.hash
+}
+
+$('createOwn').onclick=()=>{
+ if(!shared.fromCode)return openEditor()
+ update();screen('home')
+}
+$('useResult').onclick=()=>{
+ if(!proceed(!!shared.labels))return
+ const expand=!$('extraRoster').hidden&&$('includeActive').checked
+ nextFrom(expand?{...shared,roster:[...new Set([...shared.roster,...activeIds])]}:shared)
+}
+// Preserve the parent page when opening a dialog, including an imported result.
+
+const portraits=new Map()
+let boardRequest,boardAttempt=0
+function requestBoard(){
+ if(!boardRequest){
+  const suffix=boardAttempt?'?retry='+boardAttempt:''
+  boardRequest=import(new URL('./assets/board.a15e06669f884be2.js'+suffix,document.baseURI)).catch(()=>{
+   boardRequest=null
+   boardAttempt++
+   return null
+  })
+ }
+ return boardRequest
+}
+$('shareBox').addEventListener('toggle',()=>{if($('shareBox').open)requestBoard()})
+async function buildCanvas(v,entries,seq,format,parts){
+ const board=await requestBoard()
+ if(seq!==undefined&&seq!==expSeq)return
+ if(!board)throw Error('Board module')
+ return board.buildCanvas(v,entries,seq,format,parts)
+}
+function exportEntries(v,indices,limit){
+ let remaining=limit??Infinity
+ return indices.map(i=>{
+  const people=v.groups[i].slice(0,remaining)
+  remaining-=people.length
+  return {i,people}
+ })
+}
+function titleLines(c,text,width,size){
+ const title=text.trim()||'Oshi Sorter'
+ c.save();c.font='700 '+size+'px "Segoe UI",system-ui,sans-serif'
+ const fits=c.measureText(title).width<=width
+ c.restore()
+ if(fits)return [title]
+ const chars=Array.from(title),mid=Math.ceil(chars.length/2)
+ for(let n=0;n<=Math.floor(mid*.4);n++){
+  for(const j of [mid-n,mid+n])if(chars[j]===' ')return [chars.slice(0,j).join('').trim(),chars.slice(j+1).join('').trim()]
+ }
+ return [chars.slice(0,mid).join(''),chars.slice(mid).join('')]
+}
+let expData,expSeq=0,readyURL,selectedRows,readyBlob
+function photoStatus(message='',retry=false){
+ $('photoState').hidden=!message
+ $('photoMessage').textContent=message
+ $('retryPhotos').hidden=!retry
+}
+$('retryPhotos').onclick=()=>{
+ refreshImage()
+ $('exportNamesTitle').focus({preventScroll:true})
+}
+function clearPng(){
+ photoStatus()
+ videoModule?.clearMovie()
+ if(!videoModule){
+  $('movieTitle').textContent=$('movieInfo').textContent=$('movieStatus').textContent=''
+ }
+ if(readyURL)URL.revokeObjectURL(readyURL)
+ readyURL=readyBlob=null;$('copyImage').disabled=$('confirmPng').disabled=true;$('copyFeedback').textContent=''
+}
+function rangeIndices(text,n){
+ const set=new Set()
+ for(const item of text.split(',')){
+  const m=item.trim().match(/^(\d{1,3})(?:\s*[-–—]\s*(\d{1,3}))?$/)
+  if(!m)throw Error()
+  const a=+m[1],b=+(m[2]||a)
+  if(a<1||b<a||b>n)throw Error()
+  for(let i=a;i<=b;i++)set.add(i-1)
+ }
+ return [...set].sort((a,b)=>a-b)
+}
+// The ranking editor and PNG exporter work without the optional video module.
+let videoModule,videoRequest,videoAttempts=0
+function requestVideo(){
+ if(videoRequest)return videoRequest
+ const suffix=videoAttempts?'?retry='+videoAttempts:''
+ videoRequest=import(new URL('./assets/video-feedback.ac8931596e0bf8df.js'+suffix,document.baseURI)).then(module=>{
+  videoModule=module
+  $('musicControls').disabled=false
+  return module
+ }).catch(()=>{
+  videoRequest=null
+  videoAttempts++
+  throw Error('Video module')
+ })
+ return videoRequest
+}
+let movieMode=false
+function setMedia(video){
+ movieMode=video
+ $('exportTitle').textContent=video?'Ekspor video':'Ekspor gambar'
+ $('asImage').setAttribute('aria-pressed',!video)
+ $('asMovie').setAttribute('aria-pressed',video)
+ $('exportBox').classList.toggle('movie',video)
+ document.querySelector('.pngActions').hidden=video
+ $('moviePanel').hidden=!video
+ $('imageFormat').setAttribute('aria-label',video?'Ukuran video':'Ukuran gambar')
+ $('exportNamesTitle').textContent=video?'Daftar member dalam video':'Daftar member dalam gambar'
+ $('proof').setAttribute('aria-label',video?'Susunan akhir video':'Pratinjau gambar')
+}
+for(const id of ['asImage','asMovie'])$(id).onclick=()=>{
+ if(movieMode===(id==='asMovie'))return
+ setMedia(!movieMode);refreshImage()
+}
+const movieDuration=30
+function movieDetails(v,canvas,mixed){
+ const {width,height}=canvas
+ $('movieTitle').textContent=v.labels?'Tier Reveal':'Ranking Reveal'
+ $('movieInfo').textContent=movieDuration+' detik · '+(width+width%2)+' × '+(height+height%2)+' px · '+(mixed?'All Member':photoStyle==='kabesha'?'Kabesha':'Smile Carnival')
+}
+let exportTimer,imageFormat='auto'
+$('imageFormat').onclick=e=>{
+ const button=e.target.closest('button[data-format]')
+ if(!button||button.dataset.format===imageFormat)return
+ imageFormat=button.dataset.format
+ for(const item of $('imageFormat').children)item.setAttribute('aria-pressed',item===button)
+ $('proof').classList.toggle('fixed',imageFormat!=='auto')
+ refreshImage()
+}
+function refreshImage(event){
+ clearTimeout(exportTimer)
+ const pending=$('proof').getAttribute('aria-busy')==='true'
+ const seq=++expSeq,v=expData
+ clearPng()
+ $('exportNames').hidden=true
+ $('exportList').replaceChildren()
+ $('proof').replaceChildren()
+ $('proof').setAttribute('aria-busy','false')
+ $('rangeText').removeAttribute('aria-invalid')
+ const countMode=!v.labels&&!$('countLabel').hidden
+ const limit=countMode?$('cardCount').valueAsNumber:undefined
+ if(!v.labels)for(const b of $('presets').children)
+  b.setAttribute('aria-pressed',countMode?Number(b.dataset.count)===limit:!b.dataset.count)
+ if(countMode){
+  $('rangeHelp').textContent=''
+  $('cardCount').setAttribute('aria-invalid',String(!$('cardCount').validity.valid))
+  if(!$('cardCount').validity.valid){
+   $('exportSummary').textContent='Masukkan jumlah kartu dari 1 sampai '+$('cardCount').max+'.';return
+  }
+  selectedRows=[]
+  let remaining=limit
+  for(let i=0;remaining>0&&i<v.groups.length;i++){
+   selectedRows.push(i);remaining-=v.groups[i].length
+  }
+  $('rangeHelp').textContent=remaining<0?'Batas kartu memotong peringkat seri #'+selectedRows.length+'. Kartu mengikuti urutan di papan.':'Satu kartu per member, sesuai urutan di papan.'
+ }else try{
+  selectedRows=v.labels?[...$('rowChecks').querySelectorAll('input:checked')].map(el=>+el.value):rangeIndices($('rangeText').value,v.groups.length)
+ }catch{$('rangeText').setAttribute('aria-invalid','true');$('exportSummary').textContent=v.groups.length===1?'Masukkan peringkat 1.':'Isi nomor 1 sampai '+v.groups.length+', misalnya 1 atau 1–'+Math.min(3,v.groups.length)+'.';return}
+ let n=limit??selectedRows.reduce((s,i)=>s+v.groups[i].length,0)
+ if(!n){$('exportSummary').textContent='Pilih setidaknya satu tier berisi member.';return}
+ $('exportSummary').textContent=v.labels?selectedRows.length+' tier · '+n+' member':n+' kartu · '+selectedRows.length+' peringkat'
+ $('proof').setAttribute('aria-busy','true')
+ const run=()=>prepareImage(v,selectedRows,limit,seq)
+ if(pending||event?.type==='input')exportTimer=setTimeout(run,110)
+ else run()
+}
+async function prepareImage(v,rows,limit,seq){
+ if(seq!==expSeq)return
+ try{
+  const entries=exportEntries(v,rows,limit)
+  const parts=movieMode?[]:null
+  const [canvas]=await Promise.all([
+   buildCanvas(v,entries,seq,imageFormat,parts),
+   parts?requestVideo():null
+  ])
+  if(seq!==expSeq)return
+  photoStatus()
+  if(parts){videoModule.setupMovie(v,canvas,parts);return}
+  const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'))
+  if(seq!==expSeq)return
+  if(!blob)throw Error()
+  readyBlob=blob;readyURL=URL.createObjectURL(blob);$('copyImage').disabled=$('confirmPng').disabled=false
+ }catch(error){
+  if(seq===expSeq){
+   if(error.message==='Video module'){
+    expSeq++
+    $('proof').setAttribute('aria-busy','false')
+    photoStatus('Fitur video gagal dimuat. Periksa koneksi lalu coba lagi.',true)
+   }
+   else if(error.message==='Board module')photoStatus('Pratinjau gagal dimuat. Periksa koneksi lalu coba lagi.',true)
+   else if(error.message==='Missing portrait')photoStatus('Unduhan foto terhenti. Periksa koneksi lalu coba lagi.',true)
+   else{
+    photoStatus();$('proof').replaceChildren()
+    $('exportSummary').textContent='Gambar gagal dimuat. Coba pilih lebih sedikit member.'
+   }
+  }
+ }
+ finally{if(seq===expSeq)$('proof').setAttribute('aria-busy','false')}
+}
+function openExport(v){
+ expData=v
+ setMedia(false)
+ $('exportNames').open=false
+ const n=v.groups.length
+ $('rowChecks').replaceChildren();$('presets').replaceChildren()
+ $('rangeLabel').hidden=true
+ $('countLabel').hidden=$('rangeHelp').hidden=!!v.labels
+ $('rowChecks').hidden=!v.labels
+ function preset(title,fn){
+  const b=document.createElement('button');b.textContent=title
+  b.onclick=()=>{fn();refreshImage()};$('presets').append(b)
+  return b
+ }
+ if(v.labels){
+  for(const [i,[name,col]] of v.labels.entries()){
+   let el=document.createElement('label'),ck=document.createElement('input')
+   ck.type='checkbox';ck.checked=true;ck.value=i;ck.onchange=refreshImage
+   el.style.borderLeft='6px solid '+col;el.append(ck,name+' ('+v.groups[i].length+')');$('rowChecks').append(el)
+  }
+  for(let [title,kind] of [['Semua',1],['Hanya yang terisi',2],['Kosongkan',0]])preset(title,()=>{for(const ck of $('rowChecks').querySelectorAll('input'))ck.checked=kind===1||kind===2&&v.groups[+ck.value].length>0})
+ }else{
+  const total=v.groups.flat().length
+  $('cardCount').max=total
+  $('rangeText').value=n===1?'1':'1–'+n
+  function count(k){
+   $('rangeLabel').hidden=true;$('countLabel').hidden=false;$('cardCount').value=k
+  }
+  count(total)
+  for(const k of [3,5,10,16,25,30,48])if(k<total)
+   preset(k+' kartu',()=>count(k)).dataset.count=k
+  preset('Semua ('+total+')',()=>count(total)).dataset.count=total
+  preset('Pilih peringkat',()=>{
+   $('rangeLabel').hidden=false;$('countLabel').hidden=true
+   $('rangeHelp').textContent='Contoh 1–5, 8, 11. Semua member di peringkat yang sama ikut disertakan.'
+  })
+ }
+ showPanel('exportBox');$('exportBox').scrollTop=0;refreshImage()
+}
+$('cardCount').oninput=$('rangeText').oninput=refreshImage
+$('exportBox').onclose=()=>{if($('exportBox').open)return;clearTimeout(exportTimer);expSeq++;clearPng();$('proof').replaceChildren();$('proof').setAttribute('aria-busy','false')}
+$('copyImage').onclick=async()=>{
+ const blob=readyBlob,seq=expSeq
+ if(!blob)return
+ $('copyImage').disabled=true
+ $('copyFeedback').textContent='Menyalin gambar…'
+ try{
+  await navigator.clipboard.write([new ClipboardItem({'image/png':blob})])
+  if(seq===expSeq)$('copyFeedback').textContent='Gambar tersalin. Tempel dengan '+(/Mac/.test(navigator.platform)?'⌘V':matchMedia('(pointer:coarse)').matches?'menu Tempel':'Ctrl+V')+'.'
+ }catch{
+  if(seq!==expSeq)return
+  const img=new Image()
+  img.alt=$('proof').firstElementChild?.getAttribute('aria-label')||$('proof').firstElementChild?.alt||'Pratinjau gambar pilihan';img.src=readyURL
+  $('proof').replaceChildren(img)
+  $('copyFeedback').textContent='Browser tidak mengizinkan penyalinan otomatis. Klik kanan atau tekan lama pratinjau, lalu pilih Salin gambar. Kamu juga bisa mengunduh PNG.'
+ }finally{if(seq===expSeq)$('copyImage').disabled=false}
+}
+function downloadMedia(url,extension){
+ if(!url)return
+ const suffix=!$('countLabel').hidden?'-'+$('cardCount').value+'-kartu':(expData.labels?'-tier-':'-rank-')+selectedRows.map(i=>i+1).join('-').slice(0,110)
+ const file=fileTitle(expData.name)+suffix+(imageFormat==='auto'?'':'-'+imageFormat)+'.'+extension
+ const a=document.createElement('a')
+ a.href=url;a.download=file;document.body.append(a);a.click();a.remove()
+}
+$('confirmPng').onclick=()=>downloadMedia(readyURL,'png')
+$('exportPic').onclick=()=>openExport(snapshot())
+$('saveImage').onclick=()=>openExport(shared)
+
+editorReady=true

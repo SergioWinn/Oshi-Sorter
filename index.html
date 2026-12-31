@@ -433,92 +433,6 @@ img[data-photo]{background:var(--pale);color:transparent}
 </details>
 <p>Ranking dan tier list punya draf terpisah di browser ini. Untuk pindah perangkat, pilih Bagikan → Simpan draf JSON.</p>
 </div>
-<dialog id=exportBox aria-labelledby=exportTitle>
-<div class="line expHead"><h2 id=exportTitle>Ekspor gambar</h2><button type=button class=dialogClose id=expClose aria-label="Tutup ekspor" title="Tutup"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
-<div id=mediaMode role=group aria-label="Jenis ekspor">
-<button id=asImage aria-pressed=true><svg aria-hidden=true viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8" cy="8" r="1.5"/><path d="m3 18 6-6 4 4 3-3 5 5"/></svg>Gambar</button>
-<button id=asMovie aria-pressed=false><svg aria-hidden=true viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="5" width="14" height="14" rx="3"/><path d="m16 10 6-4v12l-6-4z"/></svg>Video</button>
-</div>
-<div id=exportOptions>
-<div id=imageFormat role=group aria-label="Ukuran ekspor">
-<button data-format="auto" aria-pressed=true>Otomatis<span>Ikuti isi</span></button>
-<button data-format="x" aria-pressed=false>X<span>1200 × 1600</span></button>
-<button data-format="story" aria-pressed=false>Story IG<span>1080 × 1920</span></button>
-</div>
-<div class=line id=presets></div>
-<label id=countLabel>Jumlah kartu<input id=cardCount type=number min=1 step=1 inputmode=numeric required aria-describedby=rangeHelp></label>
-<label id=rangeLabel>Peringkat pilihan<input id=rangeText placeholder="1-5, 8, 11" autocomplete=off></label>
-<p id=rangeHelp></p>
-<div id=rowChecks></div></div>
-<div class="line expHead"><strong id=exportSummary role=status></strong><div class=pngActions><button class=main id=copyImage disabled>Salin gambar</button><button id=confirmPng disabled>Unduh PNG</button></div></div><p id=copyFeedback role=status aria-live=polite></p>
-<div id=moviePanel hidden>
-<strong id=movieTitle></strong><p id=movieInfo></p>
-<fieldset id=musicControls disabled aria-label="Musik video"><label><input type=checkbox id=musicOn checked>Musik latar</label>
-<div id=songTools><select aria-label="Pilih musik latar" id=song><option value=Bintang>Bintang · Idol pop</option><option value=Pijar>Pijar · Elektro pop</option><option value=Senja>Senja · Sinematik</option></select><button type=button id=listenSong>Dengar</button></div>
-</fieldset><audio id=audition preload=none hidden></audio>
-<video id=moviePlayer playsinline preload=auto hidden aria-label="Pratinjau video" aria-describedby=exportList></video>
-<div id=previewControls hidden>
-<div id=transport><button type=button id=togglePlayback>Putar</button>
-<input type=range id=playhead min=0 max=30 step=0.1 value=0 aria-label="Posisi video">
-<output id=playTime aria-hidden=true>0:00</output><button type=button id=expandMovie aria-label="Layar penuh">Penuh</button></div>
-<label class=nativeChoice><input type=checkbox id=nativeControls>Kontrol bawaan browser (volume, kecepatan)</label>
-</div>
-<p id=movieStatus role=status></p><progress id=movieBar max=100 value=0 hidden aria-label="Proses pembuatan video"></progress>
-<div class=line><button class=main id=makeMovie disabled>Buat pratinjau video</button><button id=stopMovie hidden>Batal</button><button class=main id=downloadMovie hidden>Unduh video</button></div>
-</div>
-<details id=exportNames hidden><summary id=exportNamesTitle>Daftar member dalam gambar</summary><ul id=exportList tabindex=0 aria-labelledby=exportNamesTitle></ul></details>
-<div id=previewFrame>
-<div id=proof role=region aria-label="Pratinjau gambar"></div>
-<div id=photoState hidden><p role=status id=photoMessage></p><button type=button id=retryPhotos hidden>Coba lagi</button></div>
-</div></dialog>
-<main id=result hidden><header><div><small>JKT48 / OSHI SORTER</small><h1 id=resultTitle></h1></div><div class="themeTools"><button id=createOwn>Susun sendiri</button><button type=button class=themeToggle aria-label="Mode gelap" aria-pressed=false><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class=moon d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z"/><g class=sun><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g></svg></button></div></header>
-<p id=resultInfo></p><div class=photoBar><label>Tema foto<select class=photoChoice><option value=kabesha>Kabesha</option><option value=carnival>Smile Carnival</option></select></label></div><section id=resultGrid style="margin-top:18px"></section>
-<label id=extraRoster hidden><input type=checkbox id=includeActive><span id=extraText></span></label>
-<footer><button class=main id=saveImage>Gambar / video</button><button id=useResult>Gunakan sebagai acuan</button></footer></main>
-<dialog id=moveBox aria-labelledby=moveWho><div class=dialogHead><h2 id=moveWho></h2><button type=button class=dialogClose id=stay aria-label="Tutup pilihan tier" title="Tutup"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><p>Pilih tier tujuan</p><select autofocus id=moveDest aria-label="Pilih tier"></select><div class=line style="margin-top:12px"><button class=main id=moveTo>Pindahkan</button><button id=unplace>Keluarkan</button></div></dialog><dialog id=tierEdit aria-labelledby=tierTitle><div class=dialogHead><h2 id=tierTitle>Atur tier</h2><button type=button class=dialogClose id=cancelTier aria-label="Tutup pengaturan tier" title="Tutup"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><label>Nama tier<input autofocus id=tierName maxlength=24></label><div class=tierColorTitle><span id=paletteTitle>Warna tier</span><span id=colorName role=status></span></div>
-<div id=tierPalette role=group aria-labelledby=paletteTitle></div>
-<label id=customTierColor><span id=colorSample aria-hidden=true></span>Warna kustom<input id=tierColor type=color></label><div class=line><button id=up>Naik</button><button id=down>Turun</button><button id=deleteTier>Hapus tier</button></div><div class=line><button id=saveTier class=main>Simpan</button></div></dialog><main id=edit hidden><header><div><small id=editorMode></small><div class=titleRow><h1 id=heading dir=auto>Oshi Sorter</h1><button id=rename aria-label="Ubah judul" title="Ubah judul"><svg width="18" height="18" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 16 16 4a2.83 2.83 0 0 1 4 4L8 20l-5 1zM14 6l4 4"/></svg></button></div></div><button type=button class=themeToggle aria-label="Mode gelap" aria-pressed=false><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class=moon d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z"/><g class=sun><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g></svg></button><div class=line><button id=setup><svg class="uiIcon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg> Beranda</button><button id=keep>Arsipkan</button><button id=next>Buat salinan <svg class="uiIcon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button></div></header>
-<div class=photoBar><label>Tema foto<select class=photoChoice><option value=kabesha>Kabesha</option><option value=carnival>Smile Carnival</option></select></label><button type=button id=openOlder>Buka link, file, atau arsip</button></div>
-<p id=message role=status></p><nav><input type=search id=find placeholder="Cari" aria-label="Cari member"><button id=jump aria-label="Ke daftar member">Member</button><button id=undo aria-label="Urungkan perubahan terakhir" title="Urungkan"><svg class="uiIcon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5 3 11l6 6M3 11h12a6 6 0 0 1 6 6v2"/></svg><span>Urungkan</span></button><span id=status></span><button class=main id=openShare>Bagikan <svg class="uiIcon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3m-5 5 5-5 5 5M4 13v6a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-6"/></svg></button><p id=noMatch role=status aria-atomic=true></p></nav>
-<div id=board>
-<aside id=bank>
-<div class="line rowTitle"><h2>Belum masuk</h2><span id=remaining></span></div>
-<label id=insertLine class="line insert">Nomor tujuan <input id=slot type=number min=1 inputmode=numeric aria-describedby=placeNote placeholder="Terakhir"></label>
-<label id=tierChoice hidden>Masukkan ke tier<select id=dest></select></label><p id=placeNote></p>
-<section id=pool aria-label="Member yang belum masuk ranking"></section>
-
-</aside>
-<div id=ranking>
-<div class="line rowTitle"><h2 id=boardTitle>Ranking kamu</h2><strong id=progress aria-live=polite></strong></div>
-<p class=help id=instructions>Tarik ⠿ untuk menggeser. Pilih foto untuk memindahkan member atau membuat peringkat bersama.<span id=relative> Panah dibandingkan dengan <strong id=source></strong>.</span></p>
-<p id=tierHelp>Seret foto ke baris, atau pilih tier lalu ketuk foto. Ketuk label tier untuk mengganti nama, warna, dan urutan.</p><div class=line id=tierTools><button id=addTier><svg class="uiIcon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg> Tambah tier</button></div><div id=empty><div class=sample>#1</div><h3>Ranking masih kosong</h3><p>Ketuk foto di daftar member untuk menambahkannya. Nomor bisa diubah kapan saja.</p></div>
-<section id=grid></section></div></div><footer><button id=reset>Reset urutan</button><span id=save></span></footer>
-<dialog id=titleBox aria-labelledby=titleAction><div class=dialogHead><h2 id=titleAction>Ubah judul</h2><button type=button class=dialogClose id=closeTitle aria-label="Tutup pengaturan judul" title="Tutup"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
-<form id=titleForm><label>Judul<input id=newTitle dir=auto maxlength=100 required autofocus></label>
-<p id=copyNote hidden>Susunan asli akan diarsipkan. Salinan menjadi draf aktif dengan urutan yang sama.</p>
-<p id=titleError role=alert></p><button class=main id=applyTitle>Simpan</button></form></dialog>
-<dialog id=shareBox aria-labelledby=shareTitle><div class=line><h2 id=shareTitle>Bagikan ranking</h2><button type=button class=dialogClose id=closeShare aria-label="Tutup menu bagikan" title="Tutup"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
-<div class=fields><label>Judul<input id=label maxlength=100 dir=auto placeholder="Misalnya, Favorit di panggung"></label></div>
-<p id=partial></p>
-<hr><div class=line><button class=main id=exportPic>Gambar / video</button><button id=download>Simpan draf JSON</button></div></dialog>
-<dialog id=box aria-labelledby=who><div class=dialogHead><img alt="" id=rankFace><div id=rankIdentity><h2 id=who></h2><p id=info></p></div><button type=button class=dialogClose id=cancel aria-label="Tutup pengaturan ranking" title="Tutup"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div id=rankActions>
-<button type=button id=tie aria-controls=tiePanel>
-<svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2 20v-1a7 6 0 0 1 14 0v1M16 5a3.5 3.5 0 0 1 0 6.5M18 14q4 1 4 6"/></svg>
-<span><b>Peringkat bersama</b><span class=tieNote id=tieNote></span></span>
-<svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m7 4 6 6-6 6"/></svg>
-</button>
-<button type=button id=splitRank>Pisahkan ke peringkat berikutnya</button>
-<form><label for=pos>Pindah ke peringkat</label><input type=number inputmode=numeric required min=1 step=1 id=pos><button class=main>Pindahkan</button></form>
-<div id=rankExtras><button id=insertHere>Sisipkan member sebelum ini</button><button id=remove>Keluarkan dari ranking</button></div>
-</div>
-<div id=tiePanel hidden>
-<button type=button id=tieBack>← Kembali</button>
-<h3>Peringkat bersama</h3>
-<p id=tieHelp></p>
-<input type=search id=tieSearch placeholder="Cari nama atau nomor" aria-label="Cari nama atau nomor peringkat" autocomplete=off>
-<div id=tieList></div><p id=tieEmpty role=status hidden>Member tidak ditemukan.</p>
-</div></dialog>
-</main>
 <footer id=credits lang=en>
 <p>Developed by <a href="https://x.com/estrellawin19" target="_blank" rel="noopener noreferrer">@estrellawin19</a></p>
 <a class=support href="https://tako.id/Sportagame19Win" target="_blank" rel="noopener noreferrer"><svg width="16" height="16" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21 3.8 13C-3 6 6-2 12 5.5 18-2 27 6 20.2 13Z"/></svg>Support via Tako</a>
@@ -536,11 +450,12 @@ function applyTheme(){
   btn.title=dark?'Gunakan tema terang':'Gunakan tema gelap'
  }
 }
-for(const btn of document.querySelectorAll('.themeToggle'))btn.onclick=()=>{
+function toggleTheme(){
  chosenTheme=document.documentElement.dataset.theme==='dark'?'light':'dark'
  try{localStorage.setItem('oshi-theme',chosenTheme)}catch{}
  applyTheme()
 }
+document.querySelector('#home .themeToggle').onclick=toggleTheme
 applyTheme()
 pref.addEventListener?.('change',applyTheme)
 window.addEventListener('storage',e=>{if(e.key==='oshi-theme'){chosenTheme=e.newValue;applyTheme()}})
@@ -548,8 +463,8 @@ window.addEventListener('storage',e=>{if(e.key==='oshi-theme'){chosenTheme=e.new
 // Jadwal nonaktif berdasarkan nama panggilan. Isi tanggal pertama nonaktif (YYYY-MM-DD, WIB) lalu simpan dan terbitkan ulang.
 const inactiveFrom={}
 const jakartaDay=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Jakarta',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())
-const todayInJakarta=jakartaDay()
-const members={"1":["Aralie","9ed22354df9cea7d.webp","12","Member","Abigail Rachel"],"2":["Delynn","b91729f6ead0782f.webp","12","Member","Adeline Wijaya"],"6":["Fera","97042e97907877fc.webp","14","Trainee","Afera Thalia"],"22":["Christy","9e6d16d52d349899.webp","7","Member","Angelina Christy"],"26":["Anindya","6e72f6d8b965a1fc.webp","11","Member","Anindya Ramadhani"],"28":["Virgi","46be9cddd96fa279.webp","13","Trainee","Astrella Virgiananda"],"31":["Lia","bd8f34a3cdc488fc.webp","10","Member","Aurellia"],"33":["Lana","02615e5421f151ec.webp","12","Member","Aurhel Alana"],"39":["Rilly","6f3da71a85ebdbdd.webp","13","Trainee","Bong Aprilli"],"43":["Carissa","d399074fbb1e6896.webp","14","Trainee","Carissa Dini"],"44":["Erine","fe0e5b9ebc0983ab.webp","12","Member","Catherina Vallencia"],"46":["Elin","3b7b2653d78358f9.webp","11","Member","Celline Thefani"],"52":["Bella","85349442e2b95c61.webp","14","Trainee","Christabella Bonita"],"59":["Oniel","3992f1cdd6fa3002.webp","8","Member","Cornelia Vanisa"],"60":["Cynthia","8065efcd471c6770.webp","11","Member","Cynthia Yaputera"],"64":["Danella","5d701a5184e50ed3.webp","11","Member","Dena Natalia"],"67":["Daisy","fe7f1b01a2dcd583.webp","11","Member","Desy Natalia"],"82":["Fahira","55decbfe9e6e083c.webp","14","Trainee","Fahira Putri"],"85":["Rara","64fe060176d18b29.webp","14","Trainee","Fatimah Azzahra"],"88":["Olla","4c7dcd781d8050bc.webp","7","Member","Febriola Sinambela"],"89":["Feni","23da7544e6995af9.webp","3","Member","Feni Fitriyanti"],"91":["Fiony","615699c12b8ebe7e.webp","8","Member","Fiony Alveria"],"94":["Freya","9bc66e3d8c2396c1.webp","7","Member","Freya Jayawardana"],"96":["Fritzy","7a227173f20f07bb.webp","12","Member","Fritzy Rosmerian"],"97":["Ella","183670e3b13d0eb8.webp","10","Member","Gabriela Abigail Mewengkang"],"104":["Gita","e1e3bab2995f2b30.webp","6","Member","Gita Sekar Andarini"],"105":["Gracie","944abe31c0bee0d6.webp","11","Member","Grace Octaviani"],"107":["Greesel","97ed8b30af358ddc.webp","11","Member","Greesella Adhalia"],"108":["Giaa","1e437957cac7b616.webp","13","Trainee","Hagia Sopia"],"111":["Heidi","b58cbcab4db1b246.webp","14","Trainee","Heidi Suyangga"],"112":["Eli","68a3cecc0aed2f95.webp","7","Member","Helisma Putri"],"114":["Lily","454041ab09142b5e.webp","12","Member","Hillary Abigail"],"115":["Maira","3b8c2f8b5b094a05.webp","13","Trainee","Humaira Ramadhani"],"116":["Indah","f3b36a8fce0fd74b.webp","9","Member","Indah Cahya Nabilla"],"120":["Ekin","d4b22e6753cfc0e3.webp","13","Trainee","Jacqueline Immanuela"],"121":["Trisha","4aa7a3878119e70f.webp","12","Member","Jazzlyn Trisha"],"123":["Jemima","439aec3a2cadb79a.webp","13","Trainee","Jemima Evodie"],"127":["Jessi","00511f551ad401f7.webp","7","Member","Jessica Chandra"],"131":["Lyn","7890a4f5a4cb1982.webp","10","Member","Jesslyn Elly"],"143":["Kathrina","f64ae5e681e3ff3c.webp","9","Member","Kathrina Irene"],"148":["Lulu","583450f4593e980c.webp","8","Member","Lulu Salsabila"],"152":["Marsha","1a21603e1107857e.webp","9","Member","Marsha Lenathea"],"155":["Maxine","cd71703cced88bc4.webp","14","Trainee","Maxine Faye"],"159":["Michie","3af7ee28195bb84e.webp","11","Member","Michelle Alexandra"],"161":["Levi","baa8233a2ff2369f.webp","12","Member","Michelle Levia"],"162":["Mikaela","fa078a532a0c8cc6.webp","13","Trainee","Mikaela Kusjanto"],"166":["Muthe","b7de338ab62877af.webp","7","Member","Mutiara Azzahra"],"175":["Nayla","ae51d015e5b4fbcb.webp","12","Member","Nayla Suji Aurelia"],"178":["Nachia","8789dd47019a188b.webp","12","Member","Nina Tutachia"],"182":["Intan","831b902bda4ba5c8.webp","13","Trainee","Nur Intan"],"185":["Oline","a787cac9341fc4b2.webp","12","Member","Oline Manuel"],"194":["Jazzy","fcb6ee40cba4a52a.webp","14","Trainee","Putry Jazyta"],"195":["Raisha","dc76affa6d49c337.webp","10","Member","Raisha Syifa Wardhana"],"196":["Ralyne","400ad29292d3b703.webp","14","Trainee","Ralyne Van Irwan"],"204":["Ribka","17ab8b2cd08cc4d1.webp","12","Member","Ribka Budiman"],"221":["Nala","37705310d75bd876.webp","12","Member","Shabilqis Naila"],"231":["Sona","930c5cc5bf864286.webp","14","Trainee","Sona Kalyana"],"244":["Kimmy","703f6158464098bd.webp","12","Member","Victoria Kimberly"]},key='oshi-sorter-v2',historyList=[], $=s=>document.getElementById(s),grid=$('grid'),titleInput=$('label')
+const todayInJakarta=Object.keys(inactiveFrom).length?jakartaDay():''
+const members={"1":["Aralie","9ed22354df9cea7d.webp","12","Member","Abigail Rachel"],"2":["Delynn","b91729f6ead0782f.webp","12","Member","Adeline Wijaya"],"6":["Fera","97042e97907877fc.webp","14","Trainee","Afera Thalia"],"22":["Christy","9e6d16d52d349899.webp","7","Member","Angelina Christy"],"26":["Anindya","6e72f6d8b965a1fc.webp","11","Member","Anindya Ramadhani"],"28":["Virgi","46be9cddd96fa279.webp","13","Trainee","Astrella Virgiananda"],"31":["Lia","bd8f34a3cdc488fc.webp","10","Member","Aurellia"],"33":["Lana","02615e5421f151ec.webp","12","Member","Aurhel Alana"],"39":["Rilly","6f3da71a85ebdbdd.webp","13","Trainee","Bong Aprilli"],"43":["Carissa","d399074fbb1e6896.webp","14","Trainee","Carissa Dini"],"44":["Erine","fe0e5b9ebc0983ab.webp","12","Member","Catherina Vallencia"],"46":["Elin","3b7b2653d78358f9.webp","11","Member","Celline Thefani"],"52":["Bella","85349442e2b95c61.webp","14","Trainee","Christabella Bonita"],"59":["Oniel","3992f1cdd6fa3002.webp","8","Member","Cornelia Vanisa"],"60":["Cynthia","8065efcd471c6770.webp","11","Member","Cynthia Yaputera"],"64":["Danella","5d701a5184e50ed3.webp","11","Member","Dena Natalia"],"67":["Daisy","fe7f1b01a2dcd583.webp","11","Member","Desy Natalia"],"82":["Fahira","55decbfe9e6e083c.webp","14","Trainee","Fahira Putri"],"85":["Rara","64fe060176d18b29.webp","14","Trainee","Fatimah Azzahra"],"88":["Olla","4c7dcd781d8050bc.webp","7","Member","Febriola Sinambela"],"89":["Feni","23da7544e6995af9.webp","3","Member","Feni Fitriyanti"],"91":["Fiony","615699c12b8ebe7e.webp","8","Member","Fiony Alveria"],"94":["Freya","9bc66e3d8c2396c1.webp","7","Member","Freya Jayawardana"],"96":["Fritzy","7a227173f20f07bb.webp","12","Member","Fritzy Rosmerian"],"97":["Ella","183670e3b13d0eb8.webp","10","Member","Gabriela Abigail Mewengkang"],"104":["Gita","e1e3bab2995f2b30.webp","6","Member","Gita Sekar Andarini"],"105":["Gracie","944abe31c0bee0d6.webp","11","Member","Grace Octaviani"],"107":["Greesel","97ed8b30af358ddc.webp","11","Member","Greesella Adhalia"],"108":["Giaa","1e437957cac7b616.webp","13","Trainee","Hagia Sopia"],"111":["Heidi","b58cbcab4db1b246.webp","14","Trainee","Heidi Suyangga"],"112":["Eli","68a3cecc0aed2f95.webp","7","Member","Helisma Putri"],"114":["Lily","454041ab09142b5e.webp","12","Member","Hillary Abigail"],"115":["Maira","3b8c2f8b5b094a05.webp","13","Trainee","Humaira Ramadhani"],"116":["Indah","f3b36a8fce0fd74b.webp","9","Member","Indah Cahya Nabilla"],"120":["Ekin","d4b22e6753cfc0e3.webp","13","Trainee","Jacqueline Immanuela"],"121":["Trisha","4aa7a3878119e70f.webp","12","Member","Jazzlyn Trisha"],"123":["Jemima","439aec3a2cadb79a.webp","13","Trainee","Jemima Evodie"],"127":["Jessi","00511f551ad401f7.webp","7","Member","Jessica Chandra"],"131":["Lyn","7890a4f5a4cb1982.webp","10","Member","Jesslyn Elly"],"143":["Kathrina","f64ae5e681e3ff3c.webp","9","Member","Kathrina Irene"],"148":["Lulu","583450f4593e980c.webp","8","Member","Lulu Salsabila"],"152":["Marsha","1a21603e1107857e.webp","9","Member","Marsha Lenathea"],"155":["Maxine","cd71703cced88bc4.webp","14","Trainee","Maxine Faye"],"159":["Michie","3af7ee28195bb84e.webp","11","Member","Michelle Alexandra"],"161":["Levi","baa8233a2ff2369f.webp","12","Member","Michelle Levia"],"162":["Mikaela","fa078a532a0c8cc6.webp","13","Trainee","Mikaela Kusjanto"],"166":["Muthe","b7de338ab62877af.webp","7","Member","Mutiara Azzahra"],"175":["Nayla","ae51d015e5b4fbcb.webp","12","Member","Nayla Suji Aurelia"],"178":["Nachia","8789dd47019a188b.webp","12","Member","Nina Tutachia"],"182":["Intan","831b902bda4ba5c8.webp","13","Trainee","Nur Intan"],"185":["Oline","a787cac9341fc4b2.webp","12","Member","Oline Manuel"],"194":["Jazzy","fcb6ee40cba4a52a.webp","14","Trainee","Putry Jazyta"],"195":["Raisha","dc76affa6d49c337.webp","10","Member","Raisha Syifa Wardhana"],"196":["Ralyne","400ad29292d3b703.webp","14","Trainee","Ralyne Van Irwan"],"204":["Ribka","17ab8b2cd08cc4d1.webp","12","Member","Ribka Budiman"],"221":["Nala","37705310d75bd876.webp","12","Member","Shabilqis Naila"],"231":["Sona","930c5cc5bf864286.webp","14","Trainee","Sona Kalyana"],"244":["Kimmy","703f6158464098bd.webp","12","Member","Victoria Kimberly"]},key='oshi-sorter-v2',historyList=[], $=s=>document.getElementById(s)
 let tierMode=true,labels=null,active=0,shared=null
 for(const [id,profile] of Object.entries(members)){
  const until=inactiveFrom[profile[0]]
@@ -574,7 +489,7 @@ function setPhotoStyle(style){
  for(const img of document.querySelectorAll('img[data-person]')){
   if(img.getAttribute('src')!==photoURL(img.dataset.person))attachPhoto(img,img.dataset.person)
  }
- if(!$('result').hidden&&shared)renderResultBoard(shared)
+ if(shared&&!$('result').hidden)renderResultBoard(shared)
 }
 function attachPhoto(img,id){
  img.dataset.person=id
@@ -608,38 +523,6 @@ function parse(r){
  if(g.some(a=>!a.length)||ids.some(x=>typeof x!=='string'||!validId(x))||new Set(ids).size!==ids.length)throw Error()
  return {d,g}
 }
-function headingText(){
- $('heading').textContent=resultName()
-}
-function loadRank(r,v){
- let {d,g}=parse(r)
- const original=available(d,g),nextLabels=v?.labels??d[5]?.tiers??null
- if(nextLabels!==null&&!validLabels(nextLabels))throw Error()
- if(!original.some(onRoster))throw Error('inactive')
- roster=original.filter(onRoster)
- labels=nextLabels;active=0
- baseline=d[3]!=='local'&&!labels
- raw=r;data=d;start=labels?(validGroups(d[5]?.previous,original,labels)?onlyActive(d[5].previous,labels):labels.map(()=>[])):baseline?onlyActive(g,null):[];groups=start
- setTitle(d[2].slice(0,100))
- if(v&&validGroups(v.groups,original,labels)){groups=onlyActive(v.groups,labels);setTitle(v.name)}
- $('slot').value='';$('pool').scrollTop=0
- $('source').textContent=d[2]||'hasil awal'
-
- $('find').value='';historyList.length=0
- let unknown=original.length-roster.length
- $('message').textContent=unknown?unknown+' ID tidak dikenali atau ambigu dan tidak ditampilkan.':''
-}
-function useLink(link){
- try{
- let value=link.trim()
- if(value.includes('#oshi='))value=value.split('#oshi=')[1]
- if(value.startsWith('OS1.'))return preview(unpack(value),value)
- let r=new URL(value).searchParams.get('r').replaceAll(' ','+')
- const {d}=parse(r)
- if(proceed(!!d[5]?.tiers)){loadRank(r);openEditor()}
- }catch(e){$('notice').textContent=e.message==='inactive'?'Hasil ini tidak memuat peserta yang dikenali.':'Link atau kode hasil tidak terbaca. Salin ulang seluruh teks.'}
-}
-$('openShare').onclick=()=>{sync();showPanel('shareBox')}
 const archiveKey='oshi-months-v1'
 function archived(){
  try{
@@ -662,117 +545,17 @@ function refreshArchive(){
  $('archiveRow').hidden=!list.length
  $('archive').replaceChildren(...list.map(n=>new Option(modeName(a[n].labels)+' · '+a[n].name+' · '+a[n].groups.flat().filter(onRoster).length+' member',n)))
 }
-function keep(){
- const a=archived(),name=resultName()
- const mode=modeName(labels),scoped=JSON.stringify([mode,name])
- const slot=a&&Object.hasOwn(a,name)&&readable(a[name])&&!!a[name].labels===!!labels?name:scoped
- if(!a||(Object.hasOwn(a,slot)&&!readable(a[slot]))){
-  $('message').textContent='Arsip tidak bisa dibaca. Simpan draf lewat Bagikan → Simpan draf JSON.';return false
- }
- if(a[slot]&&(a[slot].raw!==raw||JSON.stringify(a[slot].groups)!==JSON.stringify(groups)||JSON.stringify(a[slot].labels)!==JSON.stringify(labels))&&!confirm('Perbarui arsip '+mode+' '+name+' dengan urutan sekarang?'))return false
- a[slot]={name,groups,labels,raw,time:Date.now()}
- try{localStorage.setItem(archiveKey,JSON.stringify(a));$('message').textContent=name+' sudah tersimpan. Buka lewat Beranda → Buka dari link, file, atau arsip.';return true}
- catch{$('message').textContent='Arsip tidak dapat disimpan. Gunakan Simpan draf JSON untuk mencadangkan ranking.';return false}
-}
 $('restore').onclick=()=>{
  let v=archived()?.[$('archive').value]
  if(!readable(v)){refreshArchive();$('notice').textContent='Arsip ini tidak tersedia. Pilih arsip lain atau buka file JSON.';return}
  if(proceed(isTierDraft(v)))try{loadRank(v.raw,v);openEditor()}catch{$('notice').textContent='Arsip ini tidak memuat peserta yang dikenali. Pilih arsip lain.'}
 }
-$('keep').onclick=keep
-let copying=false
-function editTitle(copy){
- copying=copy
- const input=$('newTitle')
- $('titleAction').textContent=copy?'Buat salinan':'Ubah judul'
- $('applyTitle').textContent=copy?'Buat salinan':'Simpan'
- $('copyNote').hidden=!copy
- $('titleError').textContent=''
- input.value=copy?('Salinan '+resultName()).slice(0,100):resultName()
- showPanel('titleBox',copy)
- input.select()
-}
-$('next').onclick=()=>editTitle(true)
-$('rename').onclick=()=>editTitle(false)
-$('titleForm').onsubmit=e=>{
- e.preventDefault()
- const name=$('newTitle').value.trim()
- if(!name||copying&&name===resultName()){
-  $('titleError').textContent=name?'Gunakan judul lain untuk salinan.':'Masukkan judul.'
-  $('newTitle').focus();return
- }
- if(copying&&!keep()){$('titleError').textContent='Salinan belum dibuat karena susunan asli belum diarsipkan.';return}
- $('titleBox').close()
- if(copying)nextFrom(snapshot(),name)
- else{setTitle(name);sync()}
-}
-function nextFrom(v,name=v.name){
- const d=v.labels?[3,v.roster,v.name,'local','',{tiers:v.labels,previous:v.groups}]:[3,v.groups,v.name,'previous','',{waiting:v.roster.filter(id=>!v.groups.flat().includes(id))}]
- loadRank(encode(d));setTitle(name);openEditor()
-}
-function sync(){
-headingText()
-
-let name=resultName()
-$('shareTitle').textContent=labels?'Bagikan tier list':'Bagikan ranking'
-let count=groups.flat().length
-$('next').disabled=$('keep').disabled=!count
-$('partial').textContent=count===0?'Tambahkan member untuk membagikan hasil.':count<roster.length?'Hanya '+count+' member yang sudah disusun akan dibagikan. Draf JSON menyimpan semua peserta.':''
-$('exportPic').disabled=!count
-const type=draftType(labels)
-currentDraft={groups,name,labels,raw}
-drafts.set(type,currentDraft)
-try{
- localStorage.setItem(draftKeys[type],JSON.stringify(currentDraft))
- $('save').textContent='Draf '+modeName(labels)+' tersimpan otomatis di browser ini.'
-}catch{$('save').textContent='Draf hanya tersimpan sementara. Pilih Bagikan → Simpan draf JSON sebelum menutup halaman.'}
-
-}
 const byName=new Intl.Collator('id')
 const ids=Object.keys(members).sort((a,b)=>byName.compare(nickname(a),nickname(b))||members[a][4].localeCompare(members[b][4]))
-const gens=[...new Set(ids.map(id=>members[id][2]))].sort((a,b)=>a.localeCompare(b,'id',{numeric:true}))
+const gens=[...new Set(ids.map(id=>members[id][2]))].sort(new Intl.Collator('id',{numeric:true}).compare)
 const activeIds=ids.filter(id=>!isAlum(id))
 const labelGen=g=>g.startsWith('V')?'JKT48V '+g.slice(1):'Gen '+g
 let scope='active',mode='both',chosen=new Set(gens),eligible=[]
-function resultName(){return titleInput.value.trim()||modeName(labels)+' saya'}
-function setTitle(name){titleInput.value=name.trim()}
-function fileTitle(name){
- const safe=name.replace(/[<>:"/\\|?*\x00-\x1f]/g,'_').replace(/[. ]+$/,'')
- let result='',bytes=0
- const encoder=new TextEncoder()
- for(const ch of safe){
-  bytes+=encoder.encode(ch).length
-  if(bytes>120)break
-  result+=ch
- }
- return result||'Oshi Sorter'
-}
-let restoring=false
-function screen(id,state=null){
- const people=id==='edit'?roster:id==='result'?shared?.roster:null
- if(people){
-  const panel=$(id).querySelector('.photoBar')
-  panel.querySelector('label').hidden=people.every(isAlum)
-  let note=panel.querySelector('.alumniNote')
-  if(!note){
-   note=document.createElement('span');note.className='alumniNote'
-   note.textContent='Alumni memakai foto profil.'
-   panel.append(note)
-  }
-  note.hidden=!people.some(isAlum)
- }
- const section=id==='edit'?modeName(labels):id==='result'?'Hasil':'Beranda'
- const hash=id==='edit'?(labels?'#tierlist':'#ranking'):id==='result'?(location.hash.startsWith('#oshi=')?location.hash:'#hasil'):''
- if(!restoring&&hash!==location.hash){
-  try{history.pushState(state,'',hash||location.href.split('#')[0])}catch{}
- }
- document.title=section+' · Oshi Sorter'
- if(id==='edit')$('editorMode').textContent='OSHI SORTER　/　'+section.toUpperCase()
- for(let k of ['home','edit','result'])$(k).hidden=id!==k
- const heading=$(id).querySelector('h1')
- heading.tabIndex=-1;heading.focus({preventScroll:true})
- window.scrollTo(0,0)
-}
 const smallHeader=matchMedia('(max-width:440px)'),compactHeader=matchMedia('(max-width:540px)')
 for(const query of [smallHeader,compactHeader])query.addEventListener('change',()=>updateFaces())
 function updateFaces(){
@@ -855,40 +638,7 @@ function readDrafts(){
  }catch{unreadable=true}
  if(unreadable){$('imports').open=true;$('notice').textContent='Sebagian draf tidak bisa dibaca atau disimpan. Gunakan cadangan JSON jika ada.'}
 }
-function resumeDraft(type){
- const v=drafts.get(type)
- if(!v)return
- try{
-  if(v!==currentDraft)loadRank(v.raw,v)
-  openEditor()
- }catch{
-  $('imports').open=true
-  $('notice').textContent='Draf ini tidak dapat dibuka. Periksa daftar peserta atau buka cadangan JSON.'
- }
-}
-function proceed(tier){
- const v=drafts.get(draftType(tier))
- return !v||confirm('Ganti draf '+modeName(tier)+' “'+v.name+'”? Draf '+modeName(!tier)+' tetap tersimpan. Untuk mencadangkan draf ini, pilih Batal lalu buka draf dan pilih Bagikan → Simpan draf JSON.')
-}
-function openEditor(){
- tierMode=!!labels
- $('tiers').setAttribute('aria-pressed',tierMode)
- $('numbers').setAttribute('aria-pressed',!tierMode)
- render();screen('edit')
-}
-function fresh(order){
- if(!proceed(tierMode))return
- let name=$('name').value.trim()
- loadRank(encode([3,order,'urutan awal','local','',tierMode?{tiers:defaults}:{}]))
- setTitle(name);openEditor()
-}
 $('go').onclick=()=>fresh(eligible)
-$('openOlder').onclick=()=>{
- update();screen('home')
- $('imports').open=true
- $('imports').querySelector('summary').focus({preventScroll:true})
- $('imports').scrollIntoView({block:'center'})
-}
 $('resume').onclick=()=>resumeDraft('ranking')
 $('resumeTier').onclick=()=>resumeDraft('tier')
 window.addEventListener('storage',e=>{
@@ -918,100 +668,16 @@ $('file').onchange=async e=>{
  }catch(err){$('notice').textContent=err.message==='inactive'?'File ini tidak memuat peserta yang dikenali.':'File tidak valid. Gunakan JSON dari tombol Simpan draf JSON.'}
  finally{e.target.value=''}
 }
-$('download').onclick=()=>{
- const name=resultName()
- const a=document.createElement('a')
- a.download=fileTitle(name)+(labels?'-tier-list':'-ranking')+'.json'
- a.href=URL.createObjectURL(new Blob([JSON.stringify({name,groups,labels,raw})],{type:'application/json'}))
- a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
-}
-const defaults=[['S','#ff8999'],['A','#ffb482'],['B','#ffda7e'],['C','#91dfbf'],['D','#9abef9']]
 function validLabels(t){return Array.isArray(t)&&t.length>=1&&t.length<=16&&t.every(a=>Array.isArray(a)&&typeof a[0]==='string'&&a[0].trim().length>0&&a[0].length<=24&&typeof a[1]==='string'&&/^#[0-9a-f]{6}$/i.test(a[1]))}
 $('tiers').onclick=$('numbers').onclick=e=>{
  tierMode=e.currentTarget.id==='tiers'
  $('tiers').setAttribute('aria-pressed',tierMode);$('numbers').setAttribute('aria-pressed',!tierMode);update()
 }
-function showPanel(id,target=null){
- if(!restoring){
-  try{history.pushState({...history.state,panel:id,target},'')}catch{}
- }
- $(id).showModal()
-}
-for(const dialog of document.querySelectorAll('dialog')){
- // Let navigation dismiss the dialog, so a second action cannot race a pending Back.
- function dismiss(event){
-  event.preventDefault()
-  if(history.state?.panel!==dialog.id){dialog.close();return}
-  if(dialog.dataset.leaving)return
-  dialog.dataset.leaving='true'
-  history.back()
- }
- dialog.querySelector('.dialogClose').onclick=dismiss
- dialog.addEventListener('cancel',dismiss)
- dialog.addEventListener('close',()=>{
-  delete dialog.dataset.leaving
-  if(!dialog.open&&history.state?.panel===dialog.id)history.back()
- })
-}
-function restoreEditorPanel(panel,target){
- if(panel==='titleBox')return editTitle(target===true)
- if(panel==='shareBox'||panel==='exportBox'){
-  if(!$('shareBox').open)$('shareBox').showModal()
-  if(panel==='exportBox'&&groups.flat().length)openExport(snapshot())
-  else $('exportPic').focus({preventScroll:true})
-  return
- }
- if(panel==='tierEdit'&&labels&&Number.isInteger(target)&&labels[target]){
-  choose(target);openTierSettings(target);return
- }
- const row=groups.findIndex(g=>g.includes(target))
- if(row>=0){
-  if(panel==='box'&&!labels){openRankCard(target);return}
-  if(panel==='moveBox'&&labels){openTierMember(target,row);return}
- }
- // A member or tier may have been removed since this history entry was created.
- if(panel)history.replaceState(null,'')
-}
-function restorePage(){
- const hash=location.hash,{panel,target,resultCode}=history.state||{}
- const type=hash==='#ranking'?'ranking':hash==='#tierlist'?'tier':null
- const editingHere=type&&!$('edit').hidden&&draftType(labels)===type
- const code=hash==='#hasil'?resultCode:null
- const resultHere=!$('result').hidden&&(code||hash)===lastResultKey
- const sharing=$('shareBox').open
- restoring=true
- try{
-  for(const el of document.querySelectorAll('dialog[open]')){
-   if(el.id==='shareBox'&&editingHere&&(panel==='shareBox'||panel==='exportBox'))continue
-   el.close()
-  }
-  if(type&&drafts.has(type)){
-   if(!editingHere)resumeDraft(type)
-   if($('edit').hidden||draftType(labels)!==type)return toHome()
-   if(panel)restoreEditorPanel(panel,target)
-   else if(editingHere&&sharing)$('openShare').focus({preventScroll:true})
-  }else if(hash.startsWith('#oshi=')||hash==='#hasil'){
-   try{
-    if(!resultHere)preview(unpack(code||hash.slice(6)),code)
-    if(panel==='exportBox'&&shared.groups.flat().length)openExport(shared)
-    else if(resultHere)$('saveImage').focus({preventScroll:true})
-   }catch{
-    toHome();$('imports').open=true
-    $('notice').textContent=hash==='#hasil'?'Hasil tidak tersedia di tab ini. Buka kembali kode atau file aslinya.':'Link rusak atau versinya tidak didukung.'
-   }
-  }else toHome()
- }finally{restoring=false}
-}
-function toHome(){
- if(location.hash)try{history.replaceState(null,'',location.href.split('#')[0])}catch{}
- update();screen('home')
-}
-let lastResultKey=''
 if('scrollRestoration' in history)history.scrollRestoration='manual'
 // Keep the first visit light. A classic script shares the editor state with video export.
 // Bump the interface number when the editor needs different markup or draft semantics.
-const editorBuild='1:235b207d807a56b8e0a57c0e22a5e2585ec7ca91c74e338b08947c828db28070'
-const [api,release]=editorBuild.split(':'),previous='2920f5d311865ac1b2ae086dbe46bb44d806e8fa21e85443e52b9aac88f635f7'
+const editorBuild='2:bf46b604b5b579d264b57402b6ccee432436420dc851c3445f26fdcccee4df3b'
+const [api,release]=editorBuild.split(':'),previous='5acecbf06994007e85b7137b1c33f4a661758be532765aab0cb666f0cdad68a6'
 const recovery=()=>import('./assets/recovery.9f1f095645a56b36.js')
 let editorRequest,editorReady=false,pendingEditor,retryAfter=0,editorBlocked=false,reloaded=false,warmed=false
 const editorURL=hash=>'./assets/editor.'+hash.slice(0,16)+'.js'
@@ -1169,8 +835,8 @@ for(const event of ['pointerdown','focusin','pointerover']){
  })
 }
 function navigate(){
- if(!location.hash&&!editorReady){cancelEditor();return toHome()}
- enterEditor(restorePage,'route')
+ if(!location.hash&&!editorReady){cancelEditor();return update()}
+ enterEditor(()=>restorePage(),'route')
 }
 window.addEventListener('popstate',navigate)
 function choosePhotoStyle(style){
@@ -1179,7 +845,6 @@ function choosePhotoStyle(style){
  try{localStorage.setItem('oshi-photo',style)}catch{}
 }
 for(const key of ['kabesha','carnival'])$(key).onclick=()=>choosePhotoStyle(key)
-for(const select of document.querySelectorAll('.photoChoice'))select.onchange=()=>choosePhotoStyle(select.value)
 setPhotoStyle(photoStyle)
 readDrafts()
 update()
