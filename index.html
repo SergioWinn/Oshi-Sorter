@@ -1,7 +1,7 @@
 <!doctype html><html lang=id data-theme=light><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Oshi Sorter</title><script>let firstFont=fetch('assets/geist-ui.3c571aa9c5a3e14e.woff2',{priority:'low'}).catch(()=>null)</script>
 
 <link rel="icon" type="image/svg+xml" sizes="any" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%2329162f'/%3E%3Cpath fill='%23ff89af' d='M32 34 15 19C5 7 24 0 32 13 40 0 59 7 49 19Z'/%3E%3Crect x='8' y='39' width='13' height='16' rx='3' fill='%23d7e0ec'/%3E%3Crect x='25' y='36' width='14' height='19' rx='3' fill='%23ffda65'/%3E%3Crect x='43' y='44' width='13' height='11' rx='3' fill='%23e79c65'/%3E%3C/svg%3E">
-<style>@font-face{font-family:Geist;src:url(assets/geist.9b6f5ff45b278c74.woff2);font-weight:100 900;font-display:swap;unicode-range:U+A1-AC,U+AE-B6,U+B8-D6,U+D8-FF,U+102,U+131,U+152-153,U+2BC,U+2C6,U+2DA,U+2DC,U+300-301,U+303-304,U+308-309,U+323,U+201A,U+201E,U+2022,U+2032-2033,U+2039-203A,U+2044,U+20AC,U+2122}</style><style id=sheet>
+<style>@font-face{font-family:Geist;src:url(assets/geist.9b6f5ff45b278c74.woff2);font-weight:100 900;font-display:swap;unicode-range:U+A1-AC,U+AE-B6,U+B8-D6,U+D8-FF,U+102,U+131,U+152-153,U+2BC,U+2C6,U+2DA,U+2DC,U+300-301,U+303-304,U+308-309,U+323,U+201A,U+201E,U+2022,U+2032-2033,U+2039-203A,U+2044,U+20AC,U+2122}[data-theme=dark] #mediaMode button[aria-pressed=true]{color:var(--accent)}</style><style id=sheet>
 #gens,#mode,#filters,#photoThemes{contain:layout style}#home .fields{grid-template-columns:minmax(0,1fr)}
 *{box-sizing:border-box}
 body{--ink:#29252b;--paper:#fffafb;--line:#e3ccd3;--muted:#70616a;--accent:#b93652;--pale:#fff0f3;--focus:#147f86;--control:white;--surface:white;--primary:#b93652;--on:white;--danger:#a32849;margin:auto;max-width:1480px;background:var(--paper);color:var(--ink);font:16px/1.45 system-ui,"Segoe UI",sans-serif;padding:0 clamp(12px,4vw,60px) 50px}
@@ -196,11 +196,11 @@ $('tiers').setAttribute('aria-pressed',tierMode),$('numbers').setAttribute('aria
 priority,cache:t?'reload':'default',signal:a.signal,mode:'same-origin',redirect:'error'});const n=o.headers.get('Retry-After');return n&&(retryAfter=/^\d+$/.test(n)?Date.now()+1e3*Number(n):Date.parse(n)||0),e?await verified(o,e):o.ok&&(await o.text()).match(/const editorBuild='(\d+):([a-f0-9]{64})'/)
 }catch{}finally{clearTimeout(r)}}async function savedEditor(current=false){try{const e=await caches.open('oshi-editor-'+api);for(const t of current?[release]:[release,previous]){const a=await e.match(editorURL(t));if(!a)continue;const r=await verified(a,t);if(r)return{blob:r,hash:t};await e.delete(editorURL(t))}}catch{}}
 let ahead;
-window.addEventListener('load',()=>{
+window.addEventListener('load',()=>setTimeout(()=>{
  const net=navigator.connection;
  if(!draftsOnDevice&&!editorRequest&&!editorReady&&!pendingEditor&&!location.hash&&!document.hidden&&navigator.onLine&&net&&!net.saveData&&net.effectiveType==='4g'&&net.downlink>=1.5)
  ahead=transfer(release,false,'low')
-},{once:true});
+},0),{once:true});
 async function findEditor(){if(draftsOnDevice){const hit=await savedEditor(true);if(hit)return hit}let e=await(ahead||(navigator.onLine&&transfer(release)));ahead=null;if(e)return{blob:e,hash:release};if(!pendingEditor)return;const t=await savedEditor();if(t||!navigator.onLine||retryAfter>Date.now())return t;if(e=await transfer(release,!0),e)return{blob:e,hash:release}
 ;if(!pendingEditor||retryAfter>Date.now())return;const a=await transfer(null,!0);if(a&&a[2]!==release){if(!pendingEditor)return;if(e=await transfer(a[2],!0),e){if(a[1]===api)return{blob:e,hash:a[2]};reloaded||(editorBlocked='restart')}}
 return pendingEditor&&!editorBlocked&&retryAfter<=Date.now()&&(e=await transfer(previous,!0),e)?{blob:e,hash:previous}:void 0}async function installEditor(){const e=await findEditor();if(!e)return!1;const{blob:t,hash:a}=e,r=URL.createObjectURL(t);try{const e=await new Promise((e=>{
