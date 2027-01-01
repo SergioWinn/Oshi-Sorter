@@ -1,10 +1,8 @@
 <!doctype html><html lang=id><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Oshi Sorter</title>
-
 <link rel="icon" type="image/svg+xml" sizes="any" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2215%22%20fill%3D%22%2329162f%22%2F%3E%3Cpath%20fill%3D%22%23ff89af%22%20d%3D%22M32%2034%2015%2019C5%207%2024%200%2032%2013%2040%200%2059%207%2049%2019Z%22%2F%3E%3Crect%20x%3D%228%22%20y%3D%2239%22%20width%3D%2213%22%20height%3D%2216%22%20rx%3D%223%22%20fill%3D%22%23d7e0ec%22%2F%3E%3Crect%20x%3D%2225%22%20y%3D%2236%22%20width%3D%2214%22%20height%3D%2219%22%20rx%3D%223%22%20fill%3D%22%23ffda65%22%2F%3E%3Crect%20x%3D%2243%22%20y%3D%2244%22%20width%3D%2213%22%20height%3D%2211%22%20rx%3D%223%22%20fill%3D%22%23e79c65%22%2F%3E%3C%2Fsvg%3E">
 <style>
-:root{--ink:#211c42;--muted:#625f79;--line:#deddec;--accent:#5835c5;--pale:#f0ecff;--paper:#f6f6fc}
 *{box-sizing:border-box}body{padding:0 clamp(12px,4vw,60px) 50px;margin:auto;max-width:1480px;color:var(--ink);font:16px/1.45 system-ui,"Segoe UI",sans-serif;background:var(--paper)}
-button,input,a,select,summary{color:inherit;font:600 14px/1.25 inherit;font-family:inherit;font-weight:600;font-size:14px;line-height:1.25;border:1px solid var(--line);padding:11px 15px;border-radius:12px;background:white;min-height:44px;min-width:0;max-width:100%;cursor:pointer;text-decoration:none;overflow-wrap:anywhere;touch-action:manipulation}
+button,input,a,select,summary{color:inherit;font-family:inherit;font-weight:600;font-size:14px;line-height:1.25;border:1px solid var(--line);padding:11px 15px;border-radius:12px;background:white;min-height:44px;min-width:0;max-width:100%;cursor:pointer;text-decoration:none;overflow-wrap:anywhere;touch-action:manipulation}
 a{display:inline-flex;align-items:center;justify-content:center}input,select{cursor:text;font-size:16px;font-weight:450;width:100%}button:disabled{opacity:.42;cursor:default}.main{color:white;background:var(--accent);border-color:transparent;box-shadow:0 3px 8px #4823a31a}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 @media(hover:hover){button:hover:not(:disabled),a:hover,summary:hover{border-color:var(--accent)}.main:hover:not(:disabled){background:#962940}}
@@ -18,11 +16,9 @@ header,.head,footer{justify-content:space-between;padding:24px 0 18px}
 article,details[open]{border:1px solid #e8e6f2;background:white;border-radius:22px;padding:clamp(16px,3vw,30px);box-shadow:0 9px 35px #30265108}
 #filters{display:grid;grid-template-columns:repeat(3,1fr);background:var(--paper);padding:4px;border-radius:14px;margin:10px 0 14px;gap:4px}
 #filters button{background:transparent;border-color:transparent;padding-inline:3px;color:var(--muted)}
-#filters [aria-pressed=true]{background:var(--ink);color:white}
 .genhead{justify-content:space-between;margin:6px 0;gap:0}.genhead div{gap:0}.genhead button{padding:8px;color:var(--accent);border-color:transparent}
-#gens{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:7px}
+#gens{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px}
 #gens button{padding:9px 1px;font-size:13px}#gens span{display:block;font-weight:450;font-size:11px;margin-top:3px}
-#gens [aria-pressed=true]{background:var(--pale);border-color:#977fed;color:#4824a5}
 #gens :disabled{background:#f7f6fb}hr{border:0;border-top:1px solid var(--line);margin:20px 0}
 .fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}.fields label{min-width:0;font-size:13px;font-weight:650}.fields input{margin-top:5px;padding-inline:11px}
 #desc{margin:16px 0 10px;font-size:13px}#count{margin-right:auto;font-size:15px}.actions button{min-height:48px}
@@ -38,12 +34,9 @@ details{margin-top:12px}details[open]{padding:14px 18px}summary{color:var(--acce
 @media(max-width:540px){#home{margin-top:0}#faces img:nth-child(n+4){display:none}#faces img{width:36px}#home h1{font-size:28px}#home small{letter-spacing:1px}article{padding:14px}.fields{gap:7px;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}.fields input{padding-inline:6px}#gens{gap:5px}#gens button{font-size:12px}.genhead button{font-size:13px;padding-inline:6px}hr{margin:15px 0}.line{gap:6px}}</style><style id="later37"></style><style>
 @media(max-width:369px){section{grid-template-columns:repeat(2,minmax(0,1fr))}.fields{grid-template-columns:1fr}#faces{display:none}#gens button{font-size:13px}#filters button,.actions button{font-size:12px}#picker nav{flex-wrap:wrap}#picker nav input{flex-basis:100%;max-width:100%}#picker nav button{flex:1}}
 @media(max-height:480px){nav{position:static}}
-
 .actions{grid-template-columns:1fr}.actions #count{grid-column:auto}
 </style><style id="editorCss1"></style><style>
 </style><style id="later43"></style><style>
-
-
 @media(min-width:541px){#gens{grid-template-columns:repeat(5,minmax(0,1fr))}}
 #rosterNote{margin-bottom:10px;color:var(--muted)}
 </style><style id="editorCss2"></style><style>
@@ -54,13 +47,8 @@ body{
  --danger:#a32849;--drag-bg:var(--ink);--drag-text:#fff;--drop-ring:#f7ab40;
  --grip:var(--muted);--selected-tier:var(--accent);--target-bg:var(--accent);
  --ink:#29252b;--accent:#b93652;--paper:#fffafb;--pale:#fff0f3;--line:#e3ccd3;--muted:#70616a}
-#gens [aria-pressed=true],#drafts button{background:#fff0f3;color:#8f163d;border-color:#d8839f}
-#filters [aria-pressed=true]{background:#331d35}
-#home .head{background:#29131d;color:white;border-radius:20px;padding:22px;margin:18px 0 12px}
-#home .head small{color:#ffb5cd}#home .head h1{margin-top:4px}
 #mode{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0 18px}
 #mode button{display:flex;align-items:center;gap:12px;text-align:left;padding:13px}
-#mode button[aria-pressed=true]{border-color:var(--accent);background:#fff0f3}
 #mode b{display:block;font-size:16px}#mode span{display:block;font-size:12px;color:var(--muted);font-weight:450;margin-top:4px}
 #mode i{display:grid;gap:4px;width:42px;flex:none}#mode i em{height:9px;border-radius:3px;background:#ff8197}#mode i em:nth-child(2){background:#ffc163;width:80%}#mode i em:last-child{background:#85cfb3;width:62%}
 #mode #numbers i{grid-template-columns:repeat(2,1fr)}#numbers i em{height:17px!important;width:100%!important}
@@ -69,45 +57,26 @@ body{
 </style><style>
 .themeTools,.pngActions{display:flex;align-items:center;gap:10px}
 .themeToggle{padding:0;display:inline-grid;place-items:center;min-width:44px;width:44px;height:44px;border-radius:50%;flex:none!important}
-#home .themeToggle{background:#412c4b;border-color:#715578;color:#ffdfec}
-#home .themeToggle:hover{border-color:#ffb6d4}
 </style><style id="later73"></style><style>
-
 .sun,[data-theme=dark] .moon{display:none}
 [data-theme=dark] .sun{display:block}
 </style><style id="later77"></style><style>
-
-
-
 @media(max-width:540px){
 }</style><style id="later82"></style><style>@media(max-width:540px){#home .head{flex-wrap:nowrap}
-
-
-
-
 }
 @media(max-width:440px){#home .themeTools #faces{display:none}}
 :root[data-theme=dark]{color-scheme:dark;background:#201d24}
-[data-theme=dark] body{--rank-bg:#29131d;--drag-bg:var(--rank-bg);--target-bg:var(--primary);--danger:#ff9aab;--ink:#faf5f7;--muted:#b9a8ad;--line:#51424d;--paper:#201d24;--pale:#402e39;--accent:#ff9aab;--surface:#2b2630;--control:#352b37;--primary:#b93652}
+[data-theme=dark] body{--rank-bg:#29131d;--drag-bg:var(--rank-bg);--target-bg:var(--primary);--danger:#ff9aab;--ink:#faf5f7;--muted:#b9a8ad;--line:#51424d;--paper:#201d24;--pale:#402e39;--accent:#ff9aab;--surface:#2b2630;--control:#352b37;--primary:#f57587}
 [data-theme=dark] :is(article,details[open],dialog,#bank){background:var(--surface);border-color:var(--line)}
 [data-theme=dark] :is(button:not(.main,.tierTag,.token),input,select,a,summary){background:var(--control);border-color:var(--line);color:var(--ink)}
-[data-theme=dark] #home .head{background:#302036;border:1px solid #53354c}
 [data-theme=dark] #filters button{color:var(--muted);background:transparent;border-color:transparent}
-[data-theme=dark] :is(#filters,#gens,#mode) [aria-pressed=true],[data-theme=dark] #drafts button,[data-theme=dark] #rowChecks label:has(:checked){color:#ffe2ee;background:#51273e;border-color:#cc668d}
-[data-theme=dark] #filters [aria-pressed=true]{background:#962940;color:white}
-[data-theme=dark] #gens :disabled{background:#292533}
+[data-theme=dark] #rowChecks label:has(:checked){color:#ffe2ee;background:#51273e;border-color:#cc668d}
 [data-theme=dark] .main{background:var(--primary);color:white;border-color:#d85588}
 [data-theme=dark] .main:hover:not(:disabled){background:#c52a66}
 [data-theme=dark] :is(button:not(.tierTag,.main),a,summary):hover:not(:disabled){border-color:var(--accent)}
 </style><style id="later101"></style><style>
-
-
-
-
-
 [data-theme=dark] #faces img{border-color:#d8c6d6}
 [data-theme=dark] dialog::backdrop{background:#080610bc}
-
 [data-theme=dark] input::placeholder{color:#bcb5ca}
 [data-theme=dark] :focus-visible{outline-color:#ffb0cc}
 #extraRoster{display:flex;align-items:center;gap:10px;margin-top:16px;min-height:44px;cursor:pointer}
@@ -115,13 +84,9 @@ body{
 #resultTitle,#message,#drafts button,#archiveWarning,#notice,#source{overflow-wrap:anywhere}
 #result header>div:first-child{min-width:0}
 #archive{max-width:100%;min-width:min(140px,100%)}
-@media(max-width:540px){input:not([type=checkbox]),select{font-size:16px}}
-
 .uiIcon{width:1.1em;height:1.1em;vertical-align:-.19em;flex:none}
 #go,#openShare,#undo,#addTier,#setup,#next{display:inline-flex;align-items:center;justify-content:center;gap:6px}
 #go .uiIcon{margin-left:3px}
-#home .head:focus-within .themeToggle:focus-visible{outline-color:#ffb5cd}
-#mode [aria-pressed=true]{box-shadow:inset 0 0 0 1px var(--accent)}
 #mode [aria-pressed=true] b{color:var(--accent)}
 #mode button{position:relative;padding-right:30px}
 #mode [aria-pressed=true]::after{content:"";position:absolute;right:15px;top:14px;width:6px;height:11px;border:solid var(--accent);border-width:0 2px 2px 0;transform:rotate(45deg)}
@@ -132,16 +97,9 @@ body{
 #gens button:focus-visible,#pool button:focus-visible{outline-offset:-3px}
 </style><style id="editorCss4"></style><style>
 </style><style id="later133"></style><style>
-
-
-
-
-
 select,input[type=color]{cursor:pointer}
 input::placeholder{color:var(--muted);opacity:1}
 input{caret-color:var(--accent)}
-body ::selection{background:var(--accent);color:white}
-[data-theme=dark] body ::selection{color:var(--paper)}
 @media(max-width:540px){
  #mode button{padding:12px 9px}#mode button:after{right:12px}
  #gens{grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
@@ -149,19 +107,6 @@ body ::selection{background:var(--accent);color:white}
  #gens button:nth-child(3n+1):nth-last-child(4),#gens button:nth-child(3n+1):nth-last-child(4)~button{grid-column:span 3}
  #gens button{font-size:13px;min-height:56px}
 }</style><style id="later150"></style><style>@media(max-width:540px){
-
-
-
-
-
-
-
-
-
-
-
-
-
 }
 @media(max-width:365px){#next .uiIcon,#setup .uiIcon{display:none}}
 </style><style id="editorCss5"></style><style>
@@ -172,22 +117,11 @@ body ::selection{background:var(--accent);color:white}
 #credits p{display:flex;align-items:center;gap:2px}
 #credits .support{padding:0 15px;background:var(--pale);border-radius:24px}
 @media(max-width:460px){#credits{flex-direction:column;justify-content:center}}
-#gens i{display:block;min-height:55px;border-radius:12px;background:var(--pale)}
-@media(max-width:540px){#gens i{grid-column:span 2;min-height:56px}}
-#rosterNote:empty{display:block;min-height:1.45em}
-#desc:empty{display:block;min-height:1.45em}
 img[data-photo]{background:var(--pale);color:transparent}
 .pic img[data-photo]{visibility:hidden}
 #faces img[data-photo]{border-color:transparent;background:#51424d}
 #home .fields,#shareBox .fields{grid-template-columns:minmax(0,1fr)}
 </style><style id="later182"></style><style>
-
-
-
-
-
-
-
 #photoThemes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0 16px}
 #photoThemes button{display:flex;align-items:center;gap:10px;justify-content:flex-start;text-align:left;padding:8px 12px;min-height:52px;line-height:1.25;background:var(--paper);color:var(--ink)}
 #photoThemes svg{width:26px;height:26px;flex:none;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
@@ -197,10 +131,6 @@ img[data-photo]{background:var(--pale);color:transparent}
 @media(max-width:500px){#photoThemes button{padding:8px;gap:6px;font-size:13px}#photoThemes svg{width:21px;height:21px}}
 @media(max-width:350px){#photoThemes{grid-template-columns:1fr}}
 </style><style id="later198"></style><style>
-
-
-
-
 #scope{width:100%;min-height:46px;margin:6px 0 8px}
 .scopeLabel{font-weight:600;color:var(--muted)}
 #rosterNote,#photoTip{line-height:1.45}
@@ -209,27 +139,9 @@ img[data-photo]{background:var(--pale);color:transparent}
 #editorStatus{position:fixed;z-index:10;bottom:16px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--paper);border-radius:12px;padding:12px 16px;max-width:90%;width:max-content}
 #editorStatus{display:flex;align-items:center;gap:8px}#editorStatus button{flex:none;white-space:nowrap;background:var(--paper);color:var(--ink)}#editorStatus button:focus-visible{outline-color:var(--paper)}
 #editorStatus:empty{display:none}
-</style><script>
-let uiFont
-async function fetchGeist(){
- const response=await fetch('assets/geist-ui.3c571aa9c5a3e14e.woff2',{priority:'low'})
- if(!response.ok)throw Error('Geist')
- uiFont=new FontFace('Geist',await response.arrayBuffer(),{weight:'100 900',display:'swap'})
- return uiFont.load()
-}
-let fontTask,completeTask
-function completeGeist(){
- return completeTask??=new FontFace('Geist','url(assets/geist.9b6f5ff45b278c74.woff2)',{weight:'100 900'}).load().then(face=>{document.fonts.add(face);if(uiFont)document.fonts.delete(uiFont)}).catch(()=>{completeTask=null})
-}
-function loadGeist(){
- if(!fontTask)fontTask=fetchGeist().catch(()=>new FontFace('Geist','url(assets/geist.9b6f5ff45b278c74.woff2)',{weight:'100 900'}).load()).then(face=>{
-  document.fonts.add(face)
-  document.documentElement.classList.add('geist')
- }).catch(()=>{fontTask=null})
- return fontTask
-}
-loadGeist()
-</script>
+</style><script>let uiFont;async function fetchGeist(){const t=await fetch('assets/geist-ui.3c571aa9c5a3e14e.woff2',{priority:'low'});if(!t.ok)throw Error('Geist');return uiFont=new FontFace('Geist',await t.arrayBuffer(),{weight:'100 900',display:'swap'}),uiFont.load()}let fontTask,completeTask
+;function completeGeist(){return completeTask??=new FontFace('Geist','url(assets/geist.9b6f5ff45b278c74.woff2)',{weight:'100 900'}).load().then((t=>{document.fonts.add(t),uiFont&&document.fonts.delete(uiFont)})).catch((()=>{completeTask=null}))}function loadGeist(){
+return fontTask||(fontTask=fetchGeist().catch((()=>new FontFace('Geist','url(assets/geist.9b6f5ff45b278c74.woff2)',{weight:'100 900'}).load())).then((t=>{document.fonts.add(t),document.documentElement.classList.add('geist')})).catch((()=>{fontTask=null}))),fontTask}loadGeist();</script>
 <style>
 @font-face{font-family:Geist;src:url(assets/geist.9b6f5ff45b278c74.woff2);font-weight:100 900;font-display:swap;unicode-range:U+A1-AC,U+AE-B6,U+B8-D6,U+D8-FF,U+102,U+131,U+152-153,U+2BC,U+2C6,U+2DA,U+2DC,U+300-301,U+303-304,U+308-309,U+323,U+201A,U+201E,U+2022,U+2032-2033,U+2039-203A,U+2044,U+20AC,U+2122}
 @font-face{font-family:Plex;src:url(assets/ibmplexmono.f17f51948d10b67d.woff2);font-weight:500;font-display:swap}
@@ -239,9 +151,8 @@ body{--focus:#147f86;--control:white;--surface:white;--primary:#b93652;--line:#e
 h1{line-height:1.16;font-family:inherit;font-size:clamp(28px,3vw,40px);font-weight:650;letter-spacing:-.03em}
 h2,h3,#mode b,.card b,#pool b{font-weight:600}
 #home .head,#home .head h1{margin:0}
-html body #home .head{padding:16px 0;background:none;color:var(--ink);border:0;border-bottom:1px solid var(--line);border-radius:0;margin-bottom:16px}
+html[data-theme] body #home .head{padding:16px 0;background:none;color:var(--ink);border:0;border-bottom:1px solid var(--line);border-radius:0;margin-bottom:16px}
 #home h1 span{color:var(--accent)}
-html body #home .themeToggle{background:var(--surface);color:var(--accent);border-color:var(--line)}
 #home #faces img{border-radius:8px;border-width:2px}
 html body #home article{background:none;border:none;padding:0;box-shadow:none}
 body :is(button,input,select,summary,a,#filters,#mode button,#gens button,#photoThemes button,#drafts button){border-radius:8px}
@@ -253,12 +164,11 @@ body :is(.main,.main:hover){box-shadow:none}
 [data-theme=dark] body :is(button.main,#result footer button.main,#edit footer button.main){background:#f57587;color:#29131d;border-color:transparent}
 [data-theme=dark] body button.main:hover:not(:disabled){background:#ff9aab}
 html body #filters button[aria-pressed=true]{background:var(--surface);color:var(--accent);border-color:var(--accent)}
-html body #filters{background:var(--pale)}
-html body :is(#mode,#gens,#photoThemes) button[aria-pressed=true]{background:var(--pale);border-color:var(--accent);color:var(--accent);box-shadow:none}
-html body #drafts button{background:var(--surface);color:var(--ink);border-color:var(--line)}
+html body #filters{background:var(--pale)}#home #gens{gap:8px}html[data-theme] #home #photoThemes [aria-pressed=true]{color:var(--accent)}
+html[data-theme] body #home :is(#mode,#gens,#photoThemes) button[aria-pressed=true]{background:var(--pale);border-color:var(--accent);color:var(--ink);box-shadow:none}
+html[data-theme] body #drafts button{background:var(--surface);color:var(--ink);border-color:var(--line)}
 #drafts button svg,#drafts button:hover{color:var(--accent)}
 html body #gens button:hover:not(:disabled),html body #drafts button:hover,html body #home button.themeToggle:hover{border-color:var(--accent)}
-#home :is(#mode,#gens){gap:8px}
 #home #mode{margin:10px 0 22px}
 #home #gens button{padding:8px 1px}
 #home #gens button span{font-size:12px}
@@ -268,34 +178,21 @@ html body #gens button:hover:not(:disabled),html body #drafts button:hover,html 
 #home .actions{padding-block:12px;border-top:1px solid var(--line)}
 body :is(.card,#pool) b{letter-spacing:-.015em}
 </style><style id="later269"></style><style>
-
-
-
-
 html body :focus-visible,#home .head:focus-within .themeToggle:focus-visible{outline-color:var(--focus)}
 body ::selection{background:var(--accent);color:var(--paper)}
 input{caret-color:var(--accent)}
 @media(max-width:540px){#home h1{font-size:clamp(23px,6.9vw,28px)}#home #mode button{gap:6px}#home #gens{gap:6px}}
 @media(prefers-reduced-motion:reduce){body :is(button,a,summary){transition:none}}
-html[data-theme] body #home .head{background:transparent;border:0;border-bottom:1px solid var(--line)}
 html[data-theme] body #home article{background:transparent}
 html[data-theme] body #home .themeToggle{border-radius:50%;background:var(--surface);border-color:var(--line);color:var(--accent)}
-html[data-theme] #home #gens button[aria-pressed=true]{background:var(--pale);border-color:var(--accent);color:var(--ink)}
 html[data-theme] #home #gens button[aria-pressed=true] span{color:var(--accent)}
-html[data-theme] #home #mode button[aria-pressed=true]{background:var(--pale);border-color:var(--accent);color:var(--ink)}
-html[data-theme] #home #drafts button{background:var(--surface);color:var(--ink);border-color:var(--line)}
 html[data-theme] #home .genhead button{background:transparent;color:var(--accent);border-color:transparent}
 html[data-theme] #home .genhead button:hover{background:var(--pale)}
 html[data-theme] body .main{background:var(--primary)}
 html[data-theme=dark] body button.main{color:#29131d}
 html[data-theme=light] body .main:hover:not(:disabled){background:#962940}
 #home .fields{margin-top:12px}
-#home #drafts:empty{display:none}
-#home #mode button,#home #photoThemes button,#home #gens button{border-radius:8px}
 </style><style id="later294"></style><style>
-
-
-
 @media(min-width:761px){#home .head{min-height:110px}}
 </style><noscript>Buka file HTML ini di browser yang mengizinkan JavaScript.</noscript>
 <div id=home inert>
@@ -312,9 +209,9 @@ html[data-theme=light] body .main:hover:not(:disabled){background:#962940}
 <option value=active>Aktif saja</option><option value=all>Semua · aktif dan alumni</option>
 <option value=former>Semua alumni</option><option>Ex member</option><option>Ex trainee</option><option>Ex JKT48V</option>
 </select>
-<div class=line id=filters><button id=both>Semua aktif</button><button id=regular>Member</button><button id=trainee>Trainee</button></div><p id=rosterNote></p>
+<div class=line id=filters><button id=both aria-pressed=true>Semua aktif</button><button id=regular aria-pressed=false>Member</button><button id=trainee aria-pressed=false>Trainee</button></div><p id=rosterNote>40 member · 18 trainee</p>
 <div class="line genhead"><h2>Generasi</h2><div class=line><button id=allGen>Semua</button><button id=clearGen>Kosongkan</button></div></div>
-<div id=gens><i aria-hidden=true></i><i aria-hidden=true></i><i aria-hidden=true></i><i aria-hidden=true></i><i aria-hidden=true></i><i aria-hidden=true></i><i aria-hidden=true></i><i aria-hidden=true></i><i aria-hidden=true></i><i aria-hidden=true></i></div><hr>
+<div id=gens><button data-g=3 aria-pressed=true>Gen 3<span>1 member</span></button><button data-g=6 aria-pressed=true>Gen 6<span>1 member</span></button><button data-g=7 aria-pressed=true>Gen 7<span>6 member</span></button><button data-g=8 aria-pressed=true>Gen 8<span>3 member</span></button><button data-g=9 aria-pressed=true>Gen 9<span>3 member</span></button><button data-g=10 aria-pressed=true>Gen 10<span>4 member</span></button><button data-g=11 aria-pressed=true>Gen 11<span>8 member</span></button><button data-g=12 aria-pressed=true>Gen 12<span>14 member</span></button><button data-g=13 aria-pressed=true>Gen 13<span>8 member</span></button><button data-g=14 aria-pressed=true>Gen 14<span>10 member</span></button></div><hr>
 <h2 id=photoLabel>Tema foto</h2>
 <div id=photoThemes role=group aria-labelledby=photoLabel>
 <button id=kabesha aria-pressed=true><svg aria-hidden=true viewBox="0 0 24 24"><rect x="3" y="2" width="18" height="20" rx="3"/><circle cx="12" cy="9" r="3"/><path d="M6.5 19a5.5 5.5 0 0 1 11 0"/></svg>Kabesha</button>
@@ -322,8 +219,8 @@ html[data-theme=light] body .main:hover:not(:disabled){background:#962940}
 </div>
 <p id=photoTip hidden>Smile Carnival hanya tersedia untuk peserta aktif. Alumni memakai foto profil.</p>
 <div class=fields><label>Judul<input id=name maxlength=100 dir=auto placeholder="Misalnya, Favorit di panggung"></label></div>
-<p id=desc></p>
-<div class="line actions"><strong id=count aria-live=polite></strong><button id=go class=main>Mulai menyusun <svg class="uiIcon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button></div>
+<p id=desc>Mulai dengan lima tier kosong. Ubah nama dan warna sesukamu.</p>
+<div class="line actions"><strong id=count aria-live=polite>58 member dipilih</strong><button id=go class=main>Mulai menyusun <svg class="uiIcon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button></div>
 </article>
 <details id=imports><summary>Buka dari link, file, atau arsip</summary>
 <div class=line><input type=url id=paste aria-label="Link Oshi Sorter" placeholder="Tempel link atau kode hasil"><button id=loadLink>Muat link</button></div>
@@ -337,448 +234,57 @@ html[data-theme=light] body .main:hover:not(:disabled){background:#962940}
 <a class=support href="https://tako.id/Sportagame19Win" target="_blank" rel="noopener noreferrer"><svg width="16" height="16" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21 3.8 13C-3 6 6-2 12 5.5 18-2 27 6 20.2 13Z"/></svg>Support via Tako</a>
 </footer>
 <div id=editorStatus role=status></div>
-<script>
-const pref=matchMedia('(prefers-color-scheme: dark)')
-let chosenTheme
-try{chosenTheme=localStorage.getItem('oshi-theme')}catch{}
-function applyTheme(){
- const dark=chosenTheme==='dark'||(chosenTheme!=='light'&&pref.matches)
- document.documentElement.dataset.theme=dark?'dark':'light'
- for(const btn of document.querySelectorAll('.themeToggle')){
-  btn.setAttribute('aria-pressed',String(dark))
-  btn.title=dark?'Gunakan tema terang':'Gunakan tema gelap'
- }
-}
-function toggleTheme(){
- chosenTheme=document.documentElement.dataset.theme==='dark'?'light':'dark'
- try{localStorage.setItem('oshi-theme',chosenTheme)}catch{}
- applyTheme()
-}
-document.querySelector('#home .themeToggle').onclick=toggleTheme
-applyTheme()
-pref.addEventListener?.('change',applyTheme)
-window.addEventListener('storage',e=>{if(e.key==='oshi-theme'){chosenTheme=e.newValue;applyTheme()}})
-
-// Jadwal nonaktif berdasarkan nama panggilan. Isi tanggal pertama nonaktif (YYYY-MM-DD, WIB) lalu simpan dan terbitkan ulang.
-const inactiveFrom={}
-const jakartaDay=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Jakarta',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())
-const todayInJakarta=Object.keys(inactiveFrom).length?jakartaDay():''
-// Ordered by nickname (Indonesian), then full name for ties. Keep IDs stable for saved drafts.
-const people=[["51",["","","9","Ex trainee"]],["65ce68e81dd7aa2c8c0ca660",["","","10","Ex trainee"]],["101",["","","5","Ex member"]],["12",["","","2","Ex member"]],["202",["","","8","Ex member"]],["222",["","","3","Ex trainee"]],["18",["","","8","Ex member"]],["7",["","","7","Ex trainee"]],["10",["","","1","Ex member"]],["216",["","","8","Ex trainee"]],["65ce68ea1dd7aa2c8c0ca6d4",["","","2","Ex trainee"]],["13",["","","11","Ex member"]],["17",["","","10","Ex member"]],["209",["","","6","Ex member"]],["65ce68ea1dd7aa2c8c0ca6b2",["","","1","Ex trainee"]],["21",["","","3","Ex member"]],["237",["","","3","Ex member"]],["65ce68ea1dd7aa2c8c0ca6dc",["","","5","Ex trainee"]],["23",["","","3","Ex trainee"]],["25",["","","3","Ex member"]],["26",["Anindya","6e72f6d8b965a1fc.webp","11","Member"]],["250",["","","8","Ex member"]],["1",["Aralie","9ed22354df9cea7d.webp","12","Member"]],["27",["","","6","Ex member"]],["5",["","","9","Ex member"]],["65ce68ec1dd7aa2c8c0ca73c",["","","11","Ex trainee"]],["176",["","","3","Ex member"]],["30",["","","13","Ex trainee"]],["181",["","","5","Ex member"]],["34",["","","1","Ex member"]],["38",["","","1","Ex member"]],["65ce68e91dd7aa2c8c0ca67c",["","","1","Ex trainee"]],["52",["Bella","85349442e2b95c61.webp","14","Trainee"]],["87",["","","7","Ex trainee"]],["99",["","","7","Ex member"]],["40",["","","9","Ex trainee"]],["42",["","","10","Ex member"]],["43",["Carissa","d399074fbb1e6896.webp","14","Trainee"]],["45",["","","11","Ex member"]],["239",["","","4","Ex member"]],["248",["","","3","Ex member"]],["47",["","","9","Ex trainee"]],["48",["","","11","Ex member"]],["49",["","","3","Ex member"]],["249",["","","7","Ex member"]],["207",["","","2","Ex member"]],["50",["","","5","Ex trainee"]],["53",["","","4","Ex member"]],["22",["Christy","9e6d16d52d349899.webp","7","Member"]],["65ce68e51dd7aa2c8c0ca59a",["","","3","Ex trainee"]],["106",["","","6","Ex trainee"]],["54",["","","1","Ex member"]],["55",["","","4","Ex member"]],["57",["","","2","Ex member"]],["58",["","","5","Ex member"]],["65ce68e81dd7aa2c8c0ca664",["","","1","Ex trainee"]],["60",["Cynthia","","11","Member"]],["67",["Daisy","","11","Member"]],["64",["Danella","","11","Member"]],["65ce68ea1dd7aa2c8c0ca6e8",["","","10","Ex trainee"]],["65ce68e51dd7aa2c8c0ca57c",["","","1","Ex member"]],["62",["","","2","Ex member"]],["63",["","","2","Ex trainee"]],["2",["Delynn","","12","Member"]],["65",["","","2","Ex trainee"]],["65ce68e51dd7aa2c8c0ca58e",["","","6","Ex trainee"]],["151",["","","3","Ex member"]],["149",["","","4","Ex member"]],["69",["","","8","Ex trainee"]],["70",["","","7","Ex member"]],["170",["","","2","Ex trainee"]],["71",["","","5","Ex member"]],["120",["Ekin","","13","Trainee"]],["74",["","","3","Ex member"]],["112",["Eli","","7","Member"]],["46",["Elin","","11","Member"]],["97",["Ella","","10","Member"]],["65ce68e81dd7aa2c8c0ca65a",["","","6","Ex trainee"]],["76",["","","8","Ex trainee"]],["78",["","","6","Ex member"]],["44",["Erine","","12","Member"]],["81",["","","5","Ex member"]],["82",["Fahira","","14","Trainee"]],["193",["","","3","Ex trainee"]],["84",["","","3","Ex trainee"]],["86",["","","7","Ex trainee"]],["89",["Feni","","3","Member"]],["6",["Fera","","14","Trainee"]],["90",["","","4","Ex member"]],["91",["Fiony","","8","Member"]],["65ce68e61dd7aa2c8c0ca5d6",["","","1","Ex trainee"]],["92",["","","8","Ex member"]],["94",["Freya","","7","Member"]],["95",["","","1","Ex member"]],["96",["Fritzy","","12","Member"]],["98",["","","1","Ex member"]],["102",["","","11","Ex member"]],["103",["","","1","Ex member"]],["108",["Giaa","","13","Trainee"]],["198",["","","5","Ex member"]],["11",["","","10","Ex trainee"]],["104",["Gita","","6","Member"]],["153",["","","3","Ex member"]],["224",["","","3","Ex member"]],["105",["Gracie","","11","Member"]],["107",["Greesel","","11","Member"]],["124",["","","2","Ex member"]],["109",["","","1","Ex member"]],["111",["Heidi","","14","Trainee"]],["65ce68e71dd7aa2c8c0ca626",["","","5","Ex trainee"]],["65ce68e91dd7aa2c8c0ca67a",["","","1","Ex trainee"]],["203",["","","1","Ex member"]],["210",["","","2","Ex member"]],["65ce68e81dd7aa2c8c0ca63c",["","","2","Ex trainee"]],["116",["Indah","","9","Member"]],["117",["","","3","Ex trainee"]],["118",["","","10","Ex member"]],["142",["","","6","Ex member"]],["182",["Intan","","13","Trainee"]],["65ce68e51dd7aa2c8c0ca5b0",["","","9","Ex trainee"]],["119",["","","V2","Ex JKT48V"]],["194",["Jazzy","","14","Trainee"]],["122",["","","11","Ex trainee"]],["65ce68ea1dd7aa2c8c0ca6c2",["","","6","Ex trainee"]],["128",["","","1","Ex member"]],["123",["Jemima","","13","Trainee"]],["127",["Jessi","","7","Member"]],["65ce68ea1dd7aa2c8c0ca6d8",["","","4","Ex trainee"]],["130",["","","7","Ex member"]],["133",["","","4","Ex member"]],["218",["","","5","Ex member"]],["6a0a2d3c6627cfdb3dfbdafb",["","","V1","Ex JKT48V"]],["65ce68eb1dd7aa2c8c0ca6fa",["","","7","Ex trainee"]],["65ce68e91dd7aa2c8c0ca686",["","","2","Ex member"]],["143",["Kathrina","","9","Member"]],["145",["","","3","Ex trainee"]],["144",["","","8","Ex trainee"]],["244",["Kimmy","","12","Member"]],["68",["","","1","Ex member"]],["110",["","","5","Ex member"]],["167",["","","7","Ex member"]],["33",["Lana","","12","Member"]],["65ce68e81dd7aa2c8c0ca65c",["","","7","Ex trainee"]],["161",["Levi","","12","Member"]],["31",["Lia","","10","Member"]],["147",["","","2","Ex member"]],["114",["Lily","","12","Member"]],["234",["","","4","Ex member"]],["4",["","","4","Ex member"]],["148",["Lulu","","8","Member"]],["131",["Lyn","","10","Member"]],["312",["","","14","Ex trainee"]],["115",["Maira","","13","Trainee"]],["15",["","","3","Ex trainee"]],["152",["Marsha","","9","Member"]],["154",["","","V2","Ex JKT48V"]],["155",["Maxine","","14","Trainee"]],["65ce68eb1dd7aa2c8c0ca6f8",["","","4","Ex trainee"]],["157",["","","4","Ex member"]],["158",["","","1","Ex member"]],["160",["","","3","Ex member"]],["159",["Michie","","11","Member"]],["162",["Mikaela","","13","Trainee"]],["163",["","","3","Ex trainee"]],["19",["","","8","Ex member"]],["146",["","","12","Ex trainee"]],["65ce68e51dd7aa2c8c0ca57e",["","","1","Ex member"]],["166",["Muthe","","7","Member"]],["168",["","","9","Ex trainee"]],["169",["","","1","Ex member"]],["178",["Nachia","","12","Member"]],["172",["","","2","Ex member"]],["171",["","","3","Ex member"]],["221",["Nala","","12","Member"]],["208",["","","6","Ex member"]],["228",["","","2","Ex member"]],["174",["","","2","Ex member"]],["65ce68e71dd7aa2c8c0ca60a",["","","10","Ex trainee"]],["175",["Nayla","","12","Member"]],["65ce68e81dd7aa2c8c0ca64a",["","","2","Ex trainee"]],["177",["","","3","Ex member"]],["180",["","","2","Ex member"]],["179",["","","2","Ex member"]],["56",["","","8","Ex trainee"]],["72",["","","1","Ex member"]],["65ce68e81dd7aa2c8c0ca634",["","","1","Ex trainee"]],["184",["","","2","Ex member"]],["35",["","","3","Ex member"]],["185",["Oline","","12","Member"]],["65ce68e91dd7aa2c8c0ca68a",["","","2","Ex trainee"]],["65ce68e71dd7aa2c8c0ca5f0",["","","9","Ex trainee"]],["88",["Olla","","7","Member"]],["59",["Oniel","","8","Member"]],["75",["","","5","Ex member"]],["186",["","","8","Ex trainee"]],["233",["","","1","Ex member"]],["187",["","","V1","Ex JKT48V"]],["65ce68e71dd7aa2c8c0ca624",["","","3","Ex trainee"]],["190",["","","5","Ex member"]],["125",["","","2","Ex member"]],["195",["Raisha","","10","Member"]],["196",["Ralyne","","14","Trainee"]],["85",["Rara","","14","Trainee"]],["65ce68eb1dd7aa2c8c0ca6fe",["","","8","Ex member"]],["199",["","","12","Ex trainee"]],["200",["","","1","Ex member"]],["201",["","","8","Ex trainee"]],["204",["Ribka","","12","Member"]],["205",["","","1","Ex member"]],["206",["","","7","Ex trainee"]],["39",["Rilly","","13","Trainee"]],["65ce68e91dd7aa2c8c0ca694",["","","6","Ex trainee"]],["213",["","","2","Ex member"]],["214",["","","5","Ex member"]],["215",["","","2","Ex member"]],["217",["","","V2","Ex JKT48V"]],["65ce68ea1dd7aa2c8c0ca6b8",["","","5","Ex trainee"]],["900000001",["","","6","Ex member"]],["220",["","","1","Ex member"]],["83",["","","2","Ex member"]],["223",["","","6","Ex trainee"]],["225",["","","1","Ex member"]],["226",["","","3","Ex member"]],["9",["","","12","Ex trainee"]],["227",["","","9","Ex trainee"]],["229",["","","2","Ex member"]],["65ce68e81dd7aa2c8c0ca66e",["","","6","Ex trainee"]],["93",["","","3","Ex member"]],["189",["","","2","Ex trainee"]],["230",["","","3","Ex member"]],["231",["Sona","","14","Trainee"]],["232",["","","1","Ex member"]],["236",["","","3","Ex member"]],["65ce68e51dd7aa2c8c0ca57a",["","","1","Ex member"]],["238",["","","V1","Ex JKT48V"]],["20",["","","6","Ex member"]],["240",["","","2","Ex member"]],["65ce68e91dd7aa2c8c0ca6a4",["","","9","Ex trainee"]],["121",["Trisha","","12","Member"]],["242",["","","3","Ex trainee"]],["243",["","","8","Ex member"]],["73",["","","2","Ex member"]],["241",["","","2","Ex member"]],["100",["","","8","Ex trainee"]],["129",["","","1","Ex member"]],["197",["","","2","Ex member"]],["245",["","","5","Ex member"]],["28",["Virgi","","13","Trainee"]],["246",["","","7","Ex member"]],["247",["","","2","Ex member"]],["32",["","","7","Ex member"]],["212",["","","3","Ex trainee"]],["251",["","","4","Ex member"]],["192",["","","9","Ex trainee"]],["3",["","","5","Ex member"]],["252",["","","3","Ex trainee"]],["36",["","","7","Ex member"]]]
-const members={},alumni={},ids=[],key='oshi-sorter-v2',historyList=[], $=s=>document.getElementById(s)
-let tierMode=true,labels=null,active=0,shared=null
-for(const [id,profile] of people){
- if(profile[3].startsWith('Ex '))alumni[id]=profile
- else if(inactiveFrom[profile[0]]&&inactiveFrom[profile[0]]<=todayInJakarta)continue
- members[id]=profile;ids.push(id)
-}
-
-
-const isAlum=id=>Object.hasOwn(alumni,id)
-
-let photoStyle='kabesha'
-try{if(localStorage.getItem('oshi-photo')==='carnival')photoStyle='carnival'}catch{}
-const profiles={"1":"5ce86d4cb8184115.jpg","22":"49360c8806f12b8b.jpg","26":"356d1659c06e2b72.jpg","43":"e8b8dbc055692477.jpg","52":"84878fbcf365eeb3.jpg"}
-function photoURL(id,style=photoStyle){
- const alum=isAlum(id),profile=style==='kabesha'&&!alum
- return 'assets/'+(profile?'kabesha-':alum?'alumni-':'')+id+'.'+(profile?profiles[id]:members[id][1])
-}
-function setPhotoStyle(style){
- photoStyle=style
- for(const select of document.querySelectorAll('.photoChoice'))select.value=style
- for(const key of ['kabesha','carnival'])$(key).setAttribute('aria-pressed',key===style)
- for(const img of document.querySelectorAll('img[data-person]')){
-  if(img.getAttribute('src')!==photoURL(img.dataset.person))attachPhoto(img,img.dataset.person)
- }
- if(shared&&!$('result').hidden)renderResultBoard(shared)
-}
-function attachPhoto(img,id){
- img.dataset.person=id
- img.decoding='async'
- img.loading='lazy'
- img.onerror=()=>{img.dataset.photo=id}
- img.onload=()=>{delete img.dataset.photo}
- img.src=photoURL(id)
-}
-const onRoster=id=>Object.hasOwn(members,id)
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-$('restore').onclick=()=>{
- let v=archived()?.[$('archive').value]
- if(!readable(v)){refreshArchive();$('notice').textContent='Arsip ini tidak tersedia. Pilih arsip lain atau buka file JSON.';return}
- if(proceed(isTierDraft(v)))try{loadRank(v.raw,v);openEditor()}catch{$('notice').textContent='Arsip ini tidak memuat peserta yang dikenali. Pilih arsip lain.'}
-}
-const gens=["1","2","3","4","5","6","7","8","9","10","11","12","13","14","V1","V2"]
-
-
-const activeIds=ids.filter(id=>!isAlum(id))
-const labelGen=g=>g.startsWith('V')?'JKT48V '+g.slice(1):'Gen '+g
-let scope='active',mode='both',chosen=new Set(gens),eligible=[]
-const smallHeader=matchMedia('(max-width:440px)'),compactHeader=matchMedia('(max-width:540px)')
-for(const query of [smallHeader,compactHeader])query.addEventListener('change',()=>updateFaces())
-function updateFaces(){
- const faces=$('faces'),front=eligible.slice(0,smallHeader.matches?0:compactHeader.matches?3:5)
- if(front.some(id=>!members[id][1])){
-  faces.replaceChildren();delete faces.dataset.ids
-  loadEditor().then(ok=>{if(ok)updateFaces()})
-  return
- }
- if(faces.dataset.ids===front.join(','))return
- faces.dataset.ids=front.join(',')
- faces.replaceChildren(...front.map(id=>{
-  const img=new Image();img.alt='';attachPhoto(img,id);return img
- }))
-}
-function update(){
- const current=scope==='active'
- $('filters').hidden=!current
- const valid=current?activeIds.filter(id=>mode==='both'||members[id][3]===(mode==='regular'?'Member':'Trainee')):ids.filter(id=>scope==='all'||(scope==='former'?isAlum(id):members[id][3]===scope))
- const totals=new Map(),perGen=new Map()
- for(const id of valid){const [,,g,status]=members[id];totals.set(status,(totals.get(status)||0)+1);perGen.set(g,(perGen.get(g)||0)+1)}
- const stats=['Member','Trainee','Ex member','Ex trainee','Ex JKT48V'].map(label=>{
-  const n=totals.get(label)
-  return n?n+' '+label.replace('Ex ','ex ').replace('Member','member').replace('Trainee','trainee'):''
- }).filter(Boolean)
- $('rosterNote').textContent=stats.join(' · ')
- $('photoTip').hidden=current
- const alumniOnly=scope!=='active'&&scope!=='all'
- $('photoThemes').hidden=alumniOnly
- $('photoLabel').hidden=alumniOnly
- $('photoTip').textContent=alumniOnly?'Alumni memakai foto profil.':'Smile Carnival hanya tersedia untuk peserta aktif. Alumni memakai foto profil.'
- eligible=valid.filter(id=>chosen.has(members[id][2]))
- for(let k of ['regular','trainee','both'])$(k).setAttribute('aria-pressed',k===mode)
- $('gens').innerHTML=gens.filter(g=>perGen.has(g)).map(g=>{
- let count=perGen.get(g)
- return '<button data-g="'+g+'" aria-pressed="'+(chosen.has(g)&&count>0)+'" '+(!count?'disabled':'')+'>'+labelGen(g)+'<span>'+count+' member</span></button>'
- }).join('')
- $('count').textContent=eligible.length+' member dipilih'
- $('go').disabled=!eligible.length
- $('desc').textContent=!eligible.length?'Pilih minimal satu generasi yang memiliki member.':tierMode?'Mulai dengan lima tier kosong. Ubah nama dan warna sesukamu.':'Mulai dari papan kosong dan sisipkan member di nomor mana pun.'
- updateFaces()
- if(editorReady)showDrafts()
- if(editorReady)refreshArchive()
-}
-$('scope').onchange=e=>{scope=e.target.value;chosen=new Set(gens);mode='both';update()}
-for(let k of ['regular','trainee','both'])$(k).onclick=()=>{mode=k;update()}
-$('gens').onclick=e=>{let g=e.target.closest('button')?.dataset.g;if(!g)return;chosen.has(g)?chosen.delete(g):chosen.add(g);update();$('gens').querySelector('[data-g="'+g+'"]').focus({preventScroll:true})}
-$('allGen').onclick=()=>{chosen=new Set(gens);update()}
-$('clearGen').onclick=()=>{chosen.clear();update()}
-const encode=d=>btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(d)))).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'')
-const draftKeys={ranking:key+'-ranking',tier:key+'-tier'}
-const drafts=new Map()
-
-
-
-function showDrafts(){
- $('drafts').hidden=!drafts.size
- for(const [type,id] of [['tier','resumeTier'],['ranking','resume']]){
-  const v=drafts.get(type),button=$(id)
-  button.hidden=!v
-  if(v)button.querySelector('span').textContent=v.name+' · '+v.groups.flat().filter(onRoster).length+' member'
- }
-}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-$('go').onclick=()=>fresh(eligible)
-$('resume').onclick=()=>resumeDraft('ranking')
-$('resumeTier').onclick=()=>resumeDraft('tier')
-window.addEventListener('storage',e=>{
- for(const [type,k] of Object.entries(draftKeys)){
-  if(e.key!==k)continue
-  try{
-   const v=JSON.parse(e.newValue)
-   if(!editorReady){requestLibrary();return}
-   if(!v)drafts.delete(type)
-   else if(readable(v)&&draftType(isTierDraft(v))===type)drafts.set(type,v)
-   showDrafts()
-  }catch{}
- }
-})
-
-$('loadLink').onclick=()=>useLink($('paste').value)
-$('loadFile').onclick=()=>$('file').click()
-function importDraft(v){
- return enterEditor(()=>{if(proceed(isTierDraft(v))){loadRank(v.raw,v);openEditor()}},'file',v)
-}
-$('file').onchange=async e=>{
- try{
- let f=e.target.files[0];if(!f)return
- if(f.size>200000)throw Error()
- let v=JSON.parse(await f.text())
-  await enterEditor(()=>{if(readable(v))return importDraft(v);$('notice').textContent='File tidak valid. Gunakan JSON dari tombol Simpan draf JSON.'},'file',v)
-
- }catch(err){$('notice').textContent=err.message==='inactive'?'File ini tidak memuat peserta yang dikenali.':'File tidak valid. Gunakan JSON dari tombol Simpan draf JSON.'}
- finally{e.target.value=''}
-}
-
-$('tiers').onclick=$('numbers').onclick=e=>{
- tierMode=e.currentTarget.id==='tiers'
- $('tiers').setAttribute('aria-pressed',tierMode);$('numbers').setAttribute('aria-pressed',!tierMode);update()
-}
-if('scrollRestoration' in history)history.scrollRestoration='manual'
-// Keep the first visit light. A classic script shares the editor state with video export.
-// Bump the interface number when the editor needs different markup or draft semantics.
-const editorBuild='7:af9924b2c1d1e4a2c08f4080c8cf42b18aa975f945e6a029f9f24abf3546af01'
-const [api,release]=editorBuild.split(':'),previous='ba311cebf3b5a7a757e92209e0d88a4884daf5e5f45627f851a5872a4ec31290'
-const recovery=()=>import('./assets/recovery.9f1f095645a56b36.js')
-let editorRequest,editorReady=false,pendingEditor,retryAfter=0,editorBlocked=false,reloaded=false,warmed=false
-const editorURL=hash=>'./assets/editor.'+hash.slice(0,16)+'.js'
-async function verified(res,hash){
- if(!res?.ok||!/javascript/i.test(res.headers.get('content-type')))return
- const bytes=await res.arrayBuffer()
- const sum=await crypto.subtle.digest('SHA-256',bytes)
- if(Array.from(new Uint8Array(sum),x=>x.toString(16).padStart(2,'0')).join('')===hash)
-  return new Blob([bytes],{type:'text/javascript'})
-}
-async function transfer(hash,fresh=false){
- const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),6000)
- try{
-  const url=hash?editorURL(hash):'./'
-  const res=await fetch(url,{cache:fresh?'reload':'default',signal:controller.signal,mode:'same-origin',redirect:'error'})
-  const wait=res.headers.get('Retry-After')
-  if(wait)retryAfter=/^\d+$/.test(wait)?Date.now()+Number(wait)*1000:Date.parse(wait)||0
-  if(!hash)return res.ok&&(await res.text()).match(/const editorBuild='(\d+):([a-f0-9]{64})'/)
-  return await verified(res,hash)
- }catch{}finally{clearTimeout(timer)}
-}
-async function savedEditor(){
- try{
-  const cache=await caches.open('oshi-editor-'+api)
-  for(const hash of [release,previous]){
-   const res=await cache.match(editorURL(hash))
-   if(!res)continue
-   const blob=await verified(res,hash)
-   if(blob)return {blob,hash}
-   await cache.delete(editorURL(hash))
-  }
- }catch{}
-}
-async function findEditor(){
- let blob=navigator.onLine&&await transfer(release)
- if(blob)return {blob,hash:release}
- if(!pendingEditor)return
- const saved=await savedEditor()
- if(saved||!navigator.onLine||retryAfter>Date.now())return saved
- blob=await transfer(release,true)
- if(blob)return {blob,hash:release}
- if(!pendingEditor||retryAfter>Date.now())return
- const latest=await transfer(null,true)
- if(latest&&latest[2]!==release){
-  if(!pendingEditor)return
-  blob=await transfer(latest[2],true)
-  if(blob){
-   if(latest[1]===api)return {blob,hash:latest[2]}
-   if(!reloaded)editorBlocked='restart'
-  }
- }
- if(pendingEditor&&!editorBlocked&&retryAfter<=Date.now()){
-  blob=await transfer(previous,true)
-  if(blob)return {blob,hash:previous}
- }
-}
-async function installEditor(){
- const source=await findEditor()
- if(!source)return false
- const {blob,hash}=source,url=URL.createObjectURL(blob)
- try{
-  const ok=await new Promise(resolve=>{
-   const script=document.createElement('script')
-   script.src=url
-   script.onload=script.onerror=()=>{script.remove();editorBlocked=!editorReady;resolve(editorReady)}
-   document.head.append(script)
-  })
-  if(ok&&window.caches)caches.open('oshi-editor-'+api).then(c=>c.put(editorURL(hash),new Response(blob))).catch(()=>{})
-  return ok
- }finally{URL.revokeObjectURL(url)}
-}
-
-function loadEditor(){
- if(!editorRequest)editorRequest=installEditor().catch(()=>false).then(ok=>{
-  if(!ok)editorRequest=null
-  return ok
- })
- return editorRequest
-}
-function cancelEditor(){
- pendingEditor?.abort()
- pendingEditor=null
- $('editorStatus').replaceChildren()
-}
-// The active action owns the only retry timer. A reconnect wakes it immediately.
-function pauseEditor(signal,delay){
- return new Promise(resolve=>{
-  function wake(){
-   clearTimeout(timer)
-   window.removeEventListener('online',wake)
-   document.removeEventListener('visibilitychange',wake)
-   signal.removeEventListener('abort',wake)
-   resolve()
-  }
-  const timer=setTimeout(wake,Math.min(delay,60000))
-  window.addEventListener('online',wake)
-  document.addEventListener('visibilitychange',wake)
-  signal.addEventListener('abort',wake)
- })
-}
-async function enterEditor(action,id,file){
- cancelEditor()
- if(editorReady)return action()
- pendingEditor=new AbortController()
- const {signal}=pendingEditor,status=$('editorStatus')
- const text=document.createElement('span'),stop=document.createElement('button')
- stop.textContent='Batal'
- stop.onclick=cancelEditor
- function show(message){
-  if(signal.aborted)return
-  if(!status.contains(text))status.append(text,stop)
-  if(text.textContent!==message)text.textContent=message
- }
- const timer=setTimeout(()=>show('Menyiapkan editor… '),180)
- let delay=500,first=true
- while(!signal.aborted){
-  const offline=!navigator.onLine,wait=retryAfter-Date.now()
-  if((!offline||first)&&!document.hidden&&wait<=0){
-   first=false
-   const ok=await loadEditor()
-   clearTimeout(timer)
-   if(signal.aborted)return
-   if(ok){cancelEditor();return action()}
-   if(editorBlocked){
-    if(editorBlocked==='restart'){
-     try{if((await recovery()).restart(id,file,signal))return}catch{}
-     if(signal.aborted)return
-    }
-    editorBlocked=false
-    show('Editor tidak tersedia. Muat ulang halaman. ')
-    return
-   }
-  }
-  clearTimeout(timer)
-  show(navigator.onLine?'Editor akan dimuat ulang otomatis. ':'Menunggu koneksi internet… ')
-  await pauseEditor(signal,!navigator.onLine||document.hidden?60000:Math.max(delay,retryAfter-Date.now()))
-  delay=Math.min(30000,delay*2)
- }
-}
-for(const id of ['go','resume','resumeTier','restore','loadLink']){
- const button=$(id),run=button.onclick
- button.onclick=()=>enterEditor(run,id)
-}
-// Warm on intent only. Keep idle visits and data-saver sessions free of speculative requests.
-function warmEditor(){
- if(!warmed&&!pendingEditor&&navigator.onLine&&!editorReady&&!navigator.connection?.saveData&&!document.hidden){
-  warmed=true
-  loadEditor()
- }
-}
-window.addEventListener('scroll',warmEditor,{once:true,passive:true})
-for(const event of ['pointerdown','focusin','pointerover']){
- $('home').addEventListener(event,e=>{
-  if(!editorRequest&&e.target.closest('#go,#drafts,#imports,#name,#tiers,#numbers,#gens,#filters,#scope,#photoThemes'))warmEditor()
- })
-}
-function navigate(){
- if(!location.hash&&!editorReady){cancelEditor();return update()}
- enterEditor(()=>restorePage(),'route')
-}
-window.addEventListener('popstate',navigate)
-function choosePhotoStyle(style){
- if(style===photoStyle)return
- setPhotoStyle(style)
- try{localStorage.setItem('oshi-photo',style)}catch{}
-}
-for(const key of ['kabesha','carnival'])$(key).onclick=()=>choosePhotoStyle(key)
-setPhotoStyle(photoStyle)
-function requestLibrary(){
- if(!editorReady&&!pendingEditor)enterEditor(()=>{},'library')
-}
-try{
- let saved=false
- for(const [type,k] of Object.entries(draftKeys)){
-  const rawDraft=localStorage.getItem(k)
-  if(!rawDraft)continue
-  saved=true
-  try{
-   const v=JSON.parse(rawDraft)
-   if(typeof v.name==='string'&&v.name.length<=200&&Array.isArray(v.groups)&&v.groups.every(Array.isArray)){
-    const b=$(type==='tier'?'resumeTier':'resume')
-    b.querySelector('span').textContent=v.name+' · '+v.groups.flat().filter(onRoster).length+' member'
-    b.hidden=$('drafts').hidden=false
-   }
-  }catch{}
- }
- if((saved||localStorage.getItem(key)||localStorage.getItem('oshi-months-v1'))&&!location.hash)requestLibrary()
-}catch{}
-update()
-$('home').removeAttribute('inert')
-try{reloaded=!!sessionStorage.getItem('oshi-recovery-v1')}catch{}
-if(reloaded)enterEditor(()=>recovery().then(m=>{if(!m.resume()&&location.hash)navigate()}).catch(()=>{if(location.hash)navigate()}),'library')
-else if(location.hash)navigate()
-</script>
+<script>const pref=matchMedia('(prefers-color-scheme: dark)');let chosenTheme;try{chosenTheme=localStorage.getItem('oshi-theme')}catch{}function applyTheme(){const e='dark'===chosenTheme||'light'!==chosenTheme&&pref.matches;document.documentElement.dataset.theme=e?'dark':'light'
+;for(const t of document.querySelectorAll('.themeToggle'))t.setAttribute('aria-pressed',String(e)),t.title=e?'Gunakan tema terang':'Gunakan tema gelap'}function toggleTheme(){chosenTheme='dark'===document.documentElement.dataset.theme?'light':'dark';try{localStorage.setItem('oshi-theme',chosenTheme)
+}catch{}applyTheme()}document.querySelector('#home .themeToggle').onclick=toggleTheme,applyTheme(),pref.addEventListener?.('change',applyTheme),window.addEventListener('storage',(e=>{'oshi-theme'===e.key&&(chosenTheme=e.newValue,applyTheme())}));const inactiveFrom={}
+;const jakartaDay=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Jakarta',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date);const todayInJakarta=Object.keys(inactiveFrom).length?jakartaDay():''
+;const statuses=['Member','Trainee','Ex member','Ex trainee','Ex JKT48V'],people=[['51','39'],['65ce68e81dd7aa2c8c0ca660','310'],['101','25'],['12','22'],['202','28'],['222','33'],['18','28'],['7','37'],['10','21'],['216','38'],['65ce68ea1dd7aa2c8c0ca6d4','32'],['13','211'],['17','210'],['209','26'],['65ce68ea1dd7aa2c8c0ca6b2','31'],['21','23'],['237','23'],['65ce68ea1dd7aa2c8c0ca6dc','35'],['23','33'],['25','23'],['26','011','Anindya','6e72f6d8b965a1fc.webp'],['250','28'],['1','012','Aralie','9ed22354df9cea7d.webp'],['27','26'],['5','29'],['65ce68ec1dd7aa2c8c0ca73c','311'],['176','23'],['30','313'],['181','25'],['34','21'],['38','21'],['65ce68e91dd7aa2c8c0ca67c','31'],['52','114','Bella','85349442e2b95c61.webp'],['87','37'],['99','27'],['40','39'],['42','210'],['43','114','Carissa','d399074fbb1e6896.webp'],['45','211'],['239','24'],['248','23'],['47','39'],['48','211'],['49','23'],['249','27'],['207','22'],['50','35'],['53','24'],['22','07','Christy','9e6d16d52d349899.webp'],['65ce68e51dd7aa2c8c0ca59a','33'],['106','36'],['54','21'],['55','24'],['57','22'],['58','25'],['65ce68e81dd7aa2c8c0ca664','31'],['60','011','Cynthia',''],['67','011','Daisy',''],['64','011','Danella',''],['65ce68ea1dd7aa2c8c0ca6e8','310'],['65ce68e51dd7aa2c8c0ca57c','21'],['62','22'],['63','32'],['2','012','Delynn',''],['65','32'],['65ce68e51dd7aa2c8c0ca58e','36'],['151','23'],['149','24'],['69','38'],['70','27'],['170','32'],['71','25'],['120','113','Ekin',''],['74','23'],['112','07','Eli',''],['46','011','Elin',''],['97','010','Ella',''],['65ce68e81dd7aa2c8c0ca65a','36'],['76','38'],['78','26'],['44','012','Erine',''],['81','25'],['82','114','Fahira',''],['193','33'],['84','33'],['86','37'],['89','03','Feni',''],['6','114','Fera',''],['90','24'],['91','08','Fiony',''],['65ce68e61dd7aa2c8c0ca5d6','31'],['92','28'],['94','07','Freya',''],['95','21'],['96','012','Fritzy',''],['98','21'],['102','211'],['103','21'],['108','113','Giaa',''],['198','25'],['11','310'],['104','06','Gita',''],['153','23'],['224','23'],['105','011','Gracie',''],['107','011','Greesel',''],['124','22'],['109','21'],['111','114','Heidi',''],['65ce68e71dd7aa2c8c0ca626','35'],['65ce68e91dd7aa2c8c0ca67a','31'],['203','21'],['210','22'],['65ce68e81dd7aa2c8c0ca63c','32'],['116','09','Indah',''],['117','33'],['118','210'],['142','26'],['182','113','Intan',''],['65ce68e51dd7aa2c8c0ca5b0','39'],['119','416'],['194','114','Jazzy',''],['122','311'],['65ce68ea1dd7aa2c8c0ca6c2','36'],['128','21'],['123','113','Jemima',''],['127','07','Jessi',''],['65ce68ea1dd7aa2c8c0ca6d8','34'],['130','27'],['133','24'],['218','25'],['6a0a2d3c6627cfdb3dfbdafb','415'],['65ce68eb1dd7aa2c8c0ca6fa','37'],['65ce68e91dd7aa2c8c0ca686','22'],['143','09','Kathrina',''],['145','33'],['144','38'],['244','012','Kimmy',''],['68','21'],['110','25'],['167','27'],['33','012','Lana',''],['65ce68e81dd7aa2c8c0ca65c','37'],['161','012','Levi',''],['31','010','Lia',''],['147','22'],['114','012','Lily',''],['234','24'],['4','24'],['148','08','Lulu',''],['131','010','Lyn',''],['312','314'],['115','113','Maira',''],['15','33'],['152','09','Marsha',''],['154','416'],['155','114','Maxine',''],['65ce68eb1dd7aa2c8c0ca6f8','34'],['157','24'],['158','21'],['160','23'],['159','011','Michie',''],['162','113','Mikaela',''],['163','33'],['19','28'],['146','312'],['65ce68e51dd7aa2c8c0ca57e','21'],['166','07','Muthe',''],['168','39'],['169','21'],['178','012','Nachia',''],['172','22'],['171','23'],['221','012','Nala',''],['208','26'],['228','22'],['174','22'],['65ce68e71dd7aa2c8c0ca60a','310'],['175','012','Nayla',''],['65ce68e81dd7aa2c8c0ca64a','32'],['177','23'],['180','22'],['179','22'],['56','38'],['72','21'],['65ce68e81dd7aa2c8c0ca634','31'],['184','22'],['35','23'],['185','012','Oline',''],['65ce68e91dd7aa2c8c0ca68a','32'],['65ce68e71dd7aa2c8c0ca5f0','39'],['88','07','Olla',''],['59','08','Oniel',''],['75','25'],['186','38'],['233','21'],['187','415'],['65ce68e71dd7aa2c8c0ca624','33'],['190','25'],['125','22'],['195','010','Raisha',''],['196','114','Ralyne',''],['85','114','Rara',''],['65ce68eb1dd7aa2c8c0ca6fe','28'],['199','312'],['200','21'],['201','38'],['204','012','Ribka',''],['205','21'],['206','37'],['39','113','Rilly',''],['65ce68e91dd7aa2c8c0ca694','36'],['213','22'],['214','25'],['215','22'],['217','416'],['65ce68ea1dd7aa2c8c0ca6b8','35'],['900000001','26'],['220','21'],['83','22'],['223','36'],['225','21'],['226','23'],['9','312'],['227','39'],['229','22'],['65ce68e81dd7aa2c8c0ca66e','36'],['93','23'],['189','32'],['230','23'],['231','114','Sona',''],['232','21'],['236','23'],['65ce68e51dd7aa2c8c0ca57a','21'],['238','415'],['20','26'],['240','22'],['65ce68e91dd7aa2c8c0ca6a4','39'],['121','012','Trisha',''],['242','33'],['243','28'],['73','22'],['241','22'],['100','38'],['129','21'],['197','22'],['245','25'],['28','113','Virgi',''],['246','27'],['247','22'],['32','27'],['212','33'],['251','24'],['192','39'],['3','25'],['252','33'],['36','27']]
+;const members={},alumni={},ids=[],key='oshi-sorter-v2',historyList=[],$=e=>document.getElementById(e);let tierMode=!0,labels=null,active=0,shared=null;for(const[e,t,a='',r='']of people){const o=+t.slice(1),n=[a,r,o>14?'V'+(o-14):String(o),statuses[t[0]]]
+;if(n[3].startsWith('Ex '))alumni[e]=n;else if(inactiveFrom[n[0]]&&inactiveFrom[n[0]]<=todayInJakarta)continue;members[e]=n,ids.push(e)}const isAlum=e=>Object.hasOwn(alumni,e);let photoStyle='kabesha';try{'carnival'===localStorage.getItem('oshi-photo')&&(photoStyle='carnival')}catch{}
+const profiles={1:'5ce86d4cb8184115.jpg',22:'49360c8806f12b8b.jpg',26:'356d1659c06e2b72.jpg',43:'e8b8dbc055692477.jpg',52:'84878fbcf365eeb3.jpg'};function photoURL(e,t=photoStyle){const a=isAlum(e),r='kabesha'===t&&!a;return'assets/'+(r?'kabesha-':a?'alumni-':'')+e+'.'+(r?profiles[e]:members[e][1])}
+function setPhotoStyle(e){photoStyle=e;for(const t of document.querySelectorAll('.photoChoice'))t.value=e;for(const t of['kabesha','carnival'])$(t).setAttribute('aria-pressed',t===e)
+;for(const e of document.querySelectorAll('img[data-person]'))e.getAttribute('src')!==photoURL(e.dataset.person)&&attachPhoto(e,e.dataset.person);shared&&!$('result').hidden&&renderResultBoard(shared)}function attachPhoto(e,t){e.dataset.person=t,e.decoding='async',e.loading='lazy',e.onerror=()=>{
+e.dataset.photo=t},e.onload=()=>{delete e.dataset.photo},e.src=photoURL(t)}const onRoster=e=>Object.hasOwn(members,e);$('restore').onclick=()=>{let e=archived()?.[$('archive').value];if(!readable(e))return refreshArchive(),
+void($('notice').textContent='Arsip ini tidak tersedia. Pilih arsip lain atau buka file JSON.');if(proceed(isTierDraft(e)))try{loadRank(e.raw,e),openEditor()}catch{$('notice').textContent='Arsip ini tidak memuat peserta yang dikenali. Pilih arsip lain.'}}
+;const gens=['1','2','3','4','5','6','7','8','9','10','11','12','13','14','V1','V2'];const activeIds=ids.filter((e=>!isAlum(e)));const labelGen=e=>e.startsWith('V')?'JKT48V '+e.slice(1):'Gen '+e;let scope='active',mode='both',chosen=new Set(gens),eligible=activeIds.slice()
+;const smallHeader=matchMedia('(max-width:440px)'),compactHeader=matchMedia('(max-width:540px)');for(const e of[smallHeader,compactHeader])e.addEventListener('change',(()=>updateFaces()));function updateFaces(){const e=$('faces'),t=eligible.slice(0,smallHeader.matches?0:compactHeader.matches?3:5)
+;if(t.some((e=>!members[e][1])))return e.replaceChildren(),delete e.dataset.ids,void loadEditor().then((e=>{e&&updateFaces()}));e.dataset.ids!==t.join(',')&&(e.dataset.ids=t.join(','),e.replaceChildren(...t.map((e=>{const t=new Image;return t.alt='',attachPhoto(t,e),t}))))}function update(){
+const e='active'===scope;$('filters').hidden=!e;const t=e?activeIds.filter((e=>'both'===mode||members[e][3]===('regular'===mode?'Member':'Trainee'))):ids.filter((e=>'all'===scope||('former'===scope?isAlum(e):members[e][3]===scope)));const a=new Map,r=new Map;for(const e of t){const[,,t,o]=members[e]
+;a.set(o,(a.get(o)||0)+1),r.set(t,(r.get(t)||0)+1)}const o=statuses.map((e=>{const t=a.get(e);return t?t+' '+e.replace('Ex ','ex ').replace('Member','member').replace('Trainee','trainee'):''})).filter(Boolean);$('rosterNote').textContent=o.join(' · '),$('photoTip').hidden=e
+;const n='active'!==scope&&'all'!==scope;$('photoThemes').hidden=n,$('photoLabel').hidden=n,$('photoTip').textContent=n?'Alumni memakai foto profil.':'Smile Carnival hanya tersedia untuk peserta aktif. Alumni memakai foto profil.',eligible=t.filter((e=>chosen.has(members[e][2])))
+;for(let e of['regular','trainee','both'])$(e).setAttribute('aria-pressed',e===mode);$('gens').innerHTML=gens.filter((e=>r.has(e))).map((e=>{let t=r.get(e);return'<button data-g="'+e+'" aria-pressed="'+(chosen.has(e)&&t>0)+'" '+(t?'':'disabled')+'>'+labelGen(e)+'<span>'+t+' member</span></button>'
+})).join(''),$('count').textContent=eligible.length+' member dipilih',$('go').disabled=!eligible.length,
+$('desc').textContent=eligible.length?tierMode?'Mulai dengan lima tier kosong. Ubah nama dan warna sesukamu.':'Mulai dari papan kosong dan sisipkan member di nomor mana pun.':'Pilih minimal satu generasi yang memiliki member.',updateFaces(),editorReady&&showDrafts(),editorReady&&refreshArchive()}
+$('scope').onchange=e=>{scope=e.target.value,chosen=new Set(gens),mode='both',update()};for(let e of['regular','trainee','both'])$(e).onclick=()=>{mode=e,update()};$('gens').onclick=e=>{let t=e.target.closest('button')?.dataset.g;t&&(chosen.has(t)?chosen.delete(t):chosen.add(t),update(),
+$('gens').querySelector('[data-g="'+t+'"]').focus({preventScroll:!0}))},$('allGen').onclick=()=>{chosen=new Set(gens),update()},$('clearGen').onclick=()=>{chosen.clear(),update()}
+;const encode=e=>btoa(String.fromCharCode(...(new TextEncoder).encode(JSON.stringify(e)))).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'');const draftKeys={ranking:key+'-ranking',tier:key+'-tier'};const drafts=new Map;function showDrafts(){$('drafts').hidden=!drafts.size
+;for(const[e,t]of[['tier','resumeTier'],['ranking','resume']]){const a=drafts.get(e),r=$(t);r.hidden=!a,a&&(r.querySelector('span').textContent=a.name+' · '+a.groups.flat().filter(onRoster).length+' member')}}function importDraft(e){return enterEditor((()=>{
+proceed(isTierDraft(e))&&(loadRank(e.raw,e),openEditor())}),'file',e)}$('go').onclick=()=>fresh(eligible),$('resume').onclick=()=>resumeDraft('ranking'),$('resumeTier').onclick=()=>resumeDraft('tier'),window.addEventListener('storage',(e=>{for(const[t,a]of Object.entries(draftKeys))if(e.key===a)try{
+const a=JSON.parse(e.newValue);if(!editorReady)return void requestLibrary();a?readable(a)&&draftType(isTierDraft(a))===t&&drafts.set(t,a):drafts.delete(t),showDrafts()}catch{}})),$('loadLink').onclick=()=>useLink($('paste').value),$('loadFile').onclick=()=>$('file').click(),
+$('file').onchange=async e=>{try{let t=e.target.files[0];if(!t)return;if(t.size>2e5)throw Error();let a=JSON.parse(await t.text());await enterEditor((()=>{if(readable(a))return importDraft(a);$('notice').textContent='File tidak valid. Gunakan JSON dari tombol Simpan draf JSON.'}),'file',a)}catch(e){
+$('notice').textContent='inactive'===e.message?'File ini tidak memuat peserta yang dikenali.':'File tidak valid. Gunakan JSON dari tombol Simpan draf JSON.'}finally{e.target.value=''}},$('tiers').onclick=$('numbers').onclick=e=>{tierMode='tiers'===e.currentTarget.id,
+$('tiers').setAttribute('aria-pressed',tierMode),$('numbers').setAttribute('aria-pressed',!tierMode),update()},'scrollRestoration'in history&&(history.scrollRestoration='manual');const editorBuild='7:af9924b2c1d1e4a2c08f4080c8cf42b18aa975f945e6a029f9f24abf3546af01'
+;const[api,release]=editorBuild.split(':'),previous='ba311cebf3b5a7a757e92209e0d88a4884daf5e5f45627f851a5872a4ec31290';const recovery=()=>import('./assets/recovery.9f1f095645a56b36.js');let editorRequest,pendingEditor,editorReady=!1,retryAfter=0,editorBlocked=!1,reloaded=!1,warmed=!1
+;const editorURL=e=>'./assets/editor.'+e.slice(0,16)+'.js';async function verified(e,t){if(!e?.ok||!/javascript/i.test(e.headers.get('content-type')))return;const a=await e.arrayBuffer();const r=await crypto.subtle.digest('SHA-256',a)
+;return Array.from(new Uint8Array(r),(e=>e.toString(16).padStart(2,'0'))).join('')===t?new Blob([a],{type:'text/javascript'}):void 0}async function transfer(e,t=!1){const a=new AbortController,r=setTimeout((()=>a.abort()),6e3);try{const r=e?editorURL(e):'./';const o=await fetch(r,{
+cache:t?'reload':'default',signal:a.signal,mode:'same-origin',redirect:'error'});const n=o.headers.get('Retry-After');return n&&(retryAfter=/^\d+$/.test(n)?Date.now()+1e3*Number(n):Date.parse(n)||0),e?await verified(o,e):o.ok&&(await o.text()).match(/const editorBuild='(\d+):([a-f0-9]{64})'/)
+}catch{}finally{clearTimeout(r)}}async function savedEditor(){try{const e=await caches.open('oshi-editor-'+api);for(const t of[release,previous]){const a=await e.match(editorURL(t));if(!a)continue;const r=await verified(a,t);if(r)return{blob:r,hash:t};await e.delete(editorURL(t))}}catch{}}
+async function findEditor(){let e=navigator.onLine&&await transfer(release);if(e)return{blob:e,hash:release};if(!pendingEditor)return;const t=await savedEditor();if(t||!navigator.onLine||retryAfter>Date.now())return t;if(e=await transfer(release,!0),e)return{blob:e,hash:release}
+;if(!pendingEditor||retryAfter>Date.now())return;const a=await transfer(null,!0);if(a&&a[2]!==release){if(!pendingEditor)return;if(e=await transfer(a[2],!0),e){if(a[1]===api)return{blob:e,hash:a[2]};reloaded||(editorBlocked='restart')}}
+return pendingEditor&&!editorBlocked&&retryAfter<=Date.now()&&(e=await transfer(previous,!0),e)?{blob:e,hash:previous}:void 0}async function installEditor(){const e=await findEditor();if(!e)return!1;const{blob:t,hash:a}=e,r=URL.createObjectURL(t);try{const e=await new Promise((e=>{
+const t=document.createElement('script');t.src=r,t.onload=t.onerror=()=>{t.remove(),editorBlocked=!editorReady,e(editorReady)},document.head.append(t)}));return e&&window.caches&&caches.open('oshi-editor-'+api).then((e=>e.put(editorURL(a),new Response(t)))).catch((()=>{})),e}finally{
+URL.revokeObjectURL(r)}}function loadEditor(){return editorRequest||(editorRequest=installEditor().catch((()=>!1)).then((e=>(e||(editorRequest=null),e)))),editorRequest}function cancelEditor(){pendingEditor?.abort(),pendingEditor=null,$('editorStatus').replaceChildren()}function pauseEditor(e,t){
+return new Promise((a=>{function r(){clearTimeout(o),window.removeEventListener('online',r),document.removeEventListener('visibilitychange',r),e.removeEventListener('abort',r),a()}const o=setTimeout(r,Math.min(t,6e4));window.addEventListener('online',r),
+document.addEventListener('visibilitychange',r),e.addEventListener('abort',r)}))}async function enterEditor(e,t,a){if(cancelEditor(),editorReady)return e();pendingEditor=new AbortController;const{signal:r}=pendingEditor,o=$('editorStatus')
+;const n=document.createElement('span'),i=document.createElement('button');function c(e){r.aborted||(o.contains(n)||o.append(n,i),n.textContent!==e&&(n.textContent=e))}i.textContent='Batal',i.onclick=cancelEditor;const s=setTimeout((()=>c('Menyiapkan editor… ')),180);let d=500,l=!0
+;for(;!r.aborted;){const o=!navigator.onLine,n=retryAfter-Date.now();if((!o||l)&&!document.hidden&&n<=0){l=!1;const o=await loadEditor();if(clearTimeout(s),r.aborted)return;if(o)return cancelEditor(),e();if(editorBlocked){if('restart'===editorBlocked){try{if((await recovery()).restart(t,a,r))return
+}catch{}if(r.aborted)return}return editorBlocked=!1,void c('Editor tidak tersedia. Muat ulang halaman. ')}}clearTimeout(s),c(navigator.onLine?'Editor akan dimuat ulang otomatis. ':'Menunggu koneksi internet… '),
+await pauseEditor(r,!navigator.onLine||document.hidden?6e4:Math.max(d,retryAfter-Date.now())),d=Math.min(3e4,2*d)}}for(const e of['go','resume','resumeTier','restore','loadLink']){const t=$(e),a=t.onclick;t.onclick=()=>enterEditor(a,e)}function warmEditor(){
+warmed||pendingEditor||!navigator.onLine||editorReady||navigator.connection?.saveData||document.hidden||(warmed=!0,loadEditor())}window.addEventListener('scroll',warmEditor,{once:!0,passive:!0});for(const e of['pointerdown','focusin','pointerover'])$('home').addEventListener(e,(e=>{
+!editorRequest&&e.target.closest('#go,#drafts,#imports,#name,#tiers,#numbers,#gens,#filters,#scope,#photoThemes')&&warmEditor()}));function navigate(){if(!location.hash&&!editorReady)return cancelEditor(),update();enterEditor((()=>restorePage()),'route')}function choosePhotoStyle(e){
+if(e!==photoStyle){setPhotoStyle(e);try{localStorage.setItem('oshi-photo',e)}catch{}}}window.addEventListener('popstate',navigate);for(const e of['kabesha','carnival'])$(e).onclick=()=>choosePhotoStyle(e);function requestLibrary(){editorReady||pendingEditor||enterEditor((()=>{}),'library')}
+setPhotoStyle(photoStyle);try{let e=!1;for(const[t,a]of Object.entries(draftKeys)){const r=localStorage.getItem(a);if(r){e=!0;try{const e=JSON.parse(r);if('string'==typeof e.name&&e.name.length<=200&&Array.isArray(e.groups)&&e.groups.every(Array.isArray)){const a=$('tier'===t?'resumeTier':'resume')
+;a.querySelector('span').textContent=e.name+' · '+e.groups.flat().filter(onRoster).length+' member',a.hidden=$('drafts').hidden=!1}}catch{}}}(e||localStorage.getItem(key)||localStorage.getItem('oshi-months-v1'))&&!location.hash&&requestLibrary()}catch{}
+todayInJakarta?update():smallHeader.matches||updateFaces(),$('home').removeAttribute('inert');try{reloaded=!!sessionStorage.getItem('oshi-recovery-v1')}catch{}reloaded?enterEditor((()=>recovery().then((e=>{!e.resume()&&location.hash&&navigate()})).catch((()=>{location.hash&&navigate()
+}))),'library'):location.hash&&navigate();</script>
 </html>
